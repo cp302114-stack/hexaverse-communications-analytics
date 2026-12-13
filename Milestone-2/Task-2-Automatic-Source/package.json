@@ -1,0 +1,33 @@
+{
+  "name": "cws-asip-m2-task2-automatic-source",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Repeatable synthetic-data website sessions refresh workflow for the CWS Communications Analytics Dashboard. GA4 integration is pending authorization.",
+  "main": "backend/src/server.js",
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "dev": "node --watch backend/src/server.js",
+    "db:init": "node scripts/init-db.js",
+    "db:reset": "node scripts/reset-local-data.js",
+    "postgres:local": "node scripts/start-local-postgres.js",
+    "tests": "node --test --test-concurrency=1 --test-timeout=120000 \"tests/**/*.test.js\"",
+    "test": "node --test --test-concurrency=1 --test-timeout=120000 \"tests/**/*.test.js\"",
+    "test:unit": "node --test \"tests/unit/*.test.js\"",
+    "test:integration": "node --test --test-timeout=120000 \"tests/integration/*.test.js\"",
+    "smoke": "node scripts/smoke-test.js",
+    "evidence": "node scripts/run-evidence.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "embedded-postgres": "18.4.0-beta.17",
+    "playwright": "^1.66.0",
+    "supertest": "^7.1.1"
+  }
+}

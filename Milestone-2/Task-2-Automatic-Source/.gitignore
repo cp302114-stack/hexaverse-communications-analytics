@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Local environment secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Local PostgreSQL data created by scripts/start-local-postgres.js
+.local-postgres/
+
+# Test and runtime artefacts
+coverage/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

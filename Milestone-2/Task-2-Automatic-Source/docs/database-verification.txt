@@ -1,0 +1,95 @@
+DATABASE VERIFICATION — local PostgreSQL (genuine query output)
+SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.
+
+Session summary (30 rows across 30 unique dates after two refreshes):
+{
+  "stored_rows": 30,
+  "distinct_dates": 30,
+  "first_date": "2026-11-13",
+  "last_date": "2026-12-12",
+  "min_sessions": 338,
+  "max_sessions": 733,
+  "distinct_labels": 1
+}
+
+Newest three stored rows:
+[
+  {
+    "reporting_date": "2026-12-12",
+    "sessions": 517,
+    "source_system": "GA4",
+    "data_mode": "SYNTHETIC",
+    "source_label": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
+    "refreshed_at": "2026-12-13 20:16:31 IST"
+  },
+  {
+    "reporting_date": "2026-12-11",
+    "sessions": 702,
+    "source_system": "GA4",
+    "data_mode": "SYNTHETIC",
+    "source_label": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
+    "refreshed_at": "2026-12-13 20:16:31 IST"
+  },
+  {
+    "reporting_date": "2026-12-10",
+    "sessions": 684,
+    "source_system": "GA4",
+    "data_mode": "SYNTHETIC",
+    "source_label": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
+    "refreshed_at": "2026-12-13 20:16:31 IST"
+  }
+]
+
+Refresh audit trail:
+[
+  {
+    "id": "5",
+    "status": "FAILED",
+    "input_mode": "INJECTED_TEST_PAYLOAD",
+    "records_received": 0,
+    "records_inserted": 0,
+    "records_updated": 0,
+    "records_rejected": 0,
+    "error_code": "VALIDATION_FAILED"
+  },
+  {
+    "id": "4",
+    "status": "FAILED",
+    "input_mode": "INJECTED_TEST_PAYLOAD",
+    "records_received": 1,
+    "records_inserted": 0,
+    "records_updated": 0,
+    "records_rejected": 1,
+    "error_code": "VALIDATION_FAILED"
+  },
+  {
+    "id": "3",
+    "status": "FAILED",
+    "input_mode": "INJECTED_TEST_PAYLOAD",
+    "records_received": 1,
+    "records_inserted": 0,
+    "records_updated": 0,
+    "records_rejected": 1,
+    "error_code": "VALIDATION_FAILED"
+  },
+  {
+    "id": "2",
+    "status": "SUCCESS",
+    "input_mode": "SYNTHETIC_GENERATOR",
+    "records_received": 30,
+    "records_inserted": 0,
+    "records_updated": 30,
+    "records_rejected": 0,
+    "error_code": null
+  },
+  {
+    "id": "1",
+    "status": "SUCCESS",
+    "input_mode": "SYNTHETIC_GENERATOR",
+    "records_received": 30,
+    "records_inserted": 30,
+    "records_updated": 0,
+    "records_rejected": 0,
+    "error_code": null
+  }
+]

@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ASIP M2 Task 2 — Automatic Source Refresh Test Console</title>
+  <style>
+    :root {
+      --ink: #14211a;
+      --muted: #5b6b62;
+      --paper: #f4f7f4;
+      --card: #ffffff;
+      --line: #d8e2da;
+      --forest: #14532d;
+      --forest-soft: #e6f0e8;
+      --amber: #8a4b00;
+      --amber-bg: #fff4d6;
+      --amber-line: #e3b341;
+      --red: #9f1d1d;
+      --red-bg: #fdecec;
+      --mono: "Cascadia Code", "Consolas", "SFMono-Regular", monospace;
+      --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      min-height: 100vh;
+    }
+    header {
+      padding: 22px 32px 18px;
+      background: linear-gradient(135deg, #0f3d24 0%, #14532d 58%, #1c6b3c 100%);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+    }
+    .eyebrow {
+      margin: 0 0 6px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #b8d8c2;
+      font-weight: 600;
+    }
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 650;
+    }
+    h1 span { color: #a7d5b7; font-weight: 450; }
+    .sub {
+      margin: 7px 0 0;
+      font-size: 13.5px;
+      color: #d5e8db;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+    .pill {
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #e8f4ec;
+      white-space: nowrap;
+    }
+    .pill-warn { background: rgba(255, 196, 66, 0.18); border-color: #e3b341; color: #ffe2a6; }
+    .synthetic-banner {
+      margin: 16px 32px 0;
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-line);
+      border-left: 5px solid var(--amber);
+      border-radius: 8px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      align-items: baseline;
+    }
+    .synthetic-banner strong { color: #6b3a00; font-size: 13.5px; letter-spacing: 0.02em; }
+    .synthetic-banner span { color: #7a4a0b; font-size: 12.5px; }
+    main {
+      display: grid;
+      grid-template-columns: 330px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 32px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      box-shadow: 0 1px 2px rgba(20, 33, 26, 0.04);
+    }
+    .controls { padding: 16px; }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--forest);
+    }
+    .group { margin-bottom: 16px; }
+    button {
+      display: block;
+      width: 100%;
+      margin-bottom: 7px;
+      padding: 9px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--forest);
+      background: var(--forest);
+      color: #fff;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 120ms ease, transform 120ms ease;
+    }
+    button:hover { background: #1b6b3a; }
+    button:active { transform: translateY(1px); }
+    button.secondary { background: #fff; color: var(--forest); }
+    button.secondary:hover { background: var(--forest-soft); }
+    button.danger { background: #fff; color: var(--red); border-color: #d99; }
+    button.danger:hover { background: var(--red-bg); }
+    .hint { margin: 0; font-size: 11.5px; line-height: 1.45; color: var(--muted); }
+    .output { min-height: 640px; display: flex; flex-direction: column; overflow: hidden; }
+    .output-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfdfb;
+      font-family: var(--mono);
+      font-size: 12.5px;
+    }
+    .method { font-weight: 700; color: var(--forest); }
+    #response-url { color: var(--muted); }
+    .status {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eef2ee;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .status.ok { background: #e3f3e7; color: #1b6b3a; }
+    .status.warn { background: var(--amber-bg); color: var(--amber); }
+    .status.bad { background: var(--red-bg); color: var(--red); }
+    pre {
+      margin: 0;
+      padding: 16px;
+      font-family: var(--mono);
+      font-size: 12.25px;
+      line-height: 1.5;
+      overflow: auto;
+      max-height: 62vh;
+      min-height: 560px;
+      color: #1d2a22;
+      background: #fcfdfc;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .meta {
+      padding: 8px 16px;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      background: #fbfdfb;
+    }
+    footer {
+      padding: 4px 32px 22px;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      max-width: 1100px;
+    }
+    footer strong { color: var(--amber); }
+    @media (max-width: 900px) {
+      header { flex-direction: column; padding: 20px; }
+      .pills { justify-content: flex-start; }
+      .synthetic-banner { margin: 14px 20px 0; }
+      main { grid-template-columns: 1fr; padding: 14px 20px; }
+      footer { padding: 4px 20px 20px; }
+      pre { min-height: 380px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <p class="eyebrow">CWS Communications Analytics · ASIP Milestone 2 · Task 2</p>
+      <h1>Automatic Source Refresh <span>Test Console</span></h1>
+      <p class="sub">GA4 daily Website Sessions · validation · PostgreSQL upsert · refresh audit log</p>
+    </div>
+    <div class="pills">
+      <span class="pill pill-warn">DATA MODE: SYNTHETIC</span>
+      <span class="pill">GA4 LIVE: PENDING AUTHORIZATION</span>
+    </div>
+  </header>
+
+  <div class="synthetic-banner" role="alert">
+    <strong>SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.</strong>
+    <span>No CWS GA4 property, Google credential, or Google API is used. The GA4 Data API route is documented but not authorized.</span>
+  </div>
+
+  <main>
+    <section class="panel controls">
+      <h2>Actions</h2>
+
+      <div class="group">
+        <h3>Refresh</h3>
+        <button data-testid="run-refresh" data-method="POST" data-url="/api/refresh/website-sessions" data-body="{}">Run refresh (30 days)</button>
+        <button class="secondary" data-testid="run-refresh-again" data-method="POST" data-url="/api/refresh/website-sessions" data-body="{}">Run refresh again (upsert test)</button>
+      </div>
+
+      <div class="group">
+        <h3>Failure simulations</h3>
+        <button class="danger" data-testid="invalid-date" data-method="POST" data-url="/api/refresh/website-sessions" data-body='{"records":[{"reportingDate":"2026-02-30","sessions":120}]}'>Invalid date payload</button>
+        <button class="danger" data-testid="negative-sessions" data-method="POST" data-url="/api/refresh/website-sessions" data-body='{"records":[{"reportingDate":"2026-12-01","sessions":-5}]}'>Negative sessions payload</button>
+        <button class="danger" data-testid="missing-input" data-method="POST" data-url="/api/refresh/website-sessions" data-body='{"records":[]}'>Missing input payload</button>
+      </div>
+
+      <div class="group">
+        <h3>Read stored data</h3>
+        <button class="secondary" data-testid="load-sessions" data-method="GET" data-url="/api/website-sessions?limit=10">Load stored sessions</button>
+        <button class="secondary" data-testid="load-runs" data-method="GET" data-url="/api/refresh/runs?limit=10">Load refresh runs</button>
+        <button class="secondary" data-testid="health" data-method="GET" data-url="/api/health">Check health</button>
+      </div>
+
+      <p class="hint">Each button calls the local Express API. The response is shown verbatim, with its HTTP status.</p>
+    </section>
+
+    <section class="panel output">
+      <div class="output-head">
+        <div><span id="response-method" class="method">GET</span> <span id="response-url">/api</span></div>
+        <span id="response-status" class="status">ready</span>
+      </div>
+      <pre id="response-json">Select an action to call the local API.
+
+Tip: "Run refresh" twice to see inserted records become updated records
+while the stored row count stays the same.</pre>
+      <div class="meta"><span id="response-time">No request sent yet.</span></div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.</strong>
+    This test console is a development tool only. It is not a dashboard, it holds no CWS data,
+    and it does not call Google Analytics. Live GA4 integration remains pending CWS authorization.
+  </footer>
+
+  <script>
+    const methodEl = document.getElementById('response-method');
+    const urlEl = document.getElementById('response-url');
+    const statusEl = document.getElementById('response-status');
+    const jsonEl = document.getElementById('response-json');
+    const timeEl = document.getElementById('response-time');
+
+    function setStatus(value) {
+      statusEl.textContent = String(value);
+      const numeric = Number(value);
+      if (numeric >= 200 && numeric < 300) statusEl.className = 'status ok';
+      else if (numeric >= 400 && numeric < 500) statusEl.className = 'status warn';
+      else if (numeric >= 500) statusEl.className = 'status bad';
+      else statusEl.className = 'status';
+    }
+
+    async function callApi(method, url, body) {
+      methodEl.textContent = method;
+      urlEl.textContent = url;
+      statusEl.textContent = '...';
+      statusEl.className = 'status';
+      jsonEl.textContent = 'Waiting for response...';
+      timeEl.textContent = 'Request in progress';
+
+      const startedAt = performance.now();
+
+      try {
+        const response = await fetch(url, {
+          method,
+          headers: body === undefined ? {} : { 'Content-Type': 'application/json' },
+          body: body === undefined ? undefined : JSON.stringify(body),
+        });
+
+        const text = await response.text();
+        let payload;
+        try {
+          payload = JSON.parse(text);
+        } catch {
+          payload = text;
+        }
+
+        setStatus(response.status);
+        jsonEl.textContent = typeof payload === 'string' ? payload : JSON.stringify(payload, null, 2);
+      } catch (error) {
+        setStatus('NETWORK');
+        jsonEl.textContent = JSON.stringify(
+          { error: { code: 'NETWORK_ERROR', message: error.message } },
+          null,
+          2
+        );
+      }
+
+      timeEl.textContent = `Completed in ${Math.round(performance.now() - startedAt)} ms`;
+    }
+
+    document.querySelectorAll('button[data-url]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const method = button.dataset.method;
+        const url = button.dataset.url;
+        const body = button.dataset.body === undefined ? undefined : JSON.parse(button.dataset.body);
+        callApi(method, url, body);
+      });
+    });
+  </script>
+</body>
+</html>

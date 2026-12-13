@@ -1,0 +1,43 @@
+npm notice run cws-asip-m2-task2-automatic-source@1.0.0 test
+npm notice run node --test --test-concurrency=1 --test-timeout=120000 "tests/**/*.test.js"
+▶ POST /api/refresh/website-sessions — success cases
+  ✔ inserts 30 deterministic synthetic daily records and returns a summary (42.4809ms)
+  ✔ a repeated refresh updates existing records instead of duplicating them (21.3489ms)
+  ✔ exposes stored records and refresh history through read endpoints (21.1747ms)
+  ✔ GET /api/health reports the database as up (9.413ms)
+✔ POST /api/refresh/website-sessions — success cases (1679.3358ms)
+▶ POST /api/refresh/website-sessions — failure cases
+  ✔ rejects an invalid date with 422 and saves nothing (12.681ms)
+  ✔ rejects a negative session count with 422 and saves nothing (11.4116ms)
+  ✔ rejects missing input data with 422 (12.6929ms)
+  ✔ a rejected payload does not overwrite a previously stored date (15.5972ms)
+  ✔ returns 503 when PostgreSQL is unreachable and leaks no credentials (11.2759ms)
+  ✔ returns 500 and a FAILED run when the save operation fails (12.51ms)
+✔ POST /api/refresh/website-sessions — failure cases (76.6165ms)
+▶ isValidIsoDate
+  ✔ accepts real calendar dates, including a leap day (0.5535ms)
+  ✔ rejects impossible or malformed dates (0.1053ms)
+✔ isValidIsoDate (1.2643ms)
+▶ validateSessionRecords
+  ✔ accepts valid daily records without changing them (1.7043ms)
+  ✔ rejects an invalid calendar date (0.5577ms)
+  ✔ rejects a future reporting date (0.5987ms)
+  ✔ rejects a date before GA4 availability (0.3505ms)
+  ✔ rejects a negative session count (0.3092ms)
+  ✔ rejects fraction, string, and NaN session values (0.1729ms)
+  ✔ rejects a missing sessions value (0.1965ms)
+  ✔ rejects a missing reporting date and a missing sessions field together (0.1725ms)
+  ✔ rejects an empty records array (0.0919ms)
+  ✔ rejects a non-array records value (0.1002ms)
+  ✔ rejects duplicate reporting dates within one payload (0.1032ms)
+  ✔ rejects a record that is not an object (0.0692ms)
+  ✔ rejects more than 366 records in one refresh (0.1501ms)
+✔ validateSessionRecords (5.3091ms)
+ℹ tests 25
+ℹ suites 4
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2353.4366
