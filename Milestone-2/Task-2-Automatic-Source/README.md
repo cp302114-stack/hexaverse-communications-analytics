@@ -298,6 +298,7 @@ The 503 screenshots were produced by genuinely stopping PostgreSQL during the ru
 
 | File | Contents |
 |---|---|
+| `REFRESH_OUTPUT_AND_RERUN.md` | PR evidence summary — real captured refresh output, source and refresh time fields, saved format, rerun steps, verification |
 | `docs/Hexaverse_Milestone_2_Task_2_Subtask_1.md` / `.docx` | Subtask 1 report, including permission verification, synthetic-route approval status, and evidence register |
 | `docs/Hexaverse_Milestone_2_Task_2_Subtask_2.md` / `.docx` | Subtask 2 report — credential requirements, approved storage method, redaction controls, local test setup, verification and evidence |
 | `docs/Hexaverse_Milestone_2_Task_2_Subtask_3.md` / `.docx` | Subtask 3 report — repeatable refresh implementation, source and refresh timestamp in output, agreed data format, repeatability proof, and teammate handover |
