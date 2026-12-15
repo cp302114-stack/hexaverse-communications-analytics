@@ -183,11 +183,15 @@ A caller cannot override the synthetic label or `data_mode`.
 {
   "status": "SUCCESS",
   "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
   "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
   "dataMode": "SYNTHETIC",
   "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
   "liveIntegrationStatus": "PENDING_AUTHORIZATION",
   "refreshRunId": 1,
+  "refreshTimestamp": "2026-12-15T20:19:21.102Z",
   "inputMode": "SYNTHETIC_DATASET",
   "dateRange": { "from": "2026-11-13", "to": "2026-12-12" },
   "summary": {
@@ -196,9 +200,12 @@ A caller cannot override the synthetic label or `data_mode`.
     "updated": 0,
     "rejected": 0,
     "totalStoredRecords": 30
-  }
+  },
+  "durationMs": 16
 }
 ```
+
+The response includes both the source identity (`sourceSystem`, `sourceSystemLabel`, `sourceLabel`, `dataMode`, `disclaimer`, `inputMode`) and the refresh time (`refreshTimestamp`). Stored records returned by `GET /api/website-sessions` also include `refreshedAt`.
 
 ### Errors
 
@@ -293,7 +300,9 @@ The 503 screenshots were produced by genuinely stopping PostgreSQL during the ru
 |---|---|
 | `docs/Hexaverse_Milestone_2_Task_2_Subtask_1.md` / `.docx` | Subtask 1 report, including permission verification, synthetic-route approval status, and evidence register |
 | `docs/Hexaverse_Milestone_2_Task_2_Subtask_2.md` / `.docx` | Subtask 2 report — credential requirements, approved storage method, redaction controls, local test setup, verification and evidence |
+| `docs/Hexaverse_Milestone_2_Task_2_Subtask_3.md` / `.docx` | Subtask 3 report — repeatable refresh implementation, source and refresh timestamp in output, agreed data format, repeatability proof, and teammate handover |
 | `docs/subtask-2-evidence.txt` | Captured outputs for credential status, secret hygiene scan, git ignore/tracking checks, unit tests, and the full test suite |
+| `docs/subtask-3-evidence.txt` | Captured first and repeated refresh responses, stored rows, read endpoints, and test summary from a real local PostgreSQL run |
 | `docs/source-access-decision.md` | Why GA4, intended metric, proposed read-only route, authorization definition, blockers, permission/approval records |
 | `docs/permission-verification-record.md` | PV-01 — permission verification with the account owner or project staff (pending confirmation) |
 | `docs/synthetic-route-approval-record.md` | AR-01 — synthetic test route approval record (approval pending) |
@@ -308,7 +317,7 @@ The 503 screenshots were produced by genuinely stopping PostgreSQL during the ru
 | `data/synthetic-ga4-website-sessions.json` | Bundled 60-day synthetic GA4-style dataset |
 | `data/synthetic-ga4-website-sessions.csv` | Same dataset in CSV (`reporting_date,sessions,source,generated_at,data_label`) |
 
-Raw outputs: `docs/test-run-output.txt`, `docs/handover-validation.txt`, `docs/database-verification.txt`, `docs/relevance-improvement-evidence.txt`, `docs/subtask-2-evidence.txt`.
+Raw outputs: `docs/test-run-output.txt`, `docs/handover-validation.txt`, `docs/database-verification.txt`, `docs/subtask-3-evidence.txt`, `docs/relevance-improvement-evidence.txt`, `docs/subtask-2-evidence.txt`.
 
 ---
 

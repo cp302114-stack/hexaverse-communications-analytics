@@ -1,5 +1,6 @@
 DATABASE VERIFICATION — local PostgreSQL (genuine query output)
 SYNTHETIC DATASET.
+Captured: 2026-12-16
 
 Session summary (30 rows across 30 unique dates after two refreshes):
 {
@@ -7,75 +8,65 @@ Session summary (30 rows across 30 unique dates after two refreshes):
   "distinct_dates": 30,
   "first_date": "2026-11-13",
   "last_date": "2026-12-12",
-  "min_sessions": 338,
-  "max_sessions": 733,
-  "distinct_labels": 1
+  "min_sessions": 379,
+  "max_sessions": 674,
+  "synthetic_rows": 30,
+  "labelled_rows": 30,
+  "distinct_labels": 1,
+  "distinct_refreshed_at": 1,
+  "rows_linked_to_run_2": 30
 }
 
-Newest three stored rows:
+Newest five stored rows:
 [
   {
     "reporting_date": "2026-12-12",
-    "sessions": 517,
+    "sessions": 452,
     "source_system": "GA4",
     "data_mode": "SYNTHETIC",
     "source_label": "SYNTHETIC DATASET.",
-    "refreshed_at": "2026-12-13 20:16:31 IST"
+    "refreshed_at": "2026-12-16 01:49:21 IST"
   },
   {
     "reporting_date": "2026-12-11",
-    "sessions": 702,
+    "sessions": 588,
     "source_system": "GA4",
     "data_mode": "SYNTHETIC",
     "source_label": "SYNTHETIC DATASET.",
-    "refreshed_at": "2026-12-13 20:16:31 IST"
+    "refreshed_at": "2026-12-16 01:49:21 IST"
   },
   {
     "reporting_date": "2026-12-10",
-    "sessions": 684,
+    "sessions": 614,
     "source_system": "GA4",
     "data_mode": "SYNTHETIC",
     "source_label": "SYNTHETIC DATASET.",
-    "refreshed_at": "2026-12-13 20:16:31 IST"
+    "refreshed_at": "2026-12-16 01:49:21 IST"
+  },
+  {
+    "reporting_date": "2026-12-09",
+    "sessions": 580,
+    "source_system": "GA4",
+    "data_mode": "SYNTHETIC",
+    "source_label": "SYNTHETIC DATASET.",
+    "refreshed_at": "2026-12-16 01:49:21 IST"
+  },
+  {
+    "reporting_date": "2026-12-08",
+    "sessions": 635,
+    "source_system": "GA4",
+    "data_mode": "SYNTHETIC",
+    "source_label": "SYNTHETIC DATASET.",
+    "refreshed_at": "2026-12-16 01:49:21 IST"
   }
 ]
 
 Refresh audit trail:
 [
   {
-    "id": "5",
-    "status": "FAILED",
-    "input_mode": "INJECTED_TEST_PAYLOAD",
-    "records_received": 0,
-    "records_inserted": 0,
-    "records_updated": 0,
-    "records_rejected": 0,
-    "error_code": "VALIDATION_FAILED"
-  },
-  {
-    "id": "4",
-    "status": "FAILED",
-    "input_mode": "INJECTED_TEST_PAYLOAD",
-    "records_received": 1,
-    "records_inserted": 0,
-    "records_updated": 0,
-    "records_rejected": 1,
-    "error_code": "VALIDATION_FAILED"
-  },
-  {
-    "id": "3",
-    "status": "FAILED",
-    "input_mode": "INJECTED_TEST_PAYLOAD",
-    "records_received": 1,
-    "records_inserted": 0,
-    "records_updated": 0,
-    "records_rejected": 1,
-    "error_code": "VALIDATION_FAILED"
-  },
-  {
     "id": "2",
     "status": "SUCCESS",
-    "input_mode": "SYNTHETIC_GENERATOR",
+    "input_mode": "SYNTHETIC_DATASET",
     "records_received": 30,
     "records_inserted": 0,
     "records_updated": 30,
@@ -85,7 +76,7 @@ Refresh audit trail:
   {
     "id": "1",
     "status": "SUCCESS",
-    "input_mode": "SYNTHETIC_GENERATOR",
+    "input_mode": "SYNTHETIC_DATASET",
     "records_received": 30,
     "records_inserted": 30,
     "records_updated": 0,

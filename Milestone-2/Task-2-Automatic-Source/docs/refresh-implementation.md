@@ -3,7 +3,10 @@
 **Project:** Hexaverse — CWS Communications Analytics Dashboard
 **Task:** Milestone 2, Task 2 — Automatic Source Refresh
 **Metric:** GA4 Website Sessions, one row per calendar date
-**Status:** Working with a team-selected local synthetic source. GA4 live access is pending authorization; formal CWS/project-staff approval of the test route is not documented.
+**Status:** Working with a team-selected local synthetic source. GA4 live access is pending authorization; formal approval of the test route is not documented.
+
+**Formal Subtask 3 report:** `docs/Hexaverse_Milestone_2_Task_2_Subtask_3.md` / `.docx`
+**Captured Subtask 3 evidence:** `docs/subtask-3-evidence.txt`, `docs/database-verification.txt`, `docs/handover-validation.txt`
 
 ---
 
