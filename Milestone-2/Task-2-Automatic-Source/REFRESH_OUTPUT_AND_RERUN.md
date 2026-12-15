@@ -7,7 +7,7 @@
 
 > **SYNTHETIC DATASET.** Daily website session values are generated locally by a synthetic GA4-style test source. GA4 live integration is **PENDING AUTHORIZATION — NOT CONNECTED**. No CWS property, Google API call, credential, or CWS approval is used or claimed. Permission verification (PV-01) and synthetic-route approval (AR-01) remain pending in `docs/permission-verification-record.md` and `docs/synthetic-route-approval-record.md`.
 
-Raw transcript: `docs/subtask-3-evidence.txt`. Direct database checks: `docs/database-verification.txt`.
+Raw transcript: `docs/subtask-3-evidence.txt`. Direct database checks: `docs/database-verification.txt`. Reviewable implementation and standalone run: `IMPLEMENTATION_AND_RUN_REVIEW.md` and `docs/pr-review-run.txt`.
 
 ---
 
@@ -218,6 +218,14 @@ Optional full handover check (with the API running in another terminal) and auto
 npm run smoke
 npm test
 ```
+
+Standalone review run (starts its own temporary PostgreSQL 18 cluster, performs two real HTTP refreshes, reads the saved rows with SQL, and prints the result):
+
+```bash
+npm run review:run
+```
+
+The captured output is in `docs/pr-review-run.txt`; the implementation map and captured result are in `IMPLEMENTATION_AND_RUN_REVIEW.md`.
 
 The local test console at http://localhost:4000 provides the same actions through buttons and shows the synthetic and pending-authorization labels.
 

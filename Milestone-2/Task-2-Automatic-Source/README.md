@@ -280,6 +280,14 @@ npm run smoke
 
 It calls health, two refreshes, both read endpoints, and three invalid payloads, printing each response verbatim.
 
+### Standalone reviewable run
+
+```bash
+npm run review:run
+```
+
+This starts its own temporary PostgreSQL 18 cluster, applies the schema, runs the real Express app, performs two real HTTP refreshes, and prints the saved rows, audit rows, and checks. No database credentials are printed. The committed transcript is `docs/pr-review-run.txt`.
+
 ---
 
 ## 9. Screenshots and evidence
@@ -299,6 +307,8 @@ The 503 screenshots were produced by genuinely stopping PostgreSQL during the ru
 | File | Contents |
 |---|---|
 | `REFRESH_OUTPUT_AND_RERUN.md` | PR evidence summary — real captured refresh output, source and refresh time fields, saved format, rerun steps, verification |
+| `IMPLEMENTATION_AND_RUN_REVIEW.md` | Reviewable implementation map with actual code excerpts and a standalone run showing the saved PostgreSQL result |
+| `docs/pr-review-run.txt` | Real captured output of `npm run review:run` (first/repeated refresh, read API, saved rows, audit rows, 6/6 checks) |
 | `docs/Hexaverse_Milestone_2_Task_2_Subtask_1.md` / `.docx` | Subtask 1 report, including permission verification, synthetic-route approval status, and evidence register |
 | `docs/Hexaverse_Milestone_2_Task_2_Subtask_2.md` / `.docx` | Subtask 2 report — credential requirements, approved storage method, redaction controls, local test setup, verification and evidence |
 | `docs/Hexaverse_Milestone_2_Task_2_Subtask_3.md` / `.docx` | Subtask 3 report — repeatable refresh implementation, source and refresh timestamp in output, agreed data format, repeatability proof, and teammate handover |
