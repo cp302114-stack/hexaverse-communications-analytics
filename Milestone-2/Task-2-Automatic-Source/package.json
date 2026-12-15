@@ -16,6 +16,7 @@
     "test:integration": "node --test --test-timeout=120000 \"tests/integration/*.test.js\"",
     "smoke": "node scripts/smoke-test.js",
     "review:run": "node scripts/review-refresh-run.js",
+    "test:subtask4": "node scripts/subtask-4-test.js",
     "evidence": "node scripts/run-evidence.js",
     "credentials:status": "node scripts/credential-status.js",
     "secrets:check": "node scripts/verify-secret-hygiene.js"

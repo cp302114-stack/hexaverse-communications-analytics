@@ -269,6 +269,7 @@ fail 0
 
 - `npm run test:unit` — validator, dataset, credential configuration, redaction, logger, and scanner tests (26 tests)
 - `npm run test:integration` — HTTP + database tests only (11 tests), including a refresh using runtime-generated credentials loaded from an environment object and assertions that the connection string and password never appear in API responses
+- `npm run test:subtask4` — fresh success and safe-failure test: one successful refresh, invalid input (422), database unavailable (503), and credential-leak scan; captures `docs/subtask-4-evidence.txt` when run with output redirection
 
 ### Live handover smoke test
 
@@ -312,6 +313,8 @@ The 503 screenshots were produced by genuinely stopping PostgreSQL during the ru
 | `docs/Hexaverse_Milestone_2_Task_2_Subtask_1.md` / `.docx` | Subtask 1 report, including permission verification, synthetic-route approval status, and evidence register |
 | `docs/Hexaverse_Milestone_2_Task_2_Subtask_2.md` / `.docx` | Subtask 2 report — credential requirements, approved storage method, redaction controls, local test setup, verification and evidence |
 | `docs/Hexaverse_Milestone_2_Task_2_Subtask_3.md` / `.docx` | Subtask 3 report — repeatable refresh implementation, source and refresh timestamp in output, agreed data format, repeatability proof, and teammate handover |
+| `docs/Hexaverse_Milestone_2_Task_2_Subtask_4.md` / `.docx` | Subtask 4 report — one successful refresh test, safe failure tests (invalid input 422 and database unavailable 503), error visibility, credential non-exposure, and retry/help actions |
+| `docs/subtask-4-evidence.txt` | Captured Subtask 4 run — success response and saved SQL result, invalid-input 422 response and audit row, database-unavailable 503 response, credential scan, 8/8 checks |
 | `docs/subtask-2-evidence.txt` | Captured outputs for credential status, secret hygiene scan, git ignore/tracking checks, unit tests, and the full test suite |
 | `docs/subtask-3-evidence.txt` | Captured first and repeated refresh responses, stored rows, read endpoints, and test summary from a real local PostgreSQL run |
 | `docs/source-access-decision.md` | Why GA4, intended metric, proposed read-only route, authorization definition, blockers, permission/approval records |

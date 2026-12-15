@@ -1,0 +1,144 @@
+=== CWS ASIP — Milestone 2 Task 2 Subtask 4 — Success and Failure Test ===
+Command: npm run test:subtask4
+Started: 2026-12-15T20:54:52.813Z
+Source label: SYNTHETIC DATASET.
+GA4 live integration: PENDING_AUTHORIZATION — NOT CONNECTED
+Database: temporary local PostgreSQL 18 cluster (ephemeral); no external or CWS database used
+Credential check: runtime-generated synthetic test password; values are never printed
+
+HTTP 200 POST /api/refresh/website-sessions (success test, body {})
+
+--- Success refresh response ---
+{
+  "status": "SUCCESS",
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "refreshRunId": 1,
+  "refreshTimestamp": "2026-12-15T20:54:59.465Z",
+  "inputMode": "SYNTHETIC_DATASET",
+  "dateRange": {
+    "from": "2026-11-13",
+    "to": "2026-12-12"
+  },
+  "summary": {
+    "received": 30,
+    "inserted": 30,
+    "updated": 0,
+    "rejected": 0,
+    "totalStoredRecords": 30
+  },
+  "durationMs": 26
+}
+
+--- Stored result after success (SQL) ---
+{
+  "stored_rows": 30,
+  "distinct_dates": 30,
+  "synthetic_rows": 30,
+  "labelled_rows": 30,
+  "first_date": "2026-11-13",
+  "last_date": "2026-12-12"
+}
+
+--- Sample saved row (SQL) ---
+{
+  "reporting_date": "2026-12-12",
+  "sessions": 452,
+  "source_system": "GA4",
+  "data_mode": "SYNTHETIC",
+  "source_label": "SYNTHETIC DATASET.",
+  "refreshed_at": "2026-12-15T20:54:59.465Z",
+  "last_refresh_run_id": "1"
+}
+
+HTTP request payload for invalid-input failure:
+
+--- Invalid input payload ---
+{
+  "records": [
+    {
+      "reportingDate": "2026-02-30",
+      "sessions": 120
+    }
+  ]
+}
+HTTP 422 POST /api/refresh/website-sessions (failure test: invalid date)
+
+--- Invalid-input failure response ---
+{
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "The refresh payload failed validation. No records were saved.",
+    "details": [
+      {
+        "index": 0,
+        "field": "reportingDate",
+        "message": "must be a real calendar date in YYYY-MM-DD format (for example 2026-12-01)."
+      }
+    ]
+  }
+}
+
+--- Stored result after invalid input (SQL) ---
+{
+  "stored_rows": 30,
+  "distinct_dates": 30
+}
+
+--- Failed audit row (SQL analytics.refresh_runs) ---
+{
+  "id": "2",
+  "status": "FAILED",
+  "input_mode": "INJECTED_TEST_PAYLOAD",
+  "records_received": 1,
+  "records_rejected": 1,
+  "error_code": "VALIDATION_FAILED",
+  "error_message": "record[0].reportingDate: must be a real calendar date in YYYY-MM-DD format (for example 2026-12-01)."
+}
+
+Stopping local PostgreSQL to test unavailable-access handling...
+HTTP 503 POST /api/refresh/website-sessions (failure test: database stopped)
+
+--- Database-unavailable failure response ---
+{
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "error": {
+    "code": "DATABASE_UNAVAILABLE",
+    "message": "The database is unavailable, so the refresh was not applied. Try again once PostgreSQL is reachable."
+  }
+}
+
+--- Subtask 4 checks ---
+PASS  success test returned HTTP 200 and inserted 30 rows
+PASS  success response carries synthetic label and pending live status
+PASS  success saved 30 rows for 30 distinct dates with synthetic labels
+PASS  invalid input returned HTTP 422 with visible VALIDATION_FAILED error
+PASS  invalid input wrote no session rows and recorded a FAILED audit run
+PASS  database unavailable returned HTTP 503 with visible DATABASE_UNAVAILABLE error
+PASS  error responses remain labelled synthetic and pending authorization
+PASS  no tested response exposes password, connection string, host:port, or DATABASE_URL
+Response credential scan: 3 responses checked (success refresh, invalid input failure, database unavailable failure); leaks found: 0.
+
+Result: 8/8 checks passed.
+Finished: 2026-12-15T20:55:00.005Z
