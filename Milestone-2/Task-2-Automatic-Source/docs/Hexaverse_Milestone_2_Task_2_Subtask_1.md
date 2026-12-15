@@ -593,6 +593,21 @@ Unavailable evidence is marked pending. No evidence ID refers to a document or m
 - The API is unauthenticated and intended for local development only.
 - The unique key is the reporting date alone; overlapping synthetic rows must be cleared or isolated before live data is loaded.
 
+### 10.5 Permission verification and approval status
+
+This section consolidates the permission and approval evidence for Subtask 1 and Task 2. Both records remain pending; no external permission verification or written approval is claimed.
+
+| Check or record | Evidence and current status |
+|---|---|
+| Internal records check — 13 December 2026 | The team checked the available project records for any evidence that permission had been requested or granted: this report, the source-access decision, secure-configuration notes, the Milestone 1 missing-evidence register, test logs, screenshots, and the repository file list. No email, message, meeting note, signed approval, or other written communication about GA4 access or the synthetic test route was found. |
+| PV-01 — permission verification (`docs/permission-verification-record.md`) | **Pending confirmation.** Contact person, role, date, and method are not recorded. No request is recorded as sent and no response has been received. GA4 property access, test-property availability, and any restrictions remain unknown. Evidence: E-06 draft request; E-08 response pending. |
+| AR-01 — synthetic test route approval (`docs/synthetic-route-approval-record.md`) | **Approval pending.** The route is team-selected, implemented, and locally tested only. The approving person is not recorded, the date of approval is "Not approved", and no conditions or written approval exist. Evidence: E-07 draft request; E-09 approval pending. |
+| Message A — permission request (`docs/message-a-permission-request.md`) | Prepared 13 December 2026. **Status: drafted, not sent.** |
+| Message B — synthetic-route approval request (`docs/message-b-synthetic-route-approval-request.md`) | Prepared 13 December 2026. **Status: drafted, not sent.** |
+| External verification with CWS or project staff | **Not performed.** No contact record exists, and the internal records check is not a substitute for a response from the CWS account owner or project staff. |
+
+**Required next action:** send Message A and Message B, record the recipient's name, role, date, method, and written response, and update PV-01 and AR-01 only when genuine written confirmation is received. Until then, the authorised access route remains the proposed read-only GA4 Data API route, and the current implementation remains a labelled synthetic refresh with no live platform connection.
+
 ---
 
 ## 11. Conclusion
