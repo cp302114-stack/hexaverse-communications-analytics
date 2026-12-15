@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-13T14:45:56.597Z",
-  "note": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS. Captured from real local execution.",
-  "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
+  "generatedAt": "2026-12-15T19:41:02.167Z",
+  "note": "Captured from real local execution using the synthetic dataset.",
+  "sourceLabel": "SYNTHETIC DATASET.",
   "screenshots": [
     "01-test-console-synthetic-banner.png",
     "02-refresh-success-inserted.png",
@@ -27,12 +27,12 @@
         "metric": "website_sessions",
         "metricLabel": "Website Sessions",
         "dataMode": "SYNTHETIC",
-        "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-        "disclaimer": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS. These daily website session values are generated locally by a synthetic GA4-style test source. No CWS GA4 property, Google credential, or Google API is used.",
+        "sourceLabel": "SYNTHETIC DATASET.",
+        "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
         "liveIntegrationStatus": "PENDING_AUTHORIZATION",
         "refreshRunId": 1,
-        "refreshTimestamp": "2026-12-13T14:45:53.982Z",
-        "inputMode": "SYNTHETIC_GENERATOR",
+        "refreshTimestamp": "2026-12-15T19:40:57.891Z",
+        "inputMode": "SYNTHETIC_DATASET",
         "dateRange": {
           "from": "2026-11-13",
           "to": "2026-12-12"
@@ -44,7 +44,7 @@
           "rejected": 0,
           "totalStoredRecords": 30
         },
-        "durationMs": 18
+        "durationMs": 67
       }
     },
     {
@@ -58,12 +58,12 @@
         "metric": "website_sessions",
         "metricLabel": "Website Sessions",
         "dataMode": "SYNTHETIC",
-        "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-        "disclaimer": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS. These daily website session values are generated locally by a synthetic GA4-style test source. No CWS GA4 property, Google credential, or Google API is used.",
+        "sourceLabel": "SYNTHETIC DATASET.",
+        "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
         "liveIntegrationStatus": "PENDING_AUTHORIZATION",
         "refreshRunId": 2,
-        "refreshTimestamp": "2026-12-13T14:45:54.223Z",
-        "inputMode": "SYNTHETIC_GENERATOR",
+        "refreshTimestamp": "2026-12-15T19:40:58.291Z",
+        "inputMode": "SYNTHETIC_DATASET",
         "dateRange": {
           "from": "2026-11-13",
           "to": "2026-12-12"
@@ -75,7 +75,7 @@
           "rejected": 0,
           "totalStoredRecords": 30
         },
-        "durationMs": 13
+        "durationMs": 41
       }
     },
     {
@@ -88,90 +88,90 @@
         "metric": "website_sessions",
         "metricLabel": "Website Sessions",
         "dataMode": "SYNTHETIC",
-        "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-        "disclaimer": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS. These daily website session values are generated locally by a synthetic GA4-style test source. No CWS GA4 property, Google credential, or Google API is used.",
+        "sourceLabel": "SYNTHETIC DATASET.",
+        "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
         "liveIntegrationStatus": "PENDING_AUTHORIZATION",
         "count": 10,
         "records": [
           {
             "reportingDate": "2026-12-12",
-            "sessions": 517,
+            "sessions": 452,
             "sourceSystem": "GA4",
             "dataMode": "SYNTHETIC",
-            "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-            "refreshedAt": "2026-12-13T14:45:54.223Z"
+            "sourceLabel": "SYNTHETIC DATASET.",
+            "refreshedAt": "2026-12-15T19:40:58.291Z"
           },
           {
             "reportingDate": "2026-12-11",
-            "sessions": 702,
+            "sessions": 588,
             "sourceSystem": "GA4",
             "dataMode": "SYNTHETIC",
-            "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-            "refreshedAt": "2026-12-13T14:45:54.223Z"
+            "sourceLabel": "SYNTHETIC DATASET.",
+            "refreshedAt": "2026-12-15T19:40:58.291Z"
           },
           {
             "reportingDate": "2026-12-10",
-            "sessions": 684,
+            "sessions": 614,
             "sourceSystem": "GA4",
             "dataMode": "SYNTHETIC",
-            "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-            "refreshedAt": "2026-12-13T14:45:54.223Z"
+            "sourceLabel": "SYNTHETIC DATASET.",
+            "refreshedAt": "2026-12-15T19:40:58.291Z"
           },
           {
             "reportingDate": "2026-12-09",
-            "sessions": 710,
+            "sessions": 580,
             "sourceSystem": "GA4",
             "dataMode": "SYNTHETIC",
-            "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-            "refreshedAt": "2026-12-13T14:45:54.223Z"
+            "sourceLabel": "SYNTHETIC DATASET.",
+            "refreshedAt": "2026-12-15T19:40:58.291Z"
           },
           {
             "reportingDate": "2026-12-08",
-            "sessions": 733,
+            "sessions": 635,
             "sourceSystem": "GA4",
             "dataMode": "SYNTHETIC",
-            "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-            "refreshedAt": "2026-12-13T14:45:54.223Z"
+            "sourceLabel": "SYNTHETIC DATASET.",
+            "refreshedAt": "2026-12-15T19:40:58.291Z"
           },
           {
             "reportingDate": "2026-12-07",
-            "sessions": 700,
+            "sessions": 574,
             "sourceSystem": "GA4",
             "dataMode": "SYNTHETIC",
-            "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-            "refreshedAt": "2026-12-13T14:45:54.223Z"
+            "sourceLabel": "SYNTHETIC DATASET.",
+            "refreshedAt": "2026-12-15T19:40:58.291Z"
           },
           {
             "reportingDate": "2026-12-06",
-            "sessions": 519,
+            "sessions": 407,
             "sourceSystem": "GA4",
             "dataMode": "SYNTHETIC",
-            "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-            "refreshedAt": "2026-12-13T14:45:54.223Z"
+            "sourceLabel": "SYNTHETIC DATASET.",
+            "refreshedAt": "2026-12-15T19:40:58.291Z"
           },
           {
             "reportingDate": "2026-12-05",
-            "sessions": 365,
+            "sessions": 397,
             "sourceSystem": "GA4",
             "dataMode": "SYNTHETIC",
-            "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-            "refreshedAt": "2026-12-13T14:45:54.223Z"
+            "sourceLabel": "SYNTHETIC DATASET.",
+            "refreshedAt": "2026-12-15T19:40:58.291Z"
           },
           {
             "reportingDate": "2026-12-04",
-            "sessions": 526,
+            "sessions": 601,
             "sourceSystem": "GA4",
             "dataMode": "SYNTHETIC",
-            "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-            "refreshedAt": "2026-12-13T14:45:54.223Z"
+            "sourceLabel": "SYNTHETIC DATASET.",
+            "refreshedAt": "2026-12-15T19:40:58.291Z"
           },
           {
             "reportingDate": "2026-12-03",
-            "sessions": 597,
+            "sessions": 660,
             "sourceSystem": "GA4",
             "dataMode": "SYNTHETIC",
-            "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-            "refreshedAt": "2026-12-13T14:45:54.223Z"
+            "sourceLabel": "SYNTHETIC DATASET.",
+            "refreshedAt": "2026-12-15T19:40:58.291Z"
           }
         ]
       }
@@ -186,8 +186,8 @@
         "metric": "website_sessions",
         "metricLabel": "Website Sessions",
         "dataMode": "SYNTHETIC",
-        "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-        "disclaimer": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS. These daily website session values are generated locally by a synthetic GA4-style test source. No CWS GA4 property, Google credential, or Google API is used.",
+        "sourceLabel": "SYNTHETIC DATASET.",
+        "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
         "liveIntegrationStatus": "PENDING_AUTHORIZATION",
         "error": {
           "code": "VALIDATION_FAILED",
@@ -212,8 +212,8 @@
         "metric": "website_sessions",
         "metricLabel": "Website Sessions",
         "dataMode": "SYNTHETIC",
-        "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-        "disclaimer": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS. These daily website session values are generated locally by a synthetic GA4-style test source. No CWS GA4 property, Google credential, or Google API is used.",
+        "sourceLabel": "SYNTHETIC DATASET.",
+        "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
         "liveIntegrationStatus": "PENDING_AUTHORIZATION",
         "error": {
           "code": "VALIDATION_FAILED",
@@ -238,8 +238,8 @@
         "metric": "website_sessions",
         "metricLabel": "Website Sessions",
         "dataMode": "SYNTHETIC",
-        "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-        "disclaimer": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS. These daily website session values are generated locally by a synthetic GA4-style test source. No CWS GA4 property, Google credential, or Google API is used.",
+        "sourceLabel": "SYNTHETIC DATASET.",
+        "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
         "liveIntegrationStatus": "PENDING_AUTHORIZATION",
         "error": {
           "code": "VALIDATION_FAILED",
@@ -264,8 +264,8 @@
         "metric": "website_sessions",
         "metricLabel": "Website Sessions",
         "dataMode": "SYNTHETIC",
-        "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-        "disclaimer": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS. These daily website session values are generated locally by a synthetic GA4-style test source. No CWS GA4 property, Google credential, or Google API is used.",
+        "sourceLabel": "SYNTHETIC DATASET.",
+        "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
         "liveIntegrationStatus": "PENDING_AUTHORIZATION",
         "count": 5,
         "runs": [
@@ -275,8 +275,8 @@
             "dataMode": "SYNTHETIC",
             "status": "FAILED",
             "inputMode": "INJECTED_TEST_PAYLOAD",
-            "refreshTimestamp": "2026-12-13T14:45:55.162Z",
-            "completedAt": "2026-12-13T14:45:55.162Z",
+            "refreshTimestamp": "2026-12-15T19:40:59.764Z",
+            "completedAt": "2026-12-15T19:40:59.764Z",
             "recordsReceived": 0,
             "recordsInserted": 0,
             "recordsUpdated": 0,
@@ -290,8 +290,8 @@
             "dataMode": "SYNTHETIC",
             "status": "FAILED",
             "inputMode": "INJECTED_TEST_PAYLOAD",
-            "refreshTimestamp": "2026-12-13T14:45:54.933Z",
-            "completedAt": "2026-12-13T14:45:54.933Z",
+            "refreshTimestamp": "2026-12-15T19:40:59.420Z",
+            "completedAt": "2026-12-15T19:40:59.420Z",
             "recordsReceived": 1,
             "recordsInserted": 0,
             "recordsUpdated": 0,
@@ -305,8 +305,8 @@
             "dataMode": "SYNTHETIC",
             "status": "FAILED",
             "inputMode": "INJECTED_TEST_PAYLOAD",
-            "refreshTimestamp": "2026-12-13T14:45:54.705Z",
-            "completedAt": "2026-12-13T14:45:54.705Z",
+            "refreshTimestamp": "2026-12-15T19:40:59.051Z",
+            "completedAt": "2026-12-15T19:40:59.051Z",
             "recordsReceived": 1,
             "recordsInserted": 0,
             "recordsUpdated": 0,
@@ -319,9 +319,9 @@
             "sourceSystem": "GA4",
             "dataMode": "SYNTHETIC",
             "status": "SUCCESS",
-            "inputMode": "SYNTHETIC_GENERATOR",
-            "refreshTimestamp": "2026-12-13T14:45:54.223Z",
-            "completedAt": "2026-12-13T14:45:54.227Z",
+            "inputMode": "SYNTHETIC_DATASET",
+            "refreshTimestamp": "2026-12-15T19:40:58.291Z",
+            "completedAt": "2026-12-15T19:40:58.299Z",
             "recordsReceived": 30,
             "recordsInserted": 0,
             "recordsUpdated": 30,
@@ -334,9 +334,9 @@
             "sourceSystem": "GA4",
             "dataMode": "SYNTHETIC",
             "status": "SUCCESS",
-            "inputMode": "SYNTHETIC_GENERATOR",
-            "refreshTimestamp": "2026-12-13T14:45:53.982Z",
-            "completedAt": "2026-12-13T14:45:53.991Z",
+            "inputMode": "SYNTHETIC_DATASET",
+            "refreshTimestamp": "2026-12-15T19:40:57.891Z",
+            "completedAt": "2026-12-15T19:40:57.908Z",
             "recordsReceived": 30,
             "recordsInserted": 30,
             "recordsUpdated": 0,
@@ -359,10 +359,10 @@
         "metric": "website_sessions",
         "metricLabel": "Website Sessions",
         "dataMode": "SYNTHETIC",
-        "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-        "disclaimer": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS. These daily website session values are generated locally by a synthetic GA4-style test source. No CWS GA4 property, Google credential, or Google API is used.",
+        "sourceLabel": "SYNTHETIC DATASET.",
+        "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
         "liveIntegrationStatus": "PENDING_AUTHORIZATION",
-        "uptimeSeconds": 4
+        "uptimeSeconds": 13
       }
     },
     {
@@ -375,8 +375,8 @@
         "metric": "website_sessions",
         "metricLabel": "Website Sessions",
         "dataMode": "SYNTHETIC",
-        "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-        "disclaimer": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS. These daily website session values are generated locally by a synthetic GA4-style test source. No CWS GA4 property, Google credential, or Google API is used.",
+        "sourceLabel": "SYNTHETIC DATASET.",
+        "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
         "liveIntegrationStatus": "PENDING_AUTHORIZATION",
         "error": {
           "code": "DATABASE_UNAVAILABLE",
@@ -396,8 +396,8 @@
         "metric": "website_sessions",
         "metricLabel": "Website Sessions",
         "dataMode": "SYNTHETIC",
-        "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
-        "disclaimer": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS. These daily website session values are generated locally by a synthetic GA4-style test source. No CWS GA4 property, Google credential, or Google API is used.",
+        "sourceLabel": "SYNTHETIC DATASET.",
+        "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
         "liveIntegrationStatus": "PENDING_AUTHORIZATION",
         "message": "PostgreSQL is not reachable. Refresh requests will return 503."
       }

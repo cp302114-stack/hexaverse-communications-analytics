@@ -1,0 +1,376 @@
+{
+  "dataset": "synthetic-ga4-website-sessions",
+  "description": "Fictional daily GA4-style Website Sessions for local workflow testing. Not CWS data.",
+  "source": "synthetic_ga4",
+  "metric": "sessions",
+  "dataMode": "SYNTHETIC",
+  "dateRange": {
+    "from": "2026-10-14",
+    "to": "2026-12-12",
+    "days": 60
+  },
+  "generatedAt": "2026-12-13T00:00:00.000Z",
+  "disclaimer": "SYNTHETIC DATASET.",
+  "records": [
+    {
+      "reportingDate": "2026-10-14",
+      "sessions": 538,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-15",
+      "sessions": 553,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-16",
+      "sessions": 550,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-17",
+      "sessions": 408,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-18",
+      "sessions": 409,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-19",
+      "sessions": 611,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-20",
+      "sessions": 602,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-21",
+      "sessions": 624,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-22",
+      "sessions": 570,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-23",
+      "sessions": 561,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-24",
+      "sessions": 427,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-25",
+      "sessions": 411,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-26",
+      "sessions": 607,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-27",
+      "sessions": 641,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-28",
+      "sessions": 579,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-29",
+      "sessions": 569,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-30",
+      "sessions": 561,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-10-31",
+      "sessions": 460,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-01",
+      "sessions": 385,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-02",
+      "sessions": 574,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-03",
+      "sessions": 587,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-04",
+      "sessions": 604,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-05",
+      "sessions": 539,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-06",
+      "sessions": 567,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-07",
+      "sessions": 430,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-08",
+      "sessions": 358,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-09",
+      "sessions": 546,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-10",
+      "sessions": 533,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-11",
+      "sessions": 502,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-12",
+      "sessions": 613,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-13",
+      "sessions": 597,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-14",
+      "sessions": 379,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-15",
+      "sessions": 419,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-16",
+      "sessions": 577,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-17",
+      "sessions": 600,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-18",
+      "sessions": 593,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-19",
+      "sessions": 586,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-20",
+      "sessions": 615,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-21",
+      "sessions": 564,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-22",
+      "sessions": 447,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-23",
+      "sessions": 673,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-24",
+      "sessions": 621,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-25",
+      "sessions": 674,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-26",
+      "sessions": 610,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-27",
+      "sessions": 614,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-28",
+      "sessions": 475,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-29",
+      "sessions": 458,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-11-30",
+      "sessions": 641,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-12-01",
+      "sessions": 627,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-12-02",
+      "sessions": 548,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-12-03",
+      "sessions": 660,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-12-04",
+      "sessions": 601,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-12-05",
+      "sessions": 397,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-12-06",
+      "sessions": 407,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-12-07",
+      "sessions": 574,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-12-08",
+      "sessions": 635,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-12-09",
+      "sessions": 580,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-12-10",
+      "sessions": 614,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-12-11",
+      "sessions": 588,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    },
+    {
+      "reportingDate": "2026-12-12",
+      "sessions": 452,
+      "source": "synthetic_ga4",
+      "generatedAt": "2026-12-13T00:00:00.000Z"
+    }
+  ]
+}

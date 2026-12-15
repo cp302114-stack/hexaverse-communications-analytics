@@ -4,21 +4,20 @@
 **Milestone:** 2, Task 2 — Automatic Source Refresh
 **Metric:** GA4 Website Sessions (daily)
 **Author:** Hexaverse development team
-**Date:** 2026-12-13
-**Status:** Local implementation and testing complete. GA4 integration **pending authorization and not connected**.
+**Date:** 2026-12-16
+**Status:** Local implementation and testing complete. The synthetic test route is team-selected; formal CWS/project-staff approval is not documented. GA4 integration is **pending authorization and not connected**.
 
-> **SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.**
 > No CWS GA4 property, Google credential, API response, or CWS approval is used anywhere in this task.
 
 ---
 
 ## 1. Summary
 
-The automatic source refresh workflow is built, tested, and documented inside `ASIP/M2/TASK_2/Task-2-Automatic-Source/`.
+The automatic source refresh workflow is built, tested, and documented inside `Milestone-2/Task-2-Automatic-Source/`.
 
 It provides a repeatable refresh that:
 
-- Reads daily website-session records from a clearly labelled synthetic GA4-style source.
+- Reads daily website-session records from a clearly labelled synthetic GA4-style source: a verified 60-day dataset with a deterministic generator fallback.
 - Validates every record before writing.
 - Stores one row per reporting date in PostgreSQL.
 - Updates rather than duplicates on repeated refreshes.
@@ -26,7 +25,7 @@ It provides a repeatable refresh that:
 - Returns a refresh summary and exposes stored data through read endpoints.
 - Labels every response, row, screen, and document as synthetic.
 
-Because CWS access is not available, no Google API is called and no live data is claimed. The source/access decision document records the proposed read-only GA4 route and the blockers.
+Because CWS access is not available, no Google API is called and no live data is claimed. The source/access decision document records the proposed read-only GA4 route, the team-selected local test route, and the blockers. That local route is not presented as CWS-approved.
 
 ---
 
@@ -34,10 +33,10 @@ Because CWS access is not available, no Google API is called and no live data is
 
 | Subtask | Requirement | Status | Evidence |
 |---|---|---|---|
-| 1 | Source and access route decision | Complete | `docs/source-access-decision.md` |
-| 2 | Secure configuration | Complete | `docs/secure-configuration.md`, `.env.example`, `.gitignore` |
+| 1 | Source and access route decision | Complete; permission and synthetic-route approvals pending | `docs/source-access-decision.md`, `docs/permission-verification-record.md` (PV-01), `docs/synthetic-route-approval-record.md` (AR-01), Messages A/B |
+| 2 | Secure configuration | Complete | `docs/secure-configuration.md`, `docs/subtask-2-evidence.txt`, `.env.example`, `.gitignore` |
 | 3 | Working repeatable refresh | Complete | `docs/refresh-implementation.md`, backend code, `database/schema.sql` |
-| 4 | Success and failure testing | Complete | `docs/success-failure-test-report.md`, 25 passing tests, 11 screenshots |
+| 4 | Success and failure testing | Complete | `docs/success-failure-test-report.md`, 37 passing tests, 11 screenshots (recaptured 2026-12-16) |
 
 ---
 
@@ -48,7 +47,8 @@ Because CWS access is not available, no Google API is called and no live data is
 - [x] Express application factory and server entry point
 - [x] Environment loading and validation
 - [x] PostgreSQL pool and health check
-- [x] Synthetic GA4-style source with the same boundary a future GA4 adapter will use
+- [x] Bundled 60-day synthetic GA4-style dataset with generator fallback
+- [x] Synthetic source boundary that a future GA4 adapter will implement
 - [x] Record validation (dates, sessions, duplicates, size limits)
 - [x] Transactional upsert repository
 - [x] Refresh orchestration with audit runs
@@ -72,17 +72,24 @@ Because CWS access is not available, no Google API is called and no live data is
 
 ### Tests and evidence
 
-- [x] 15 unit tests
-- [x] 10 integration tests against a real PostgreSQL instance
+- [x] 26 unit tests, including 4 dataset verification tests and 7 credential/safety tests
+- [x] 11 integration tests against a real PostgreSQL instance
 - [x] Live handover smoke test output
 - [x] Direct database verification output
-- [x] 11 genuine screenshots
+- [x] 11 genuine screenshots (recaptured 2026-12-16)
 - [x] Captured API response log
+- [x] `docs/relevance-improvement-evidence.txt` with the observed refresh, database, and 37-test output
+- [x] `docs/subtask-2-evidence.txt` with credential status, secret scan, git checks, and 37-test output
 
 ### Documentation
 
 - [x] `docs/source-access-decision.md`
+- [x] `docs/permission-verification-record.md` (PV-01, pending confirmation)
+- [x] `docs/synthetic-route-approval-record.md` (AR-01, approval pending)
+- [x] `docs/message-a-permission-request.md` (drafted, not sent)
+- [x] `docs/message-b-synthetic-route-approval-request.md` (drafted, not sent)
 - [x] `docs/secure-configuration.md`
+- [x] `docs/subtask-2-evidence.txt`
 - [x] `docs/refresh-implementation.md`
 - [x] `docs/success-failure-test-report.md`
 - [x] `docs/task-2-completion-report.md` (this file)
@@ -103,7 +110,7 @@ Because CWS access is not available, no Google API is called and no live data is
 
 | Behaviour | Verified result |
 |---|---|
-| First refresh inserts 30 daily records | 200, 30 inserted, 30 total |
+| First refresh inserts 30 daily records | 200, `inputMode: SYNTHETIC_DATASET`, 30 inserted, 30 total |
 | Second refresh updates, does not duplicate | 200, 0 inserted, 30 updated, 30 total |
 | Invalid date rejected | 422, no rows written, failed run recorded |
 | Negative sessions rejected | 422, no rows written |
@@ -126,6 +133,7 @@ Detailed results are in `docs/success-failure-test-report.md`.
 | No approved test property | Cannot validate a real GA4 response |
 | No OAuth client or service-account credentials | Cannot authenticate to Google |
 | No written CWS approval | Cannot treat any real data as authorized |
+| No permission contact or response recorded | Permission verification (PV-01) remains pending; synthetic-route approval (AR-01) remains pending |
 | No metric-owner sign-off | Metric definition remains provisional |
 
 These blockers are why the deliverable uses synthetic data. They do not block the workflow itself, which is ready to accept an authorized GA4 adapter.
@@ -137,6 +145,7 @@ These blockers are why the deliverable uses synthetic data. They do not block th
 - No call to any Google API.
 - No real CWS data, property ID, client ID, secret, or token.
 - No invented API response or approval.
+- No formal CWS or project-staff approval of the local test route; this remains pending.
 - No scheduler or cron; refresh is manually triggered.
 - No authentication or rate limiting; this is a local development backend.
 - No production deployment or secret manager.
@@ -154,12 +163,12 @@ These blockers are why the deliverable uses synthetic data. They do not block th
 ### Steps
 
 ```bash
-cd ASIP/M2/TASK_2/Task-2-Automatic-Source
+cd Milestone-2/Task-2-Automatic-Source
 npm install
 cp .env.example .env          # then set DATABASE_URL
 npm run db:init
 npm start                     # http://localhost:4000
-npm test                      # 25 automated tests
+npm test                      # 37 automated tests
 npm run smoke                 # in a second terminal
 ```
 
@@ -179,14 +188,14 @@ Full instructions, endpoints, and troubleshooting are in `README.md`.
 
 | Item | Result |
 |---|---|
-| Automated tests | 25 passed, 0 failed |
-| Test duration | ~2.35 s (saved run) |
+| Automated tests | 37 passed, 0 failed (26 unit + 11 integration) |
+| Test duration | 10168.9491 ms (saved run on 2026-12-16) |
 | Live smoke test | All 8 calls returned expected status |
 | Stored rows after two refreshes | 30 rows, 30 distinct dates |
-| Screenshots | 11, generated by `npm run evidence` |
+| Screenshots | 11, recaptured by `npm run evidence` on 2026-12-16 |
 | Database-down 503 | Captured after genuinely stopping PostgreSQL |
 
-Raw outputs: `docs/test-run-output.txt`, `docs/handover-validation.txt`, `docs/database-verification.txt`, `screenshots/evidence-api-log.json`.
+Raw outputs: `docs/test-run-output.txt`, `docs/handover-validation.txt`, `docs/database-verification.txt`, `docs/relevance-improvement-evidence.txt`, `docs/subtask-2-evidence.txt`, `screenshots/evidence-api-log.json`.
 
 ---
 
@@ -195,6 +204,7 @@ Raw outputs: `docs/test-run-output.txt`, `docs/handover-validation.txt`, `docs/d
 - Every screenshot came from the running application, not a mockup.
 - No test result was written by hand.
 - The GA4 integration is described as proposed and pending authorization, never as connected.
+- No CWS or project-staff approval is claimed; the synthetic test route is stated as team-selected with formal approval pending.
 - The synthetic label appears in API responses, database rows, the test console, screenshots, and documentation.
 - No secret is tracked by git.
 
@@ -202,22 +212,23 @@ Raw outputs: `docs/test-run-output.txt`, `docs/handover-validation.txt`, `docs/d
 
 ## 10. Repository status
 
-- The deliverable now lives at `ASIP/M2/TASK_2/Task-2-Automatic-Source/`, outside the cloned repository.
-- The clone retains an empty `Milestone-2/Task-2-Automatic-Source/` folder that was locked by the IDE during the move; it contains no files.
-- Milestone 1 files were not modified or deleted.
-- The local `.env` and `node_modules/` are excluded by the folder's `.gitignore`.
-- No commit or push was made. Committing and pushing require an explicit request.
+- The deliverable is tracked in the GitHub clone under `Milestone-2/Task-2-Automatic-Source/`.
+- A working mirror is kept at `ASIP/M2/TASK_2/Task-2-Automatic-Source/` for course delivery.
+- Milestone 1 deliverables remain in `M1/`; label wording was aligned with the current synthetic dataset label.
+- The local `.env`, `node_modules/`, and optional `.local-postgres/` are excluded by the folder's `.gitignore`.
+- The earlier 52-file deliverable is committed as `705fa9b` on `main`. The relevance-improvement changes were not committed or pushed by this task; that requires an explicit request.
 
 ---
 
 ## 11. Next actions after authorization
 
-1. CWS confirms the GA4 property owner, property ID, time zone, and data-handling expectations.
-2. CWS grants read-only access to the team identity or approved service account.
-3. Add a `createGa4Source` adapter that returns the same record shape.
-4. Decide how existing synthetic rows for the same dates are handled before live data is loaded.
-5. Reconcile several dates against the GA4 interface.
-6. Only then set `data_mode = 'LIVE'` and describe the data as live.
+1. Obtain written approval of the local synthetic test route from CWS or project staff, naming the approver and date.
+2. CWS confirms the GA4 property owner, property ID, time zone, and data-handling expectations.
+3. CWS grants read-only access to the team identity or approved service account.
+4. Add a `createGa4Source` adapter that returns the same record shape.
+5. Decide how existing synthetic rows for the same dates are handled before live data is loaded.
+6. Reconcile several dates against the GA4 interface.
+7. Only then set `data_mode = 'LIVE'` and describe the data as live.
 
 Until those steps are complete, the correct status remains:
 

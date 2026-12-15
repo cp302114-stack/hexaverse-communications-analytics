@@ -11,6 +11,7 @@
  */
 
 const fs = require('fs');
+const crypto = require('crypto');
 const net = require('net');
 const os = require('os');
 const path = require('path');
@@ -25,7 +26,6 @@ const { SOURCE_LABEL } = require('../backend/src/config/source');
 
 const SCHEMA_SQL = fs.readFileSync(path.resolve(__dirname, '../database/schema.sql'), 'utf8');
 const SCREENSHOTS_DIR = path.resolve(__dirname, '../screenshots');
-const DB_PASSWORD = 'local_evidence_password';
 const DB_NAME = 'asip_evidence';
 
 function getFreePort() {
@@ -43,6 +43,7 @@ function getFreePort() {
 async function main() {
   fs.mkdirSync(SCREENSHOTS_DIR, { recursive: true });
 
+  const DB_PASSWORD = crypto.randomBytes(24).toString('hex');
   const databaseDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asip-evidence-pg-'));
   const databasePort = await getFreePort();
   const apiPort = await getFreePort();
@@ -53,6 +54,7 @@ async function main() {
     user: 'postgres',
     password: DB_PASSWORD,
     persistent: false,
+    postgresFlags: ['-c', 'io_method=sync'],
     onLog: () => {},
     onError: () => {},
   });
@@ -163,7 +165,7 @@ async function main() {
 
     const manifest = {
       generatedAt: new Date().toISOString(),
-      note: 'SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS. Captured from real local execution.',
+      note: 'Captured from real local execution using the synthetic dataset.',
       sourceLabel: SOURCE_LABEL,
       screenshots: fs
         .readdirSync(SCREENSHOTS_DIR)

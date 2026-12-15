@@ -1,8 +1,6 @@
 # Screenshot Manifest
 
-All images in this folder were captured from the real running application on 2026-12-13, at a local display resolution, using Google Chrome driven by Playwright. They are not mockups.
-
-> **SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.**
+All images in this folder were captured from the real running application on 2026-12-16, at a local display resolution, using Google Chrome driven by Playwright. They are not mockups.
 
 ---
 
@@ -30,7 +28,7 @@ The database-down screenshots therefore show a genuine connection failure, not a
 
 | File | What it shows | Key evidence |
 |---|---|---|
-| `01-test-console-synthetic-banner.png` | The local test console at `http://localhost:<port>/` | Prominent synthetic banner and "GA4 live integration: PENDING AUTHORIZATION" |
+| `01-test-console-synthetic-banner.png` | The local test console at `http://localhost:<port>/` | "DATA MODE: SYNTHETIC" pill and "GA4 live integration: PENDING AUTHORIZATION" |
 | `02-refresh-success-inserted.png` | First refresh, `POST /api/refresh/website-sessions` with `{}` | HTTP 200; received 30, inserted 30, updated 0, total 30; run ID 1 |
 | `03-repeated-refresh-updated.png` | Second identical refresh | HTTP 200; inserted 0, updated 30, total 30; run ID 2; proves idempotent upsert |
 | `04-stored-website-sessions.png` | `GET /api/website-sessions` | Stored rows with `dataMode: SYNTHETIC`, the mandatory source label, and `refreshedAt` timestamps |

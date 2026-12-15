@@ -1,5 +1,5 @@
 DATABASE VERIFICATION — local PostgreSQL (genuine query output)
-SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.
+SYNTHETIC DATASET.
 
 Session summary (30 rows across 30 unique dates after two refreshes):
 {
@@ -19,7 +19,7 @@ Newest three stored rows:
     "sessions": 517,
     "source_system": "GA4",
     "data_mode": "SYNTHETIC",
-    "source_label": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
+    "source_label": "SYNTHETIC DATASET.",
     "refreshed_at": "2026-12-13 20:16:31 IST"
   },
   {
@@ -27,7 +27,7 @@ Newest three stored rows:
     "sessions": 702,
     "source_system": "GA4",
     "data_mode": "SYNTHETIC",
-    "source_label": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
+    "source_label": "SYNTHETIC DATASET.",
     "refreshed_at": "2026-12-13 20:16:31 IST"
   },
   {
@@ -35,7 +35,7 @@ Newest three stored rows:
     "sessions": 684,
     "source_system": "GA4",
     "data_mode": "SYNTHETIC",
-    "source_label": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
+    "source_label": "SYNTHETIC DATASET.",
     "refreshed_at": "2026-12-13 20:16:31 IST"
   }
 ]

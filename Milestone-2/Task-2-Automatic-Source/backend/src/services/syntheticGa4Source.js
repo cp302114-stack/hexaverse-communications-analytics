@@ -1,5 +1,8 @@
 'use strict';
 
+const fs = require('fs');
+const path = require('path');
+
 const {
   SOURCE_SYSTEM,
   SOURCE_SYSTEM_LABEL,
@@ -14,6 +17,14 @@ const { ValidationError } = require('../utils/errors');
 
 const MIN_DAYS = 1;
 const MAX_DAYS = 366;
+const DEFAULT_DATASET_PATH = path.resolve(
+  __dirname,
+  '..',
+  '..',
+  '..',
+  'data',
+  'synthetic-ga4-website-sessions.json'
+);
 
 function toIsoDate(date) {
   return date.toISOString().slice(0, 10);
@@ -68,11 +79,38 @@ function generateSyntheticSessions({ days = 30, now = new Date() } = {}) {
 }
 
 /**
+ * Loads the bundled fictional dataset. The validator remains the authority on
+ * whether its dates and session counts are acceptable for storage.
+ */
+function loadSyntheticDataset({ datasetPath = DEFAULT_DATASET_PATH } = {}) {
+  const parsed = JSON.parse(fs.readFileSync(datasetPath, 'utf8'));
+
+  if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.records) || parsed.records.length === 0) {
+    throw new Error('Synthetic dataset must contain a non-empty records array.');
+  }
+
+  return {
+    source: parsed.source,
+    generatedAt: parsed.generatedAt,
+    disclaimer: parsed.disclaimer,
+    records: parsed.records.map((record) => ({
+      reportingDate: record.reportingDate,
+      sessions: record.sessions,
+    })),
+  };
+}
+
+/**
  * The synthetic source implements the same "resolveRecords" shape that a future
  * authorized GA4 adapter will implement. Swapping the adapter must not change
  * validation, storage, or API behaviour.
  */
-function createSyntheticSource({ defaultDays = 30, now = () => new Date() } = {}) {
+function createSyntheticSource({
+  defaultDays = 30,
+  now = () => new Date(),
+  datasetPath = DEFAULT_DATASET_PATH,
+  useDataset = true,
+} = {}) {
   return {
     metadata: {
       sourceSystem: SOURCE_SYSTEM,
@@ -107,6 +145,18 @@ function createSyntheticSource({ defaultDays = 30, now = () => new Date() } = {}
         ]);
       }
 
+      if (useDataset) {
+        try {
+          const dataset = loadSyntheticDataset({ datasetPath });
+          const selected = dataset.records.slice(-days);
+          if (selected.length === days) {
+            return { inputMode: 'SYNTHETIC_DATASET', records: selected };
+          }
+        } catch {
+          // Fall back to the generator if the optional dataset file is unavailable.
+        }
+      }
+
       return {
         inputMode: 'SYNTHETIC_GENERATOR',
         records: generateSyntheticSessions({ days, now: now() }),
@@ -118,8 +168,10 @@ function createSyntheticSource({ defaultDays = 30, now = () => new Date() } = {}
 module.exports = {
   createSyntheticSource,
   generateSyntheticSessions,
+  loadSyntheticDataset,
   sessionsForDate,
   yesterdayUtc,
   MIN_DAYS,
   MAX_DAYS,
+  DEFAULT_DATASET_PATH,
 };

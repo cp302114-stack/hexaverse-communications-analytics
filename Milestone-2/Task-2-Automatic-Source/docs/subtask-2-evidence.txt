@@ -1,0 +1,200 @@
+CWS ASIP — Milestone 2, Task 2, Subtask 2: Secure Credential Configuration Evidence
+Project: Hexaverse — CWS Communications Analytics Dashboard
+Subtask: Subtask 2 — Set Up Credentials Safely
+Captured: 2026-12-16 (local Windows workspace)
+
+SYNTHETIC DATASET.
+No CWS GA4 credential, Google OAuth token, API key, or service-account file exists.
+No real credential value is printed in this file. GA4_* variables remain blank.
+
+======================================================================
+1. Credential configuration status (with a runtime-generated local database URL)
+======================================================================
+$ DATABASE_URL=<runtime-generated-local-url> npm run credentials:status
+npm notice run cws-asip-m2-task2-automatic-source@1.0.0 credentials:status
+npm notice run node scripts/credential-status.js
+CWS ASIP — Milestone 2, Task 2: Credential status
+Only status labels are printed. Secret values are never displayed.
+
+DATABASE_URL       CONFIGURED   required=yes  PostgreSQL connection string required by the refresh workflow
+GA4_PROPERTY_ID    NOT SET      required=no  Future authorized GA4 integration only; pending CWS authorization
+GA4_CLIENT_ID      NOT SET      required=no  Future authorized GA4 OAuth only; pending CWS authorization
+GA4_CLIENT_SECRET  NOT SET      required=no  Future authorized GA4 OAuth only; pending CWS authorization
+GA4_REFRESH_TOKEN  NOT SET      required=no  Future authorized GA4 OAuth only; pending CWS authorization
+
+Configuration: READY — required refresh credentials are available to the application (values hidden).
+GA4 live integration: PENDING AUTHORIZATION — GA4 variables are optional in this task and not used.
+
+======================================================================
+2. Credential configuration status (no DATABASE_URL provided)
+======================================================================
+$ npm run credentials:status
+npm notice run cws-asip-m2-task2-automatic-source@1.0.0 credentials:status
+npm notice run node scripts/credential-status.js
+CWS ASIP — Milestone 2, Task 2: Credential status
+Only status labels are printed. Secret values are never displayed.
+
+DATABASE_URL       MISSING      required=yes  PostgreSQL connection string required by the refresh workflow
+GA4_PROPERTY_ID    NOT SET      required=no  Future authorized GA4 integration only; pending CWS authorization
+GA4_CLIENT_ID      NOT SET      required=no  Future authorized GA4 OAuth only; pending CWS authorization
+GA4_CLIENT_SECRET  NOT SET      required=no  Future authorized GA4 OAuth only; pending CWS authorization
+GA4_REFRESH_TOKEN  NOT SET      required=no  Future authorized GA4 OAuth only; pending CWS authorization
+
+Configuration: NOT READY — DATABASE_URL is not set. Copy .env.example to .env and fill in your PostgreSQL connection string.
+GA4 live integration: PENDING AUTHORIZATION — GA4 variables are optional in this task and not used.
+
+======================================================================
+3. Secret hygiene scan
+======================================================================
+$ npm run secrets:check
+CWS ASIP — Milestone 2, Task 2: Secret hygiene check
+Folder: C:\Users\cp302\OneDrive\Desktop\ASIP\hexaverse-communications-analytics\Milestone-2\Task-2-Automatic-Source
+
+[PASS] No hardcoded credential patterns in 54 scanned text files
+[PASS] .env is excluded by .gitignore
+[PASS] No .env file is tracked in git
+[PASS] .env.example contains placeholder/blank secret values only
+[PASS] No local .env present; environment variables are still supported
+
+RESULT: PASS — 0 credential leaks in 54 scanned text files.
+PNG screenshots are UI captures; the API response log was included in the scan.
+
+======================================================================
+4. Git ignore verification (local .env is excluded and untracked)
+======================================================================
+$ git check-ignore -v .env
+Milestone-2/Task-2-Automatic-Source/.gitignore:5:.env	.env
+$ git ls-files -- .env
+(no output above means .env is not tracked)
+
+======================================================================
+5. Unit tests (credential status, configuration, redaction, scanner)
+======================================================================
+$ npm run test:unit
+▶ credential status summary
+  ✔ reports configured status without exposing credential values (3.4937ms)
+  ✔ distinguishes missing and placeholder database credentials (0.8653ms)
+✔ credential status summary (7.1549ms)
+▶ configuration loading
+  ✔ validates required credentials and accepts a configured connection string (2.7152ms)
+✔ configuration loading (6.2782ms)
+▶ secret redaction
+  ✔ scrubs registered connection strings, passwords, and bearer tokens from text (2.5607ms)
+  ✔ sanitizes logger metadata and error messages without dropping structure (1.39ms)
+✔ secret redaction (4.4641ms)
+▶ secret hygiene scanner
+  ✔ detects credential-shaped values and allows env template placeholders (3.849ms)
+  ✔ passes on the project files, gitignore rules, and .env.example (255.532ms)
+✔ secret hygiene scanner (260.1225ms)
+▶ isValidIsoDate
+  ✔ accepts real calendar dates, including a leap day (2.2238ms)
+  ✔ rejects impossible or malformed dates (0.848ms)
+✔ isValidIsoDate (6.1452ms)
+▶ validateSessionRecords
+  ✔ accepts valid daily records without changing them (7.8494ms)
+  ✔ rejects an invalid calendar date (0.6161ms)
+  ✔ rejects a future reporting date (2.734ms)
+  ✔ rejects a date before GA4 availability (0.5374ms)
+  ✔ rejects a negative session count (0.547ms)
+  ✔ rejects fraction, string, and NaN session values (0.8334ms)
+  ✔ rejects a missing sessions value (0.5864ms)
+  ✔ rejects a missing reporting date and a missing sessions field together (0.594ms)
+  ✔ rejects an empty records array (0.4359ms)
+  ✔ rejects a non-array records value (0.3151ms)
+  ✔ rejects duplicate reporting dates within one payload (0.5571ms)
+  ✔ rejects a record that is not an object (1.6172ms)
+  ✔ rejects more than 366 records in one refresh (0.6179ms)
+✔ validateSessionRecords (22.7771ms)
+▶ bundled synthetic GA4 dataset
+  ✔ contains at least 30 unique, ordered daily records (5.3856ms)
+  ✔ uses whole, non-negative session counts with realistic variation (3.2185ms)
+  ✔ models lower weekend volumes than weekdays (0.714ms)
+  ✔ carries the synthetic source identity and label (0.5988ms)
+✔ bundled synthetic GA4 dataset (13.1145ms)
+ℹ tests 26
+ℹ suites 7
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 528.0362
+
+======================================================================
+6. Full test suite (runs a real temporary PostgreSQL cluster)
+======================================================================
+$ npm test
+▶ POST /api/refresh/website-sessions — success cases
+  ✔ inserts 30 deterministic synthetic daily records and returns a summary (152.529ms)
+  ✔ a repeated refresh updates existing records instead of duplicating them (84.0457ms)
+  ✔ exposes stored records and refresh history through read endpoints (85.8163ms)
+  ✔ GET /api/health reports the database as up (43.4938ms)
+✔ POST /api/refresh/website-sessions — success cases (7542.1159ms)
+▶ POST /api/refresh/website-sessions — failure cases
+  ✔ rejects an invalid date with 422 and saves nothing (58.9992ms)
+  ✔ rejects a negative session count with 422 and saves nothing (55.3792ms)
+  ✔ rejects missing input data with 422 (54.6318ms)
+  ✔ a rejected payload does not overwrite a previously stored date (75.1876ms)
+  ✔ returns 503 when PostgreSQL is unreachable and leaks no credentials (42.1406ms)
+  ✔ loads refresh credentials from environment configuration without exposing them in responses (246.6856ms)
+  ✔ returns 500 and a FAILED run when the save operation fails (73.0216ms)
+✔ POST /api/refresh/website-sessions — failure cases (607.7683ms)
+▶ credential status summary
+  ✔ reports configured status without exposing credential values (4.0522ms)
+  ✔ distinguishes missing and placeholder database credentials (1.1322ms)
+✔ credential status summary (9.4284ms)
+▶ configuration loading
+  ✔ validates required credentials and accepts a configured connection string (2.6507ms)
+✔ configuration loading (3.0544ms)
+▶ secret redaction
+  ✔ scrubs registered connection strings, passwords, and bearer tokens from text (2.164ms)
+  ✔ sanitizes logger metadata and error messages without dropping structure (1.4828ms)
+✔ secret redaction (4.3508ms)
+▶ secret hygiene scanner
+  ✔ detects credential-shaped values and allows env template placeholders (4.9213ms)
+  ✔ passes on the project files, gitignore rules, and .env.example (181.8924ms)
+✔ secret hygiene scanner (187.4919ms)
+▶ isValidIsoDate
+  ✔ accepts real calendar dates, including a leap day (4.8695ms)
+  ✔ rejects impossible or malformed dates (0.3383ms)
+✔ isValidIsoDate (7.7861ms)
+▶ validateSessionRecords
+  ✔ accepts valid daily records without changing them (5.0863ms)
+  ✔ rejects an invalid calendar date (0.6229ms)
+  ✔ rejects a future reporting date (0.8367ms)
+  ✔ rejects a date before GA4 availability (0.6261ms)
+  ✔ rejects a negative session count (0.5537ms)
+  ✔ rejects fraction, string, and NaN session values (0.7495ms)
+  ✔ rejects a missing sessions value (0.9474ms)
+  ✔ rejects a missing reporting date and a missing sessions field together (1.4704ms)
+  ✔ rejects an empty records array (0.3924ms)
+  ✔ rejects a non-array records value (0.833ms)
+  ✔ rejects duplicate reporting dates within one payload (0.5798ms)
+  ✔ rejects a record that is not an object (1.1874ms)
+  ✔ rejects more than 366 records in one refresh (0.5828ms)
+✔ validateSessionRecords (16.1183ms)
+▶ bundled synthetic GA4 dataset
+  ✔ contains at least 30 unique, ordered daily records (3.7752ms)
+  ✔ uses whole, non-negative session counts with realistic variation (0.6349ms)
+  ✔ models lower weekend volumes than weekdays (0.7555ms)
+  ✔ carries the synthetic source identity and label (0.3867ms)
+✔ bundled synthetic GA4 dataset (10.1799ms)
+ℹ tests 37
+ℹ suites 9
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10380.1953
+
+======================================================================
+7. Result
+======================================================================
+PASS — Full suite: 37 tests, 37 pass, 0 fail (9 suites).
+PASS — Secret hygiene scan: 0 credential patterns in all scanned text files.
+PASS — .env is gitignored and not tracked; .env.example contains placeholders only.
+PASS — Credential status prints status labels only and never values.
+PASS — Refresh test loads DATABASE_URL through environment configuration and asserts
+       neither the connection string nor the password appears in API responses.
+SYNTHETIC DATASET.

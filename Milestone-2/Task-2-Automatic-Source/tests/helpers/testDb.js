@@ -1,5 +1,6 @@
 'use strict';
 
+const crypto = require('crypto');
 const fs = require('fs');
 const net = require('net');
 const os = require('os');
@@ -28,7 +29,7 @@ function getFreePort() {
 async function startTestDatabase() {
   const databaseDir = fs.mkdtempSync(path.join(os.tmpdir(), 'asip-m2t2-pg-'));
   const port = await getFreePort();
-  const password = 'integration_test_password';
+  const password = crypto.randomBytes(24).toString('hex');
 
   const postgres = new EmbeddedPostgres({
     databaseDir,
@@ -36,6 +37,8 @@ async function startTestDatabase() {
     user: 'postgres',
     password,
     persistent: false,
+    // PG18's default worker IO leaves an orphan process on Windows after stop().
+    postgresFlags: ['-c', 'io_method=sync'],
     onLog: () => {},
     onError: () => {},
   });

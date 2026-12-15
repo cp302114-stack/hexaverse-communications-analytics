@@ -41,7 +41,7 @@ This list records what the deck does **not** claim, what is still unverified, an
 ### 1.4 Solution status
 | # | Missing item | Effect on the deck |
 |---|---|---|
-| 17 | Any built, deployed, or live dashboard. | Slides 5 carries the mandatory box: "PROPOSED DASHBOARD CONCEPT — NOT YET IMPLEMENTED" and "Synthetic data only; not connected to CWS platforms." No screenshots of a working system are shown. |
+| 17 | Any built, deployed, or live dashboard. | Slides 5 carries the mandatory box: "PROPOSED DASHBOARD CONCEPT — NOT YET IMPLEMENTED" and "SYNTHETIC DATASET." No screenshots of a working system are shown. |
 | 18 | A validated technology choice for CWS. | React + Tailwind, Node.js + Express, PostgreSQL, and Chart.js are labelled "Proposed technical stack". |
 | 19 | Evidence that the team has built the described pipeline. | Slide 7 note: member roles are "presentation responsibilities, not completed development contributions." |
 
@@ -57,7 +57,7 @@ This list records what the deck does **not** claim, what is still unverified, an
 6. **Roadmap gates.** Baseline → authorized pilot → measured comparison → expand or stop is a proposed decision sequence, not an agreed CWS schedule.
 7. **Licence assumption.** "Open-source components — no per-user licence" refers to React, Tailwind, Node.js, Express, PostgreSQL, and Chart.js; hosting and support costs are not quoted.
 8. **Field evidence limits.** One recorded practitioner conversation and multiple Discord community conversations provide directional insight only; they are not a representative survey and are not generalised to CWS.
-9. **Sample data.** If any synthetic figures appear in discussion or a future mockup, they must keep the "CONCEPTUAL PROTOTYPE — SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS" label.
+9. **Sample data.** If any synthetic figures appear in discussion or a future mockup, they must keep the "CONCEPTUAL PROTOTYPE — SYNTHETIC DATA" label.
 
 ---
 

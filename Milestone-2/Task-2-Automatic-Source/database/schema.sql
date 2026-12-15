@@ -2,7 +2,7 @@
 -- Automatic Source Refresh: daily website sessions
 --
 -- All rows written by Task 2 code are SYNTHETIC.
--- SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.
+-- Local synthetic dataset for development and testing.
 --
 -- Re-running this file is safe: it uses IF NOT EXISTS.
 
@@ -42,7 +42,7 @@ CREATE TABLE IF NOT EXISTS analytics.website_sessions (
   sessions            INTEGER     NOT NULL,
   source_system       TEXT        NOT NULL DEFAULT 'GA4',
   data_mode           TEXT        NOT NULL DEFAULT 'SYNTHETIC',
-  source_label        TEXT        NOT NULL DEFAULT 'SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.',
+  source_label        TEXT        NOT NULL DEFAULT 'SYNTHETIC DATASET.',
   refreshed_at        TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   last_refresh_run_id BIGINT      REFERENCES analytics.refresh_runs(id),
   created_at          TIMESTAMPTZ NOT NULL DEFAULT NOW(),
@@ -56,7 +56,7 @@ CREATE INDEX IF NOT EXISTS website_sessions_refreshed_at_idx
   ON analytics.website_sessions (refreshed_at);
 
 COMMENT ON TABLE analytics.website_sessions IS
-  'Daily website sessions. Task 2 rows use a synthetic GA4-style source (SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS).';
+  'Daily website sessions. Task 2 rows use a synthetic GA4-style source (SYNTHETIC DATASET).';
 COMMENT ON COLUMN analytics.website_sessions.reporting_date IS
   'Calendar reporting date (UTC). Unique so repeated refreshes update instead of duplicating.';
 COMMENT ON COLUMN analytics.website_sessions.data_mode IS

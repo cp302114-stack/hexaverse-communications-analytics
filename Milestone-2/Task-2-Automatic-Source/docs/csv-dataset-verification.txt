@@ -1,0 +1,19 @@
+CSV dataset verification (run 2026-12-16)
+File: data/synthetic-ga4-website-sessions.csv
+
+header: reporting_date,sessions,source,generated_at,data_label
+rows: 60
+first_date: 2026-10-14
+last_date: 2026-12-12
+unique_dates: 60
+consecutive_days: true
+all_iso_dates: true
+non_negative_integers: true
+min_sessions: 358
+max_sessions: 674
+weekday_average: 592.1
+weekend_average: 428.6
+distinct_sources: synthetic_ga4
+distinct_generated_at: 2026-12-13T00:00:00.000Z
+distinct_labels: SYNTHETIC DATASET.
+matches_json_records: true

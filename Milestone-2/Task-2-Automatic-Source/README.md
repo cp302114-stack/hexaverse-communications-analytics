@@ -4,9 +4,7 @@ Milestone 2, Task 2 of the Hexaverse ASIP project for the Centre for Wildlife St
 
 This folder contains a working, repeatable refresh workflow for one metric: **GA4 Website Sessions**, stored as one row per calendar date in PostgreSQL.
 
-> **SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.**
->
-> The team does not have CWS GA4 access. This project therefore uses a clearly labelled local synthetic GA4-style source. No Google API is called, no CWS property is queried, and no credential exists in this repository.
+> The team does not have CWS GA4 access. This project therefore uses a clearly labelled local synthetic GA4-style source: a verified 60-day dataset with a deterministic generator fallback. No Google API is called, no CWS property is queried, and no credential exists in this repository. The local test route is team-selected; formal CWS or project-staff approval remains pending (AR-01). No permission response from the CWS account owner or project staff is recorded (PV-01).
 >
 > **GA4 live integration: PENDING AUTHORIZATION.**
 
@@ -31,7 +29,7 @@ The synthetic source exposes the same `resolveRecords()` boundary that an author
 
 ## 2. Requirements
 
-- Node.js 20 or newer (tested with Node 24.16.0)
+- Node.js 20 or newer (tested with Node 24.22.1)
 - npm
 - PostgreSQL 14 or newer, **or** the optional local engine included as a dev dependency
 
@@ -44,24 +42,27 @@ No Docker, WSL, or system administrator rights are needed for the optional local
 ```text
 Task-2-Automatic-Source/
 ├── backend/src/
-│   ├── config/          env loading, database pool, source constants
+│   ├── config/          env and credential loading, credential status, database pool, source constants
 │   ├── controllers/     HTTP layer
 │   ├── routes/          route definitions
-│   ├── services/        synthetic source, refresh orchestration, SQL repository
+│   ├── services/        synthetic dataset/generator, refresh orchestration, SQL repository
 │   ├── validators/      date and numeric validation
-│   ├── utils/           errors, safe logger
+│   ├── utils/           errors, text redaction, safe logger
 │   ├── public/          local test console
 │   ├── app.js           Express app factory
 │   └── server.js        startup, shutdown, banner
+├── data/
+│   ├── synthetic-ga4-website-sessions.json   60 labelled fictional daily records
+│   └── synthetic-ga4-website-sessions.csv    same records as CSV
 ├── database/
 │   ├── schema.sql       tables, constraints, indexes
 │   └── verify.sql       read-only verification queries
-├── docs/                design, configuration, implementation, test, completion docs
+├── docs/                design, configuration, reports, test, completion, evidence docs
 ├── screenshots/         11 genuine screenshots + capture log
-├── scripts/             db init/reset, local postgres, smoke test, evidence capture
-├── tests/               unit and integration tests
+├── scripts/             db init/reset, local postgres, status/secret scan, smoke test, evidence capture
+├── tests/               unit tests (credentials, redaction, dataset) and integration tests
 ├── .env.example         placeholders only
-├── .gitignore
+├── .gitignore           excludes .env and local runtime artifacts
 └── package.json
 ```
 
@@ -72,7 +73,7 @@ Task-2-Automatic-Source/
 ### 4.1 Install dependencies
 
 ```bash
-cd ASIP/M2/TASK_2/Task-2-Automatic-Source
+cd Milestone-2/Task-2-Automatic-Source
 npm install
 ```
 
@@ -82,7 +83,7 @@ npm install
 cp .env.example .env
 ```
 
-Open `.env` and set `DATABASE_URL`. Every value in `.env.example` is a placeholder; none is a real credential.
+Open `.env` and set `DATABASE_URL`. Every value in `.env.example` is a placeholder; none is a real credential. `.env` is gitignored and must never be committed, pasted into chat, or captured in screenshots.
 
 ### 4.3 Choose a database
 
@@ -102,7 +103,7 @@ In one terminal:
 npm run postgres:local
 ```
 
-It starts a real PostgreSQL 18 cluster on `127.0.0.1:55432` and stores data in `.local-postgres/` (gitignored). It prints the exact `DATABASE_URL` to put in `.env`. This database is local test infrastructure, not CWS infrastructure.
+It starts a real PostgreSQL 18 cluster on `127.0.0.1:55432` and stores data in `.local-postgres/` (gitignored). On first run it generates a random password and writes the connection details to `.local-postgres/credentials.json` (also gitignored); it does not print the password or a ready-to-use URL to the console. Copy the `DATABASE_URL` from that local file into your own `.env`. This database is local test infrastructure, not CWS infrastructure.
 
 ### 4.4 Create the schema
 
@@ -112,6 +113,15 @@ npm run db:init
 
 This is idempotent and applies `database/schema.sql`.
 
+### 4.5 Check credential status and secret hygiene
+
+```bash
+npm run credentials:status
+npm run secrets:check
+```
+
+`credentials:status` prints only status labels (`CONFIGURED`, `MISSING`, `NOT SET`, `PLACEHOLDER`) and never prints a credential value. `secrets:check` scans repository text files for credential-shaped content and verifies `.env` handling and the placeholder-only `.env.example`.
+
 ---
 
 ## 5. Run
@@ -120,7 +130,7 @@ This is idempotent and applies `database/schema.sql`.
 npm start
 ```
 
-Open http://localhost:4000 for the local test console. It shows the synthetic banner and has buttons for a first refresh, a repeated refresh, invalid payloads, stored sessions, run history, and health.
+Open http://localhost:4000 for the local test console. It shows the `DATA MODE: SYNTHETIC` and `GA4 LIVE: PENDING AUTHORIZATION` status pills and has buttons for a first refresh, a repeated refresh, invalid payloads, stored sessions, run history, and health.
 
 For auto-restart during development:
 
@@ -150,7 +160,9 @@ curl -X POST http://localhost:4000/api/refresh/website-sessions \
 
 ### Refresh request body
 
-Empty body `{}` generates 30 synthetic days ending yesterday. Optional `days` controls the window (1–366).
+Empty body `{}` loads the latest 30 records from the bundled 60-day synthetic dataset, ending 2026-12-12. Optional `days` controls the window (1–366). Windows up to 60 days come from the dataset; longer windows use the deterministic generator fallback.
+
+The response reports `inputMode` as `SYNTHETIC_DATASET` or `SYNTHETIC_GENERATOR` so the data path is visible without changing the synthetic label.
 
 You may also supply records directly, which exists for testing and failure simulation:
 
@@ -173,9 +185,10 @@ A caller cannot override the synthetic label or `data_mode`.
   "sourceSystem": "GA4",
   "metric": "website_sessions",
   "dataMode": "SYNTHETIC",
-  "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
+  "sourceLabel": "SYNTHETIC DATASET.",
   "liveIntegrationStatus": "PENDING_AUTHORIZATION",
   "refreshRunId": 1,
+  "inputMode": "SYNTHETIC_DATASET",
   "dateRange": { "from": "2026-11-13", "to": "2026-12-12" },
   "summary": {
     "received": 30,
@@ -236,18 +249,19 @@ One row per attempt: status, input mode, counts, error code/message, timestamps.
 npm test
 ```
 
-The suite starts a real temporary PostgreSQL cluster, applies the schema, runs 25 tests, then removes the cluster. No database mock.
+The suite starts a real temporary PostgreSQL cluster, applies the schema, runs 37 tests, then removes the cluster. No database mock.
 
 Expected result:
 
 ```text
-tests 25
-pass 25
+tests 37
+suites 9
+pass 37
 fail 0
 ```
 
-- `npm run test:unit` — validator tests only
-- `npm run test:integration` — HTTP + database tests only
+- `npm run test:unit` — validator, dataset, credential configuration, redaction, logger, and scanner tests (26 tests)
+- `npm run test:integration` — HTTP + database tests only (11 tests), including a refresh using runtime-generated credentials loaded from an environment object and assertions that the connection string and password never appear in API responses
 
 ### Live handover smoke test
 
@@ -277,13 +291,24 @@ The 503 screenshots were produced by genuinely stopping PostgreSQL during the ru
 
 | File | Contents |
 |---|---|
-| `docs/source-access-decision.md` | Why GA4, intended metric, proposed read-only route, authorization definition, blockers |
-| `docs/secure-configuration.md` | Environment variables, secret rules, git verification, incident response |
-| `docs/refresh-implementation.md` | Architecture, contracts, synthetic formula, validation, schema, error handling, extension point |
+| `docs/Hexaverse_Milestone_2_Task_2_Subtask_1.md` / `.docx` | Subtask 1 report, including permission verification, synthetic-route approval status, and evidence register |
+| `docs/Hexaverse_Milestone_2_Task_2_Subtask_2.md` / `.docx` | Subtask 2 report — credential requirements, approved storage method, redaction controls, local test setup, verification and evidence |
+| `docs/subtask-2-evidence.txt` | Captured outputs for credential status, secret hygiene scan, git ignore/tracking checks, unit tests, and the full test suite |
+| `docs/source-access-decision.md` | Why GA4, intended metric, proposed read-only route, authorization definition, blockers, permission/approval records |
+| `docs/permission-verification-record.md` | PV-01 — permission verification with the account owner or project staff (pending confirmation) |
+| `docs/synthetic-route-approval-record.md` | AR-01 — synthetic test route approval record (approval pending) |
+| `docs/message-a-permission-request.md` | Ready-to-send permission-verification request (drafted, not sent) |
+| `docs/message-b-synthetic-route-approval-request.md` | Ready-to-send synthetic-route approval request (drafted, not sent) |
+| `docs/secure-configuration.md` | Environment variables, secret rules, credential status, runtime redaction, secret scanner, git verification, incident response |
+| `docs/refresh-implementation.md` | Architecture, contracts, dataset/generator, validation, schema, error handling, extension point |
 | `docs/success-failure-test-report.md` | Actual test results, success/failure evidence, troubleshooting |
 | `docs/task-2-completion-report.md` | Subtask mapping, deliverables, blockers, handover, repository status |
+| `docs/relevance-improvement-evidence.txt` | Captured local refresh, database verification, validation failures, and 37-test output |
+| `docs/csv-dataset-verification.txt` | Verification output for the CSV dataset (row count, dates, values, labels, JSON match) |
+| `data/synthetic-ga4-website-sessions.json` | Bundled 60-day synthetic GA4-style dataset |
+| `data/synthetic-ga4-website-sessions.csv` | Same dataset in CSV (`reporting_date,sessions,source,generated_at,data_label`) |
 
-Raw outputs: `docs/test-run-output.txt`, `docs/handover-validation.txt`, `docs/database-verification.txt`.
+Raw outputs: `docs/test-run-output.txt`, `docs/handover-validation.txt`, `docs/database-verification.txt`, `docs/relevance-improvement-evidence.txt`, `docs/subtask-2-evidence.txt`.
 
 ---
 
@@ -305,9 +330,15 @@ After a database outage: start PostgreSQL → `npm run db:init` → `GET /api/he
 ## 12. Current limitations
 
 - Manual trigger only; no scheduler.
-- One metric and one proposed source.
-- Synthetic data only; no GA4 API call exists.
+- One metric and one intended source.
+- Synthetic data only; the bundled dataset covers 60 days and the generator is a fallback. No GA4 API call exists.
+- The local synthetic test route is team-selected; formal CWS or project-staff approval has not been documented (AR-01 pending).
+- No permission contact or response from the CWS account owner or project staff is recorded (PV-01 pending); both request messages are drafted but not sent.
 - No API authentication or rate limiting; local development only.
+- No production secret manager is configured; local development uses gitignored `.env` and runtime-generated test database passwords. Hosting-platform secret management is the documented plan for future deployment.
+- Live GA4 credential variables remain blank and unused; no Google OAuth client, service-account file, refresh token, or property ID exists.
+- The local PostgreSQL helper stores its random password in gitignored `.local-postgres/credentials.json`; this is local test infrastructure, not a CWS credential.
+- The secret scanner checks text artifacts and the `.env` handling; it does not OCR PNG screenshots, which are verified through their manifest and API log.
 - No concurrent-refresh lock (the unique constraint still prevents duplicate dates).
 - The unique key is the date alone. Before live data is loaded for the same dates, synthetic rows must be cleared or a separate environment/schema must be used.
 - Tested on Windows with PostgreSQL 18.4; other versions should work but were not verified.
@@ -318,12 +349,13 @@ These limits are intentional for Task 2 and documented in `docs/refresh-implemen
 
 ## 13. What happens when CWS authorizes GA4
 
-1. CWS provides an approved property ID and written read-only access.
-2. A `createGa4Source` adapter is added behind the same `resolveRecords()` boundary.
-3. Credentials go into a secret manager, never the repository.
-4. Existing synthetic rows for overlapping dates are handled explicitly.
-5. Sample dates are reconciled against the GA4 interface.
-6. Only then is `data_mode` set to `LIVE`.
+1. CWS or project staff provide written approval of the local test route and the intended live integration.
+2. CWS provides an approved property ID and written read-only access.
+3. A `createGa4Source` adapter is added behind the same `resolveRecords()` boundary.
+4. Credentials go into a secret manager, never the repository.
+5. Existing synthetic rows for overlapping dates are handled explicitly.
+6. Sample dates are reconciled against the GA4 interface.
+7. Only then is `data_mode` set to `LIVE`.
 
 Until then:
 
