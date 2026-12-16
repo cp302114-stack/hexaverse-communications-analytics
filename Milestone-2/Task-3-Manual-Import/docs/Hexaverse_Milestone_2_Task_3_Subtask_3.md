@@ -30,7 +30,7 @@
 | Test fixtures | `coding/test-files/` — one valid simulated file and five altered simulated files |
 | Simulated status | **SIMULATED** — all fixtures are fictional aggregate campaign data; not real CWS Flodesk data |
 | Live Flodesk connection | **NOT CONNECTED** — no API call, credential, or CWS account access |
-| Primary evidence | `coding/import-checks-evidence.txt`; 46/46 automated tests passed (12 import-check tests); 6/6 fixture checks matched; two real browser screenshots in `docs/screenshots/` |
+| Primary evidence | `coding/import-checks-evidence.txt`; 46/46 automated tests passed (12 import-check tests); 6/6 fixture checks matched; four real browser screenshots in `docs/screenshots/` |
 | Result | Import checks added and tested: valid file accepted; altered files with missing column, unexpected column, or invalid values rejected with clear, actionable correction guidance and zero rows accepted |
 
 > **SIMULATED TEST FILES ONLY. NO LIVE CONNECTION.** All CSV files in `coding/test-files/` are fictional, aggregate campaign-level data created to exercise the import checks. No real CWS Flodesk data, CWS account access, credentials, API response, or written approval is used or claimed. No unexpected data is silently accepted.
@@ -97,7 +97,7 @@ Add checks based on the import rules. Test with a valid file and altered test fi
 | Test files with an unexpected column are clearly flagged | Sections 4 and 5; `altered-unexpected-column.csv`; `UNEXPECTED_COLUMN` naming `internal_note` | Runner output, validator exit code 1 with JSON error, import-check test |
 | Test files with an invalid value are clearly flagged | Sections 4 and 5; `altered-invalid-send-date.csv` (`INVALID_SEND_DATE`) and `altered-invalid-open-rate.csv` (`RATE_MISMATCH`) | Runner output and import-check tests identifying row, field, rule, and fix; screenshot 06 |
 | Checks are based on the import rules | Sections 3–5; same validator rules from Subtask 1 (template columns, real dates, rate consistency, privacy, labels) | Check matrix maps each fixture to a defined rule and error code; existing 20 validator tests still pass |
-| Errors are clear enough for a teammate to identify what needs correcting | Section 4; every error carries `scope`, `code`, `message`, `fix`, and row errors carry `row` + `field`; console renders `Fix:` line | Captured error objects, runner `Fix:` lines, tests asserting row/field/message/fix, screenshots 05–06 |
+| Errors are clear enough for a teammate to identify what needs correcting | Section 4; every error carries `scope`, `code`, `message`, `fix`, and row errors carry `row` + `field`; console renders `Fix:` line | Captured error objects, runner `Fix:` lines, tests asserting row/field/message/fix, screenshots 05–08 |
 | Unexpected data is not silently accepted | All-or-nothing validation: any error yields `importable: false`, `rowsAccepted: 0`, and failed upload writes no stored rows | Every altered fixture has `rowsAccepted: 0`; upload failure test leaves stored rows unchanged; no partial acceptance |
 
 ---
@@ -208,7 +208,7 @@ A teammate does not need to read validator source code to fix a file. Running `n
     Fix: Set reported_open_rate_pct to about 40.00% (within 0.5 percentage points) or correct unique_opens/emails_delivered.
 ```
 
-The same `Fix:` text appears in the browser console's validation details panel (screenshots 05 and 06), and the same error object is returned in the upload API's `error.details` array.
+The same `Fix:` text appears in the browser console's validation details panel (screenshots 05, 06, and 08), and the same error object is returned in the upload API's `error.details` array.
 
 ---
 
@@ -336,15 +336,23 @@ In addition, the existing 20 validator tests and 14 route/interface tests still 
 
 ### 7.4 Browser screenshots from the running console
 
-Both screenshots were captured in Chrome via Playwright against the real local manual upload route using real HTTP POST requests; no response was mocked. The altered fixture files were selected through the console's file input and uploaded.
+Four screenshots were captured in Chrome via Playwright against the real local manual upload route using real HTTP POST requests; no response was mocked. Each fixture file was selected through the console's file input and uploaded; the valid-file screenshot uses a fresh server and the altered-file screenshots show rejected uploads with zero rows stored.
+
+![Valid simulated file accepted with five rows and clear labels](screenshots/07-import-check-valid-accepted.png)
+
+*Figure 1 — valid-2026-11-SIMULATED.csv uploaded through the console: manual upload accepted, 5 received, 5 inserted, 0 updated, 5 total stored, reporting period 2026-11, and all five rows labelled MANUAL and SIMULATED.*
 
 ![Missing required data_label column rejected with a clear Fix line](screenshots/05-import-check-missing-column.png)
 
-*Figure 1 — altered-missing-column.csv uploaded through the console: manual upload rejected, 0 inserted, 0 total stored; VALIDATION DETAILS shows MISSING_COLUMN — File: Missing required column(s): data_label. with the visible line Fix: Add the missing required column(s) to the header row: data_label.*
+*Figure 2 — altered-missing-column.csv uploaded through the console: manual upload rejected, 0 inserted, 0 total stored; VALIDATION DETAILS shows MISSING_COLUMN — File: Missing required column(s): data_label. with the visible line Fix: Add the missing required column(s) to the header row: data_label.*
 
 ![Invalid send_date rejected with row, field, and Fix guidance](screenshots/06-import-check-invalid-value.png)
 
-*Figure 2 — altered-invalid-send-date.csv uploaded through the console: manual upload rejected, 0 inserted; VALIDATION DETAILS shows INVALID_SEND_DATE — Row 2 · send_date: send_date must be a real calendar date in YYYY-MM-DD format. with Fix: Use a real calendar date in YYYY-MM-DD format (for example 2026-11-04). The history shows both rejected attempts recorded as FAILED.*
+*Figure 3 — altered-invalid-send-date.csv uploaded through the console: manual upload rejected, 0 inserted; VALIDATION DETAILS shows INVALID_SEND_DATE — Row 2 · send_date: send_date must be a real calendar date in YYYY-MM-DD format. with Fix: Use a real calendar date in YYYY-MM-DD format (for example 2026-11-04). The history shows both rejected attempts recorded as FAILED.*
+
+![Unexpected internal_note column rejected with clear removal guidance](screenshots/08-import-check-unexpected-column.png)
+
+*Figure 4 — altered-unexpected-column.csv uploaded through the console: manual upload rejected, 0 inserted, 0 total stored; VALIDATION DETAILS shows UNEXPECTED_COLUMN — File: Column "internal_note" is not part of the defined import template. with Fix: Remove column "internal_note" or rename it to one of the required columns.*
 
 ---
 
@@ -352,14 +360,14 @@ Both screenshots were captured in Chrome via Playwright against the real local m
 
 | Done-when requirement | Implementation | Test / captured evidence | Status |
 |---|---|---|---|
-| Import accepts a valid file | Validator PASS path unchanged; upload route accepts valid sample; fixture runner validates `valid-2026-11-SIMULATED.csv` | `npm run checks` PASS with 5 rows, 0 errors; 46/46 tests; upload success tests | PASS |
+| Import accepts a valid file | Validator PASS path unchanged; upload route accepts valid sample; fixture runner validates `valid-2026-11-SIMULATED.csv` | `npm run checks` PASS with 5 rows, 0 errors; 46/46 tests; upload success tests; screenshot 07 showing accepted upload with 5 stored rows | PASS |
 | Clearly flags test files with a missing column | `MISSING_COLUMN` error with missing column list and dynamic fix listing `data_label` | Fixture check, import-check tests, screenshot 05 with `Fix:` line | PASS |
-| Clearly flags test files with an unexpected column | `UNEXPECTED_COLUMN` error naming `internal_note` and listing required columns in fix | Fixture check, import-check test, validator CLI exit 1 JSON output | PASS |
+| Clearly flags test files with an unexpected column | `UNEXPECTED_COLUMN` error naming `internal_note` and listing required columns in fix | Fixture check, import-check test, validator CLI exit 1 JSON output, screenshot 08 with `Fix:` line | PASS |
 | Clearly flags test files with an invalid value | `INVALID_SEND_DATE` (row/field/message/fix) and `RATE_MISMATCH` (row/field/expected rate/fix) | Fixture checks, import-check tests, screenshot 06 with `Fix:` line | PASS |
-| Errors clear enough for a teammate to identify what needs correcting | Every error has `scope`, `code`, `message`, `fix`; row errors add `row` + `field`; console shows `Fix:`; runner prints `[Row · field]` and `Fix:` | Error shape test, per-fixture tests, screenshots 05–06, runner output | PASS |
+| Errors clear enough for a teammate to identify what needs correcting | Every error has `scope`, `code`, `message`, `fix`; row errors add `row` + `field`; console shows `Fix:`; runner prints `[Row · field]` and `Fix:` | Error shape test, per-fixture tests, screenshots 05–08, runner output | PASS |
 | Do not silently accept unexpected data | All-or-nothing validation: failed files return `importable: false`, `rowsAccepted: 0`, HTTP 422, and write no rows | Every altered fixture has 0 accepted rows; failed upload leaves stored rows unchanged; no partial acceptance test | PASS |
 | Checks based on import rules | Reuses Subtask 1 validator rules; no separate weaker path | 20 validator tests remain passing; check matrix maps each fixture to a rule and error code | PASS |
-| Evidence available to reviewer | Implementation under `coding/`; report and screenshots under `docs/`; full package zip | `import-checks-evidence.txt`, `npm test` 46/46, `npm run checks` 6/6, screenshots 05–06 | PASS |
+| Evidence available to reviewer | Implementation under `coding/`; report and screenshots under `docs/`; full package zip | `import-checks-evidence.txt`, `npm test` 46/46, `npm run checks` 6/6, screenshots 05–08 | PASS |
 
 ---
 
@@ -398,7 +406,7 @@ Task 3 Subtask 3 is complete. The import checks are now explicit, automated, and
 | R5 | `coding/run-import-checks.js` — fixture check runner and expectations |
 | R6 | `coding/import-checks.test.js` — 12 import-check tests; `coding/validate-flodesk-email-open-rate.test.js` — 20 validator tests; `coding/manual-upload-server.test.js` — 14 route/interface tests |
 | R7 | `coding/import-checks-evidence.txt` — captured runner output |
-| R8 | `docs/screenshots/05-import-check-missing-column.png`, `docs/screenshots/06-import-check-invalid-value.png` — Chrome screenshots of clear import-check errors in the console |
+| R8 | `docs/screenshots/05-import-check-missing-column.png`, `docs/screenshots/06-import-check-invalid-value.png`, `docs/screenshots/07-import-check-valid-accepted.png`, `docs/screenshots/08-import-check-unexpected-column.png` — Chrome screenshots of successful validation and clear import-check errors in the console |
 | R9 | `coding/public/index.html` — manual upload console displaying `Fix:` guidance |
 | R10 | `coding/package.json` — scripts `checks`, `test:checks`, `test`, and evidence commands |
 

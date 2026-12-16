@@ -20,7 +20,7 @@ This folder contains the **Milestone 2, Task 3** deliverables for the Hexaverse 
 | `docs/Hexaverse_Milestone_2_Task_3_Subtask_2.docx` | Professional A4 DOCX version of the Subtask 2 report with screenshots |
 | `docs/Hexaverse_Milestone_2_Task_3_Subtask_3.md` | Subtask 3 report — import checks, actionable error/fix design, fixture matrix, runner output, done-when traceability |
 | `docs/Hexaverse_Milestone_2_Task_3_Subtask_3.docx` | Professional A4 DOCX version of the Subtask 3 report with screenshots |
-| `docs/screenshots/` | Six real Chrome screenshots of the running manual upload console (four from Subtask 2, two import-check error captures from Subtask 3) |
+| `docs/screenshots/` | Eight real Chrome screenshots of the running manual upload console (four from Subtask 2 and four import-check captures from Subtask 3, including valid-file success and altered-file errors) |
 | `coding/samples/flodesk-email-open-rate-2026-11-SIMULATED.csv` | Fictional 5-campaign November 2026 simulated sample |
 | `coding/validate-flodesk-email-open-rate.js` | Zero-dependency validator implementing the Subtask 1 import rules with actionable error `fix` hints |
 | `coding/validate-flodesk-email-open-rate.test.js` | 20 validator tests |
