@@ -1,0 +1,97 @@
+=== CWS ASIP - Milestone 2 Task 3 Subtask 1 - Flodesk Email Open Rate Import Rules Evidence ===
+Captured: 2026-12-16T11:27:53Z
+Node: v24.16.0
+Label: SIMULATED sample only - no real CWS Flodesk data, no live connection, no CWS approval claimed
+
+--- Command: node --test validate-flodesk-email-open-rate.test.js ---
+✔ bundled simulated sample passes validation with 5 campaign rows (2.9232ms)
+✔ column order may differ while the exact defined column set is present (0.2457ms)
+✔ subscriber email column is rejected as personal data (0.6994ms)
+✔ unexpected non-template column is rejected (0.1404ms)
+✔ missing required column is rejected (0.1432ms)
+✔ duplicate header column is rejected (0.1646ms)
+✔ invalid calendar date is rejected (0.1898ms)
+✔ send date outside reporting month is rejected (0.2148ms)
+✔ zero emails delivered is rejected (0.1595ms)
+✔ unique opens greater than delivered is rejected (0.1998ms)
+✔ reported open rate above 100 is rejected (0.1397ms)
+✔ reported open rate inconsistent with opens and delivered is rejected (0.1086ms)
+✔ duplicate campaign_id is rejected (0.0812ms)
+✔ mixed reporting months in one file are rejected (0.7354ms)
+✔ mixed data_label rows are rejected (0.1543ms)
+✔ MANUAL_EXPORT is rejected by default and accepted only with explicit option (0.3194ms)
+✔ email-like value inside campaign_name is rejected as personal data (0.1007ms)
+✔ malformed CSV with an unterminated quote is rejected (0.1514ms)
+✔ empty file and header-only file are rejected (0.0967ms)
+✔ unknown data_label value is rejected (0.129ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96.7832
+
+--- Command: node validate-flodesk-email-open-rate.js samples/flodesk-email-open-rate-2026-11-SIMULATED.csv ---
+{
+  "status": "PASS",
+  "importable": true,
+  "mode": "FLODESK_EMAIL_OPEN_RATE_IMPORT",
+  "sourceSystem": "Flodesk",
+  "metric": "Email Open Rate",
+  "simulated": true,
+  "dataLabel": "SIMULATED",
+  "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data.",
+  "expectedColumns": [
+    "campaign_id",
+    "campaign_name",
+    "send_date",
+    "reporting_month",
+    "emails_delivered",
+    "unique_opens",
+    "reported_open_rate_pct",
+    "data_label"
+  ],
+  "columns": [
+    "campaign_id",
+    "campaign_name",
+    "send_date",
+    "reporting_month",
+    "emails_delivered",
+    "unique_opens",
+    "reported_open_rate_pct",
+    "data_label"
+  ],
+  "reportingMonth": "2026-11",
+  "totalRows": 5,
+  "rowsAccepted": 5,
+  "rowsRejected": 0,
+  "rowErrorCount": 0,
+  "fileErrorCount": 0,
+  "privacy": {
+    "personalDataColumnsFound": [],
+    "personalDataValueMatches": 0
+  },
+  "errors": [],
+  "file": "flodesk-email-open-rate-2026-11-SIMULATED.csv"
+}
+
+--- Privacy negative control: extra subscriber_email column ---
+{
+  "status": "FAIL",
+  "importable": false,
+  "rowsAccepted": 0,
+  "errors": [
+    {
+      "code": "PERSONAL_DATA_COLUMN",
+      "field": null
+    }
+  ],
+  "privacy": {
+    "personalDataColumnsFound": [
+      "subscriber_email"
+    ],
+    "personalDataValueMatches": 0
+  }
+}
