@@ -223,6 +223,9 @@ function validateContent(content, options = {}) {
         personalDataValueMatches: result.personalDataValueMatches || 0,
       },
       errors,
+      ...(options.includeRows === true
+        ? { rows: status === 'PASS' ? result.acceptedRows || [] : [] }
+        : {}),
     };
   };
 
@@ -305,6 +308,7 @@ function validateContent(content, options = {}) {
   const seenCampaignIds = new Set();
   const reportingMonths = new Set();
   const labels = new Set();
+  const acceptedRows = [];
   let personalDataValueMatches = 0;
 
   dataRows.forEach((row, rowIndex) => {
@@ -324,6 +328,7 @@ function validateContent(content, options = {}) {
       return;
     }
 
+    const rowErrorStartIndex = errors.length;
     const value = (name) => String(row[index[name]] ?? '').trim();
 
     const campaignId = value('campaign_id');
@@ -530,6 +535,19 @@ function validateContent(content, options = {}) {
         );
       }
     }
+
+    if (options.includeRows === true && errors.length === rowErrorStartIndex) {
+      acceptedRows.push({
+        campaign_id: campaignId,
+        campaign_name: campaignName,
+        send_date: sendDateRaw,
+        reporting_month: reportingMonthRaw,
+        emails_delivered: Number(deliveredRaw),
+        unique_opens: Number(opensRaw),
+        reported_open_rate_pct: Number(rateRaw),
+        data_label: dataLabel,
+      });
+    }
   });
 
   if (reportingMonths.size > 1) {
@@ -555,6 +573,7 @@ function validateContent(content, options = {}) {
     piiColumns,
     personalDataValueMatches,
     labels,
+    acceptedRows,
   });
 }
 

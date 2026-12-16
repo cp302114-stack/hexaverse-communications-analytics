@@ -1,21 +1,33 @@
 # Milestone 2, Task 3 — Import and Validate One Manual Export
 
-This folder contains the **Milestone 2, Task 3, Subtask 1** deliverables for the Hexaverse Communications Analytics Dashboard for the Centre for Wildlife Studies (CWS).
+This folder contains the **Milestone 2, Task 3** deliverables for the Hexaverse Communications Analytics Dashboard for the Centre for Wildlife Studies (CWS):
+
+- **Subtask 1 — Choose the export and define its import rules:** selected the Flodesk Email Open Rate campaign-level monthly CSV, defined the 8-column template, value and privacy rules, and a simulated sample.
+- **Subtask 2 — Build the manual upload route:** implemented a simple, repeatable local manual upload route and console that reuses the validator, labels the route and imported rows as manual, and shows source and reporting period.
 
 **Chosen export:** Flodesk Email Open Rate campaign performance export — monthly campaign-level CSV, supporting the Email Open Rate metric already defined in the Version 1 dashboard plan.
 
-> **SIMULATED SAMPLE ONLY.** No usable CWS Flodesk export, account access, credentials, or written approval for real data is available. The sample CSV in `coding/samples/` is fictional aggregate campaign data created to define and test the import rules. It is not CWS data and no live Flodesk connection is claimed.
+> **SIMULATED SAMPLE ONLY. MANUAL IMPORT ROUTE.** No usable CWS Flodesk export, account access, credentials, or written approval for real data is available. The sample CSV in `coding/samples/` is fictional aggregate campaign data created to define and test the import rules and upload route. It is not CWS data, no live Flodesk connection or API call is made, and no CWS approval is claimed.
 
 ## Folder guide
 
 | Path | Contents |
 |---|---|
-| `docs/Hexaverse_Milestone_2_Task_3_Subtask_1.md` | Main report — chosen export, expected columns, acceptable values, assumptions, privacy exclusions, simulated status, evidence |
-| `docs/Hexaverse_Milestone_2_Task_3_Subtask_1.docx` | Professional A4 DOCX version of the report |
+| `docs/Hexaverse_Milestone_2_Task_3_Subtask_1.md` | Subtask 1 report — chosen export, expected columns, acceptable values, assumptions, privacy exclusions, simulated status, evidence |
+| `docs/Hexaverse_Milestone_2_Task_3_Subtask_1.docx` | Professional A4 DOCX version of the Subtask 1 report |
+| `docs/Hexaverse_Milestone_2_Task_3_Subtask_2.md` | Subtask 2 report — manual upload route, interface, manual labels, source/reporting period display, teammate usage, evidence |
+| `docs/Hexaverse_Milestone_2_Task_3_Subtask_2.docx` | Professional A4 DOCX version of the Subtask 2 report with screenshots |
+| `docs/screenshots/` | Four real Chrome screenshots of the running manual upload console |
 | `coding/samples/flodesk-email-open-rate-2026-11-SIMULATED.csv` | Fictional 5-campaign November 2026 simulated sample |
-| `coding/validate-flodesk-email-open-rate.js` | Zero-dependency validator implementing the import rules |
-| `coding/validate-flodesk-email-open-rate.test.js` | 20 automated tests (all passing) |
-| `coding/validation-evidence.txt` | Captured test, sample-validation, and privacy negative-control output |
+| `coding/validate-flodesk-email-open-rate.js` | Zero-dependency validator implementing the Subtask 1 import rules |
+| `coding/validate-flodesk-email-open-rate.test.js` | 20 validator tests |
+| `coding/manual-upload-server.js` | Local manual upload route and API endpoints |
+| `coding/manual-import-store.js` | In-memory manual import store with labels, upsert, records, and history |
+| `coding/public/index.html` | Manual upload console interface |
+| `coding/manual-upload-server.test.js` | 14 route and interface tests |
+| `coding/run-manual-upload-evidence.js` | Repeatable evidence script for the manual upload route |
+| `coding/manual-upload-evidence.txt` | Captured evidence output from the real local route |
+| `coding/validation-evidence.txt` | Captured validator test, sample-validation, and privacy negative-control output |
 | `coding/README.md` | Coding-folder usage instructions |
 
 ## Quick verification
@@ -24,9 +36,28 @@ This folder contains the **Milestone 2, Task 3, Subtask 1** deliverables for the
 cd coding
 npm test
 npm run validate
+npm run evidence
 ```
 
-Expected: 20/20 tests pass; simulated sample returns `PASS`, `simulated: true`, 5/5 rows accepted, 0 errors, no personal data columns or values.
+Expected: 34/34 tests pass (20 validator + 14 route/interface); simulated sample returns `PASS`, `simulated: true`, 5/5 rows accepted, 0 errors, no personal data columns or values.
+
+## Run the manual upload route
+
+Requires Node.js 20 or newer.
+
+```bash
+cd coding
+npm start
+```
+
+Open `http://127.0.0.1:4100` in a browser and click **Upload simulated sample**, or upload the sample CSV manually. The console identifies the route as `MANUAL IMPORT ROUTE` / `MANUAL_UPLOAD` / `MANUAL IMPORT`, shows source `Flodesk` and reporting period `2026-11`, and labels every stored row `MANUAL` and `SIMULATED`. A repeat upload updates the same five rows instead of creating duplicates.
+
+Command-line upload:
+
+```bash
+curl -s -X POST http://127.0.0.1:4100/api/manual-imports/flodesk-email-open-rate \
+  -F "file=@samples/flodesk-email-open-rate-2026-11-SIMULATED.csv"
+```
 
 ## Key recorded rules
 
@@ -36,3 +67,4 @@ Expected: 20/20 tests pass; simulated sample returns `PASS`, `simulated: true`, 
 - Label: every sample row is `SIMULATED`; `MANUAL_EXPORT` is rejected by default until CWS approval is recorded.
 - Privacy: campaign-level aggregate fields only; no subscriber or donor names, emails, phones, IDs, or individual records; PII columns or values reject the whole file.
 - Validation is all-or-nothing; any error makes the whole file non-importable.
+- Manual upload route reuses the same validator, upserts by `reporting_month` + `campaign_id`, stores data in memory for local prototyping only, and has no live Flodesk connection.
