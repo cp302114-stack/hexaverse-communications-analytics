@@ -1,0 +1,330 @@
+CWS Communications Analytics Dashboard — Manual Upload Route Evidence
+Node.js: v24.16.0
+Import mode: MANUAL · Route type: MANUAL_UPLOAD · Source: Flodesk · Metric: Email Open Rate
+Data label: SIMULATED sample only · Live Flodesk connection: NOT_CONNECTED
+Ephemeral local URL: http://127.0.0.1:54281
+
+========================================================================
+1. Route metadata (GET /api)
+========================================================================
+HTTP 200
+{
+  "service": "CWS Communications Analytics Dashboard - Manual Upload Route",
+  "status": "LOCAL_PROTOTYPE",
+  "manual": true,
+  "importMode": "MANUAL",
+  "routeType": "MANUAL_UPLOAD",
+  "importRouteLabel": "MANUAL IMPORT",
+  "sourceSystem": "Flodesk",
+  "metric": "Email Open Rate",
+  "defaultDataLabel": "SIMULATED",
+  "liveConnectionStatus": "NOT_CONNECTED",
+  "disclaimer": "MANUAL IMPORT ROUTE. Files are uploaded by hand to this local route. No live Flodesk API connection or CWS approval is claimed.",
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/",
+      "purpose": "Manual upload console"
+    },
+    {
+      "method": "GET",
+      "path": "/api",
+      "purpose": "Route metadata and disclaimer"
+    },
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "purpose": "Local route and store health"
+    },
+    {
+      "method": "GET",
+      "path": "/api/samples/flodesk-email-open-rate",
+      "purpose": "Download the labelled simulated sample CSV"
+    },
+    {
+      "method": "POST",
+      "path": "/api/manual-imports/flodesk-email-open-rate",
+      "purpose": "Upload a manual Flodesk Email Open Rate CSV (multipart file field, text/csv, or JSON)"
+    },
+    {
+      "method": "GET",
+      "path": "/api/manual-imports/flodesk-email-open-rate/records?reportingPeriod=YYYY-MM",
+      "purpose": "Read stored manual-import records for a reporting period"
+    },
+    {
+      "method": "GET",
+      "path": "/api/manual-imports?limit=10",
+      "purpose": "Read manual import history, newest first"
+    }
+  ]
+}
+
+========================================================================
+2. Upload console HTML (GET /)
+========================================================================
+HTTP 200 · Content-Type text/html; charset=utf-8
+  FOUND  Manual upload route
+  FOUND  MANUAL IMPORT
+  FOUND  MANUAL_UPLOAD
+  FOUND  Flodesk
+  FOUND  Email Open Rate
+  FOUND  type="file"
+  FOUND  POST /api/manual-imports/flodesk-email-open-rate
+  FOUND  Reporting period
+  FOUND  Simulated sample only
+  FOUND  Live Flodesk: not connected
+
+========================================================================
+3. First manual upload of the simulated sample (multipart file)
+========================================================================
+HTTP 200 · status=SUCCESS
+{
+  "manual": true,
+  "importMode": "MANUAL",
+  "routeType": "MANUAL_UPLOAD",
+  "importRouteLabel": "MANUAL IMPORT",
+  "sourceSystem": "Flodesk",
+  "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+  "metric": "Email Open Rate",
+  "reportingPeriod": "2026-11",
+  "dataLabel": "SIMULATED",
+  "simulated": true,
+  "liveConnectionStatus": "NOT_CONNECTED",
+  "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data.",
+  "importBatchId": "MIMP-0001",
+  "importedAt": "2026-12-16T12:08:20.225Z",
+  "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+  "summary": {
+    "received": 5,
+    "inserted": 5,
+    "updated": 0,
+    "rejected": 0,
+    "totalStoredRecords": 5
+  },
+  "firstRow": {
+    "campaign_id": "SIM-2026-11-01",
+    "campaign_name": "[SIMULATED] November Supporter Newsletter",
+    "send_date": "2026-11-04",
+    "reporting_month": "2026-11",
+    "reportingPeriod": "2026-11",
+    "emails_delivered": 4200,
+    "unique_opens": 1680,
+    "reported_open_rate_pct": 40,
+    "data_label": "SIMULATED",
+    "dataLabel": "SIMULATED",
+    "simulated": true,
+    "manual": true,
+    "sourceSystem": "Flodesk",
+    "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+    "metric": "Email Open Rate",
+    "importMode": "MANUAL",
+    "routeType": "MANUAL_UPLOAD",
+    "importRouteLabel": "MANUAL IMPORT",
+    "importBatchId": "MIMP-0001",
+    "importedAt": "2026-12-16T12:08:20.225Z",
+    "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+    "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+  }
+}
+
+========================================================================
+4. Repeat upload of the same file (repeatable upsert)
+========================================================================
+HTTP 200 · status=SUCCESS
+{
+  "importBatchId": "MIMP-0002",
+  "summary": {
+    "received": 5,
+    "inserted": 0,
+    "updated": 5,
+    "rejected": 0,
+    "totalStoredRecords": 5
+  },
+  "manual": true,
+  "reportingPeriod": "2026-11"
+}
+
+========================================================================
+5. Stored manual records (GET /api/manual-imports/flodesk-email-open-rate/records)
+========================================================================
+HTTP 200 · count=5
+{
+  "manual": true,
+  "importMode": "MANUAL",
+  "routeType": "MANUAL_UPLOAD",
+  "sourceSystem": "Flodesk",
+  "metric": "Email Open Rate",
+  "reportingPeriod": "2026-11",
+  "manualImportNotice": "Every record listed here was created through the manual upload route and is labelled MANUAL.",
+  "latestImportBatch": "MIMP-0002",
+  "records": [
+    {
+      "campaign_id": "SIM-2026-11-01",
+      "reportingPeriod": "2026-11",
+      "sourceSystem": "Flodesk",
+      "importMode": "MANUAL",
+      "routeType": "MANUAL_UPLOAD",
+      "importRouteLabel": "MANUAL IMPORT",
+      "dataLabel": "SIMULATED",
+      "importBatchId": "MIMP-0002"
+    },
+    {
+      "campaign_id": "SIM-2026-11-02",
+      "reportingPeriod": "2026-11",
+      "sourceSystem": "Flodesk",
+      "importMode": "MANUAL",
+      "routeType": "MANUAL_UPLOAD",
+      "importRouteLabel": "MANUAL IMPORT",
+      "dataLabel": "SIMULATED",
+      "importBatchId": "MIMP-0002"
+    },
+    {
+      "campaign_id": "SIM-2026-11-03",
+      "reportingPeriod": "2026-11",
+      "sourceSystem": "Flodesk",
+      "importMode": "MANUAL",
+      "routeType": "MANUAL_UPLOAD",
+      "importRouteLabel": "MANUAL IMPORT",
+      "dataLabel": "SIMULATED",
+      "importBatchId": "MIMP-0002"
+    },
+    {
+      "campaign_id": "SIM-2026-11-04",
+      "reportingPeriod": "2026-11",
+      "sourceSystem": "Flodesk",
+      "importMode": "MANUAL",
+      "routeType": "MANUAL_UPLOAD",
+      "importRouteLabel": "MANUAL IMPORT",
+      "dataLabel": "SIMULATED",
+      "importBatchId": "MIMP-0002"
+    },
+    {
+      "campaign_id": "SIM-2026-11-05",
+      "reportingPeriod": "2026-11",
+      "sourceSystem": "Flodesk",
+      "importMode": "MANUAL",
+      "routeType": "MANUAL_UPLOAD",
+      "importRouteLabel": "MANUAL IMPORT",
+      "dataLabel": "SIMULATED",
+      "importBatchId": "MIMP-0002"
+    }
+  ]
+}
+
+========================================================================
+6. Manual import history, newest first (GET /api/manual-imports?limit=10)
+========================================================================
+HTTP 200 · count=2
+[
+  {
+    "batchId": "MIMP-0002",
+    "status": "SUCCESS",
+    "manual": true,
+    "importMode": "MANUAL",
+    "routeType": "MANUAL_UPLOAD",
+    "sourceSystem": "Flodesk",
+    "reportingPeriod": "2026-11",
+    "dataLabel": "SIMULATED",
+    "received": 5,
+    "inserted": 0,
+    "updated": 5,
+    "rejected": 0,
+    "totalStoredRecords": 5
+  },
+  {
+    "batchId": "MIMP-0001",
+    "status": "SUCCESS",
+    "manual": true,
+    "importMode": "MANUAL",
+    "routeType": "MANUAL_UPLOAD",
+    "sourceSystem": "Flodesk",
+    "reportingPeriod": "2026-11",
+    "dataLabel": "SIMULATED",
+    "received": 5,
+    "inserted": 5,
+    "updated": 0,
+    "rejected": 0,
+    "totalStoredRecords": 5
+  }
+]
+
+========================================================================
+7. Invalid date upload is rejected and leaves stored rows unchanged
+========================================================================
+HTTP 422 · status=FAILED
+{
+  "manual": true,
+  "importMode": "MANUAL",
+  "routeType": "MANUAL_UPLOAD",
+  "reportingPeriod": "2026-11",
+  "dataLabel": "SIMULATED",
+  "importBatchId": "MIMP-0003",
+  "summary": {
+    "received": 5,
+    "inserted": 0,
+    "updated": 0,
+    "rejected": 5,
+    "totalStoredRecords": 5
+  },
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "The manual upload failed validation. No records were imported.",
+    "details": [
+      {
+        "scope": "row",
+        "row": 2,
+        "field": "send_date",
+        "code": "INVALID_SEND_DATE",
+        "message": "send_date must be a real calendar date in YYYY-MM-DD format.",
+        "fix": "Use a real calendar date in YYYY-MM-DD format (for example 2026-11-04)."
+      }
+    ]
+  },
+  "batchStatus": "FAILED",
+  "batchManual": true
+}
+
+========================================================================
+8. Personal data column is rejected without echoing the value
+========================================================================
+HTTP 422 · status=FAILED
+{
+  "errorCode": "VALIDATION_FAILED",
+  "errorCodes": [
+    "PERSONAL_DATA_COLUMN"
+  ],
+  "personalDataColumnsFound": [
+    "subscriber_email"
+  ],
+  "personalDataValueMatches": 0,
+  "storedRecords": 5,
+  "personalValueEchoed": false
+}
+
+========================================================================
+9. Post-failure state check
+========================================================================
+{
+  "storedRecords": 5,
+  "allRecordsManual": true,
+  "historyStatuses": [
+    "MIMP-0004:FAILED",
+    "MIMP-0003:FAILED",
+    "MIMP-0002:SUCCESS",
+    "MIMP-0001:SUCCESS"
+  ],
+  "health": {
+    "status": "OK",
+    "importMode": "MANUAL",
+    "routeType": "MANUAL_UPLOAD",
+    "sourceSystem": "Flodesk",
+    "liveConnectionStatus": "NOT_CONNECTED",
+    "storedRecords": 5
+  }
+}
+
+========================================================================
+Evidence complete
+========================================================================
+All checks above executed against the real local manual upload route using the SIMULATED sample.
+No live Flodesk connection, CWS credential, or real CWS data was used.

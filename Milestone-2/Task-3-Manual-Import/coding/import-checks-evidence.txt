@@ -1,0 +1,67 @@
+CWS ASIP - Milestone 2 Task 3 Subtask 3 - Import Checks Evidence
+Node: v24.16.0
+Label: SIMULATED test files only - no real CWS Flodesk data, no live connection, no CWS approval claimed
+Fixture directory: test-files/
+
+========================================================================
+PASS · Valid simulated sample is accepted
+File: test-files/valid-2026-11-SIMULATED.csv
+Scenario: Valid simulated campaign CSV.
+Expected: PASS
+Actual:   PASS · importable=true · rowsAccepted=5 · errors=0
+
+========================================================================
+PASS · Altered file with missing required column is flagged
+File: test-files/altered-missing-column.csv
+Scenario: Removes the required data_label column from the header row.
+Expected: FAIL (MISSING_COLUMN)
+Actual:   FAIL · importable=false · rowsAccepted=0 · errors=1
+Errors (actionable details):
+  - [File] MISSING_COLUMN: Missing required column(s): data_label.
+    Fix: Add the missing required column(s) to the header row: data_label.
+
+========================================================================
+PASS · Altered file with unexpected column is flagged
+File: test-files/altered-unexpected-column.csv
+Scenario: Adds an extra internal_note column that is not in the import template.
+Expected: FAIL (UNEXPECTED_COLUMN)
+Actual:   FAIL · importable=false · rowsAccepted=0 · errors=1
+Errors (actionable details):
+  - [File] UNEXPECTED_COLUMN: Column "internal_note" is not part of the defined import template.
+    Fix: Remove column "internal_note" or rename it to one of the required columns: campaign_id, campaign_name, send_date, reporting_month, emails_delivered, unique_opens, reported_open_rate_pct, data_label.
+
+========================================================================
+PASS · Altered file with invalid send_date value is flagged
+File: test-files/altered-invalid-send-date.csv
+Scenario: Changes row 2 send_date to the impossible date 2026-11-31.
+Expected: FAIL (INVALID_SEND_DATE)
+Actual:   FAIL · importable=false · rowsAccepted=0 · errors=1
+Errors (actionable details):
+  - [Row 2 · send_date] INVALID_SEND_DATE: send_date must be a real calendar date in YYYY-MM-DD format.
+    Fix: Use a real calendar date in YYYY-MM-DD format (for example 2026-11-04).
+
+========================================================================
+PASS · Altered file with inconsistent open-rate value is flagged
+File: test-files/altered-invalid-open-rate.csv
+Scenario: Changes row 2 reported_open_rate_pct from 40.0 to 55.0 while opens/delivered imply 40.00%.
+Expected: FAIL (RATE_MISMATCH)
+Actual:   FAIL · importable=false · rowsAccepted=0 · errors=1
+Errors (actionable details):
+  - [Row 2 · reported_open_rate_pct] RATE_MISMATCH: reported_open_rate_pct 55 differs from unique_opens/emails_delivered*100 (40.00%) by more than 0.5 percentage points.
+    Fix: Set reported_open_rate_pct to about 40.00% (within 0.5 percentage points) or correct unique_opens/emails_delivered.
+
+========================================================================
+PASS · Altered file with personal-data column is flagged
+File: test-files/altered-personal-data-column.csv
+Scenario: Adds a subscriber_email column that violates the aggregate-only privacy rule.
+Expected: FAIL (PERSONAL_DATA_COLUMN)
+Actual:   FAIL · importable=false · rowsAccepted=0 · errors=1
+Errors (actionable details):
+  - [File] PERSONAL_DATA_COLUMN: Column "subscriber_email" looks like personal data and is not allowed.
+    Fix: Remove column "subscriber_email" and keep only the campaign-level aggregate columns from the import template.
+
+========================================================================
+Summary: 6/6 fixture checks matched expectations; failed=0
+The valid file is accepted; every altered file is rejected with a clear row/field/error/fix explanation.
+No unexpected data was silently accepted.
+========================================================================

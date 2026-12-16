@@ -1,0 +1,6 @@
+campaign_id,campaign_name,send_date,reporting_month,emails_delivered,unique_opens,reported_open_rate_pct
+SIM-2026-11-01,[SIMULATED] November Supporter Newsletter,2026-11-04,2026-11,4200,1680,40.0
+SIM-2026-11-02,[SIMULATED] Wild Seve Field Update,2026-11-11,2026-11,3900,1404,36.0
+SIM-2026-11-03,[SIMULATED] Year-End Appeal Preview,2026-11-18,2026-11,4500,1935,43.0
+SIM-2026-11-04,[SIMULATED] Giving Tuesday Reminder,2026-11-24,2026-11,5100,2244,44.0
+SIM-2026-11-05,[SIMULATED] November Volunteer Callout,2026-11-28,2026-11,2750,880,32.0

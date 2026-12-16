@@ -1,0 +1,68 @@
+Dashboard verification evidence
+Captured at: 2026-12-16T12:35:16.682Z
+Node version: v24.16.0
+Data label: SIMULATED fictional campaign sample only
+Live Flodesk connection: NOT_CONNECTED
+
+Local route: http://127.0.0.1:59066
+Dashboard view: GET http://127.0.0.1:59066/dashboard
+Dashboard API:  GET http://127.0.0.1:59066/api/dashboard/email-open-rate
+
+1. Dashboard before any manual upload
+   HTTP 200 · status=NO_DATA · hasData=false
+   source=Flodesk · live=NOT_CONNECTED · refresh=MANUAL REFRESH · refreshStatus=AWAITING_MANUAL_UPLOAD
+PASS  Empty dashboard returns HTTP 200 NO_DATA
+PASS  Empty dashboard still labels source Flodesk and MANUAL REFRESH
+
+2. Manual upload of the simulated sample
+   HTTP 200 · status=SUCCESS · batch=MIMP-0001 · reportingPeriod=2026-11
+   received=5 inserted=5 updated=0 stored=5
+PASS  Manual upload accepted the simulated sample
+
+3. Dashboard after manual upload — chosen metric and expected value
+   HTTP 200 · status=OK · view=EMAIL_OPEN_RATE_OVERVIEW
+   metric=Email Open Rate · reportingPeriod=2026-11 · dataLabel=SIMULATED · simulated=true
+   displayed=39.82% · expectedFromInput=39.82% · differencePctPoints=0 · result=MATCH
+   input totals: campaigns=5, emailsDelivered=20450, uniqueOpens=8143
+   calculation from input: 8,143 / 20,450 * 100 = 39.82%
+   formula: SUM(unique_opens) / SUM(emails_delivered) * 100
+   formula status: DEMONSTRATION_ONLY_PENDING_CWS_CONFIRMATION (officialAggregationConfirmed=false)
+   simple average transparency check: 39.00% (difference vs displayed 0.82 pp)
+PASS  Chosen metric Email Open Rate appears with expected value 39.82%
+PASS  Displayed value matches input comparison
+PASS  Input totals are 5 campaigns / 20,450 delivered / 8,143 opens
+PASS  Aggregation limitation is explicit (Assumption A-04, demonstration only)
+
+4. Dashboard source and manual refresh status
+   source=Flodesk · sourceLabel=Flodesk campaign performance CSV (manual upload)
+   importMode=MANUAL · routeType=MANUAL_UPLOAD · importRouteLabel=MANUAL IMPORT
+   refreshLabel=MANUAL REFRESH · refreshStatus=MANUALLY_REFRESHED · autoRefreshEnabled=false
+   lastManualImportBatchId=MIMP-0001 · lastManualImportAt=2026-12-16T12:35:16.771Z · file=flodesk-email-open-rate-2026-11-SIMULATED.csv
+   liveConnectionStatus=NOT_CONNECTED
+   refresh message: This dashboard view updates only when a CSV file is uploaded through the manual upload route. No automatic refresh or live Flodesk API connection is active.
+PASS  Dashboard visibly identifies source Flodesk and manual import mode
+PASS  Dashboard visibly identifies MANUAL REFRESH status and last batch
+PASS  Dashboard keeps LIVE FLODESK: NOT CONNECTED visible
+PASS  Dashboard keeps SIMULATED data label visible
+
+5. Campaign input rows compared with displayed campaign values
+   SIM-2026-11-01 · delivered=4200 · opens=1680 · inputReported=40.00% · displayed=40.00% · match=true
+   SIM-2026-11-02 · delivered=3900 · opens=1404 · inputReported=36.00% · displayed=36.00% · match=true
+   SIM-2026-11-03 · delivered=4500 · opens=1935 · inputReported=43.00% · displayed=43.00% · match=true
+   SIM-2026-11-04 · delivered=5100 · opens=2244 · inputReported=44.00% · displayed=44.00% · match=true
+   SIM-2026-11-05 · delivered=2750 · opens=880 · inputReported=32.00% · displayed=32.00% · match=true
+PASS  All 5 campaign rows display the expected computed rate and match input
+
+6. Remaining limitations printed by the dashboard payload
+   - Official monthly aggregation method pending CWS confirmation (Subtask 1 Assumption A-04): the 39.82% card uses a demonstration weighted formula, while a simple average of campaign rates would be 39.00%.
+   - Data is SIMULATED fictional campaign-level sample data only. It is not real CWS Flodesk data and no CWS account, credential, API response, or written approval is claimed.
+   - Manual refresh only: the dashboard reads the local in-memory manual import store, has no automatic refresh or live Flodesk connection, and resets when the local server stops.
+   - Campaign-level validation uses a ±0.5 percentage-point tolerance between the reported rate and unique opens / emails delivered; the per-campaign comparison table shows both values.
+PASS  Remaining limitations include aggregation rule, simulated data, manual in-memory refresh, and tolerance
+
+7. Dashboard HTML view
+   HTTP 200 · content-type=text/html; charset=utf-8 · bytes=25310
+PASS  Dashboard HTML view serves visibly labelled metric, source, and manual refresh text
+PASS  Manual upload console links to the dashboard view
+
+Summary: 15/15 dashboard verification checks passed.
