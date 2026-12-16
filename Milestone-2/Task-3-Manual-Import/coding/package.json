@@ -2,13 +2,16 @@
   "name": "cws-asip-m2-task3-manual-import-route",
   "version": "1.0.0",
   "private": true,
-  "description": "Simulated Flodesk Email Open Rate CSV import rules, validator, and local manual upload route for the CWS Communications Analytics Dashboard. Not connected to CWS Flodesk.",
+  "description": "Simulated Flodesk Email Open Rate CSV import rules, validator, clear import checks, and local manual upload route for the CWS Communications Analytics Dashboard. Not connected to CWS Flodesk.",
   "scripts": {
     "start": "node manual-upload-server.js",
     "validate": "node validate-flodesk-email-open-rate.js samples/flodesk-email-open-rate-2026-11-SIMULATED.csv",
-    "test": "node --test validate-flodesk-email-open-rate.test.js manual-upload-server.test.js",
+    "checks": "node run-import-checks.js",
+    "evidence:checks": "node run-import-checks.js",
+    "test": "node --test validate-flodesk-email-open-rate.test.js manual-upload-server.test.js import-checks.test.js",
     "test:validation": "node --test validate-flodesk-email-open-rate.test.js",
     "test:upload": "node --test manual-upload-server.test.js",
+    "test:checks": "node --test import-checks.test.js",
     "evidence": "node run-manual-upload-evidence.js"
   },
   "engines": {

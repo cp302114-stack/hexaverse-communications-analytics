@@ -2,7 +2,7 @@ CWS Communications Analytics Dashboard — Manual Upload Route Evidence
 Node.js: v24.16.0
 Import mode: MANUAL · Route type: MANUAL_UPLOAD · Source: Flodesk · Metric: Email Open Rate
 Data label: SIMULATED sample only · Live Flodesk connection: NOT_CONNECTED
-Ephemeral local URL: http://127.0.0.1:51835
+Ephemeral local URL: http://127.0.0.1:54281
 
 ========================================================================
 1. Route metadata (GET /api)
@@ -92,7 +92,7 @@ HTTP 200 · status=SUCCESS
   "liveConnectionStatus": "NOT_CONNECTED",
   "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data.",
   "importBatchId": "MIMP-0001",
-  "importedAt": "2026-12-16T11:35:53.342Z",
+  "importedAt": "2026-12-16T12:08:20.225Z",
   "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
   "summary": {
     "received": 5,
@@ -121,7 +121,7 @@ HTTP 200 · status=SUCCESS
     "routeType": "MANUAL_UPLOAD",
     "importRouteLabel": "MANUAL IMPORT",
     "importBatchId": "MIMP-0001",
-    "importedAt": "2026-12-16T11:35:53.342Z",
+    "importedAt": "2026-12-16T12:08:20.225Z",
     "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
     "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
   }
@@ -275,7 +275,8 @@ HTTP 422 · status=FAILED
         "row": 2,
         "field": "send_date",
         "code": "INVALID_SEND_DATE",
-        "message": "send_date must be a real calendar date in YYYY-MM-DD format."
+        "message": "send_date must be a real calendar date in YYYY-MM-DD format.",
+        "fix": "Use a real calendar date in YYYY-MM-DD format (for example 2026-11-04)."
       }
     ]
   },

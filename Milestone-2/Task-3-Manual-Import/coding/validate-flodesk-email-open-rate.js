@@ -52,6 +52,76 @@ const DISCLAIMERS = Object.freeze({
     'IMPORT VALIDATION ONLY. No live Flodesk connection or CWS approval is claimed.',
 });
 
+const ERROR_FIXES = Object.freeze({
+  FILE_NOT_FOUND: () =>
+    'Check that the file path exists and is readable, then run validation again.',
+  FILE_TOO_LARGE: () =>
+    `Reduce the file to ${MAX_FILE_BYTES} bytes (100 KB) or fewer, then upload again.`,
+  CSV_PARSE_ERROR: () =>
+    'Fix the CSV quoting near the reported problem and export a comma-separated UTF-8 CSV.',
+  EMPTY_FILE: () =>
+    'Upload a CSV containing the required header row and at least one campaign row.',
+  PERSONAL_DATA_COLUMN: (context) =>
+    `Remove column "${context.column || 'unknown'}" and keep only the campaign-level aggregate columns from the import template.`,
+  UNEXPECTED_COLUMN: (context) =>
+    `Remove column "${context.column || 'unknown'}" or rename it to one of the required columns: ${REQUIRED_COLUMNS.join(', ')}.`,
+  DUPLICATE_HEADER: (context) =>
+    `Keep only one "${context.column || 'duplicate'}" column in the header row.`,
+  MISSING_COLUMN: (context) =>
+    `Add the missing required column(s) to the header row: ${(context.columns || []).join(', ')}.`,
+  NO_DATA_ROWS: () =>
+    'Add at least one campaign data row below the header row.',
+  TOO_MANY_ROWS: () =>
+    `Split the file so each upload contains ${MAX_DATA_ROWS} data rows or fewer.`,
+  BLANK_ROW: () =>
+    'Delete the blank row or fill it with a complete campaign row.',
+  ROW_COLUMN_COUNT: (context) =>
+    `Make this row contain exactly ${context.expected ?? 'the same number of'} fields as the header row.`,
+  REQUIRED_FIELD: (context) =>
+    `Provide a non-empty value for ${context.field || 'the required field'}.`,
+  INVALID_CAMPAIGN_ID: () =>
+    'Use 3-40 characters starting with a letter or digit, containing only letters, digits, underscore or hyphen.',
+  DUPLICATE_CAMPAIGN_ID: () =>
+    'Give every campaign a unique campaign_id within the file.',
+  CAMPAIGN_NAME_TOO_LONG: () =>
+    'Shorten campaign_name to 120 characters or fewer.',
+  CAMPAIGN_NAME_INVALID: () =>
+    'Remove line breaks from campaign_name.',
+  PERSONAL_DATA_IN_VALUE: () =>
+    'Remove email-like or phone-like personal data from campaign_name.',
+  INVALID_SEND_DATE: () =>
+    'Use a real calendar date in YYYY-MM-DD format (for example 2026-11-04).',
+  INVALID_REPORTING_MONTH: () =>
+    'Use YYYY-MM with a valid month from 01 to 12 (for example 2026-11).',
+  MONTH_MISMATCH: (context) =>
+    `Change send_date so its year-month matches reporting_month${context.reportingMonth ? ` (${context.reportingMonth})` : ''}, or move the campaign to the correct reporting_month file.`,
+  INVALID_DELIVERED: () =>
+    `Enter emails_delivered as a whole number from 1 to ${MAX_DELIVERED}.`,
+  INVALID_UNIQUE_OPENS: () =>
+    'Enter unique_opens as a whole number of zero or more.',
+  OPENS_EXCEED_DELIVERED: () =>
+    'Reduce unique_opens so it is not greater than emails_delivered.',
+  INVALID_OPEN_RATE: () =>
+    'Enter reported_open_rate_pct as a number from 0 to 100 with up to 2 decimals.',
+  RATE_OUT_OF_RANGE: () =>
+    'Enter reported_open_rate_pct between 0 and 100.',
+  RATE_MISMATCH: (context) =>
+    `Set reported_open_rate_pct to about ${context.expectedRate ?? 'unique_opens/emails_delivered*100'}% (within ${RATE_TOLERANCE_PP} percentage points) or correct unique_opens/emails_delivered.`,
+  INVALID_DATA_LABEL: () =>
+    'Use data_label SIMULATED or MANUAL_EXPORT.',
+  UNCONFIRMED_LIVE_LABEL: () =>
+    'Use data_label SIMULATED until CWS written approval for real MANUAL_EXPORT data is recorded.',
+  MIXED_REPORTING_MONTH: () =>
+    'Split rows by reporting_month so every row in one file has the same month.',
+  MIXED_DATA_LABEL: () =>
+    'Split rows by data_label so every row in one file has the same label.',
+});
+
+function buildFix(code, context = {}) {
+  const builder = ERROR_FIXES[code];
+  return builder ? builder(context) : 'Correct the reported problem and run validation again.';
+}
+
 function isPiiColumn(name) {
   const normalized = String(name).trim().toLowerCase().replace(/[\s-]+/g, '_');
   return PII_COLUMN_PATTERNS.some((pattern) => pattern.test(normalized));
@@ -184,11 +254,23 @@ function containsPhoneLike(value) {
 
 function validateContent(content, options = {}) {
   const errors = [];
-  const addFileError = (code, message) => {
-    errors.push({ scope: 'file', code, message });
+  const addFileError = (code, message, context = {}) => {
+    errors.push({
+      scope: 'file',
+      code,
+      message,
+      fix: buildFix(code, context),
+    });
   };
-  const addRowError = (rowNumber, field, code, message) => {
-    errors.push({ scope: 'row', row: rowNumber, field, code, message });
+  const addRowError = (rowNumber, field, code, message, context = {}) => {
+    errors.push({
+      scope: 'row',
+      row: rowNumber,
+      field,
+      code,
+      message,
+      fix: buildFix(code, { field, ...context }),
+    });
   };
 
   const finish = (result) => {
@@ -266,21 +348,26 @@ function validateContent(content, options = {}) {
       addFileError(
         'PERSONAL_DATA_COLUMN',
         `Column "${column}" looks like personal data and is not allowed.`,
+        { column },
       );
     } else {
       addFileError(
         'UNEXPECTED_COLUMN',
         `Column "${column}" is not part of the defined import template.`,
+        { column },
       );
     }
   }
   for (const column of duplicateHeaders) {
-    addFileError('DUPLICATE_HEADER', `Column "${column}" appears more than once.`);
+    addFileError('DUPLICATE_HEADER', `Column "${column}" appears more than once.`, {
+      column,
+    });
   }
   if (missingColumns.length > 0) {
     addFileError(
       'MISSING_COLUMN',
       `Missing required column(s): ${missingColumns.join(', ')}.`,
+      { columns: missingColumns },
     );
   }
   if (
@@ -324,6 +411,7 @@ function validateContent(content, options = {}) {
         '',
         'ROW_COLUMN_COUNT',
         `Row has ${row.length} fields; expected ${header.length}.`,
+        { expected: header.length },
       );
       return;
     }
@@ -415,6 +503,7 @@ function validateContent(content, options = {}) {
           'send_date',
           'MONTH_MISMATCH',
           `send_date ${sendDateRaw} is not inside reporting_month ${reportingMonth}.`,
+          { reportingMonth },
         );
       }
     }
@@ -509,6 +598,7 @@ function validateContent(content, options = {}) {
             'reported_open_rate_pct',
             'RATE_MISMATCH',
             `reported_open_rate_pct ${rate} differs from unique_opens/emails_delivered*100 (${expectedRate.toFixed(2)}%) by more than ${RATE_TOLERANCE_PP} percentage points.`,
+            { expectedRate: expectedRate.toFixed(2) },
           );
         }
       }
@@ -596,6 +686,7 @@ function validateFile(filePath, options = {}) {
           scope: 'file',
           code: 'FILE_NOT_FOUND',
           message: `Could not read file: ${error.code || error.message}.`,
+          fix: buildFix('FILE_NOT_FOUND'),
         },
       ],
       disclaimer: DISCLAIMERS.UNKNOWN,
@@ -616,6 +707,7 @@ function validateFile(filePath, options = {}) {
           scope: 'file',
           code: 'FILE_TOO_LARGE',
           message: `File exceeds the ${MAX_FILE_BYTES}-byte limit.`,
+          fix: buildFix('FILE_TOO_LARGE'),
         },
       ],
       disclaimer: DISCLAIMERS.UNKNOWN,
@@ -658,4 +750,5 @@ module.exports = {
   validateContent,
   validateFile,
   isPiiColumn,
+  buildFix,
 };

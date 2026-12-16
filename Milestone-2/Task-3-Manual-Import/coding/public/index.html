@@ -470,6 +470,12 @@
       font-family: Consolas, "Courier New", monospace;
       font-size: 0.74rem;
     }
+    .error-fix {
+      display: block;
+      margin-top: 2px;
+      color: var(--forest-700);
+      font-weight: 700;
+    }
     .section {
       padding: 20px 22px 22px;
       margin-top: 22px;
@@ -616,7 +622,7 @@
 
     <section class="hero">
       <div>
-        <p class="eyebrow">Milestone 2 · Task 3 · Subtask 2 · Flodesk Email Open Rate</p>
+        <p class="eyebrow">Milestone 2 · Task 3 · Manual Import · Flodesk Email Open Rate</p>
         <h1>Manual upload route</h1>
         <p class="hero-copy">
           A simple, repeatable way to hand a Flodesk Email Open Rate campaign CSV to the dashboard.
@@ -959,7 +965,10 @@
           $('resultErrorList').innerHTML = details.map(function (entry) {
             const where = entry.scope === 'row' ? 'Row ' + entry.row : 'File';
             const field = entry.field ? ' · ' + entry.field : '';
-            return '<li><code>' + escapeHtml(entry.code) + '</code> — ' + escapeHtml(where + field + ': ' + entry.message) + '</li>';
+            const fix = entry.fix
+              ? '<span class="error-fix">Fix: ' + escapeHtml(entry.fix) + '</span>'
+              : '';
+            return '<li><code>' + escapeHtml(entry.code) + '</code> — ' + escapeHtml(where + field + ': ' + entry.message) + fix + '</li>';
           }).join('');
         } else {
           errorBox.hidden = true;

@@ -275,7 +275,11 @@ test('invalid upload returns 422, writes no rows, and records a failed manual ba
     assert.match(payload.disclaimer, /SIMULATED SAMPLE/);
     assert.equal(payload.error.code, 'VALIDATION_FAILED');
     assert.ok(Array.isArray(payload.error.details));
-    assert.ok(payload.error.details.some((entry) => entry.code === 'INVALID_SEND_DATE'));
+    const invalidDateError = payload.error.details.find((entry) => entry.code === 'INVALID_SEND_DATE');
+    assert.ok(invalidDateError);
+    assert.equal(invalidDateError.row, 2);
+    assert.equal(invalidDateError.field, 'send_date');
+    assert.match(invalidDateError.fix, /real calendar date in YYYY-MM-DD/);
     assert.equal(payload.summary.inserted, 0);
     assert.equal(payload.summary.totalStoredRecords, 0);
     assert.equal(payload.batch.status, 'FAILED');
