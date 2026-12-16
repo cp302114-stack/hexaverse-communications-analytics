@@ -8,10 +8,12 @@
     "validate": "node validate-flodesk-email-open-rate.js samples/flodesk-email-open-rate-2026-11-SIMULATED.csv",
     "checks": "node run-import-checks.js",
     "evidence:checks": "node run-import-checks.js",
-    "test": "node --test validate-flodesk-email-open-rate.test.js manual-upload-server.test.js import-checks.test.js",
+    "test": "node --test validate-flodesk-email-open-rate.test.js manual-upload-server.test.js import-checks.test.js dashboard-verification.test.js",
     "test:validation": "node --test validate-flodesk-email-open-rate.test.js",
     "test:upload": "node --test manual-upload-server.test.js",
     "test:checks": "node --test import-checks.test.js",
+    "test:dashboard": "node --test dashboard-verification.test.js",
+    "evidence:dashboard": "node run-dashboard-verification-evidence.js",
     "evidence": "node run-manual-upload-evidence.js"
   },
   "engines": {

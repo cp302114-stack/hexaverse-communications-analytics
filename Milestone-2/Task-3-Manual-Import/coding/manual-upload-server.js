@@ -10,6 +10,11 @@ const {
   DISCLAIMERS,
   createManualImportStore,
 } = require('./manual-import-store');
+const {
+  DASHBOARD_VIEW_ROUTE,
+  DASHBOARD_API_ROUTE,
+  buildEmailOpenRateDashboard,
+} = require('./dashboard-metric');
 
 const DEFAULT_PORT = 4100;
 const DEFAULT_HOST = '127.0.0.1';
@@ -21,6 +26,7 @@ const SAMPLE_ROUTE = '/api/samples/flodesk-email-open-rate';
 const SAMPLE_FILENAME = 'flodesk-email-open-rate-2026-11-SIMULATED.csv';
 const SAMPLE_PATH = path.join(__dirname, 'samples', SAMPLE_FILENAME);
 const INDEX_PATH = path.join(__dirname, 'public', 'index.html');
+const DASHBOARD_HTML_PATH = path.join(__dirname, 'public', 'dashboard.html');
 
 class HttpError extends Error {
   constructor(status, code, message) {
@@ -53,6 +59,17 @@ function sendJson(res, status, payload) {
     'X-Content-Type-Options': 'nosniff',
   });
   res.end(body);
+}
+
+function sendHtml(res, html) {
+  res.writeHead(200, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Content-Length': Buffer.byteLength(html),
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+  });
+  res.end(html);
 }
 
 function sendMethodNotAllowed(res, allowed) {
@@ -310,6 +327,7 @@ function buildUploadFailureResponse(store, result, upload) {
 function createRequestHandler(options = {}) {
   const store = options.store || createManualImportStore();
   const indexPath = options.indexPath || INDEX_PATH;
+  const dashboardHtmlPath = options.dashboardHtmlPath || DASHBOARD_HTML_PATH;
   const sampleFilePath = options.sampleFilePath || SAMPLE_PATH;
 
   return async function handleRequest(req, res) {
@@ -325,15 +343,16 @@ function createRequestHandler(options = {}) {
           sendMethodNotAllowed(res, ['GET']);
           return;
         }
-        const html = fs.readFileSync(indexPath, 'utf8');
-        res.writeHead(200, {
-          'Content-Type': 'text/html; charset=utf-8',
-          'Content-Length': Buffer.byteLength(html),
-          'Cache-Control': 'no-store',
-          'X-Content-Type-Options': 'nosniff',
-          'X-Frame-Options': 'DENY',
-        });
-        res.end(html);
+        sendHtml(res, fs.readFileSync(indexPath, 'utf8'));
+        return;
+      }
+
+      if (pathname === DASHBOARD_VIEW_ROUTE || pathname === `${DASHBOARD_VIEW_ROUTE}.html`) {
+        if (req.method !== 'GET') {
+          sendMethodNotAllowed(res, ['GET']);
+          return;
+        }
+        sendHtml(res, fs.readFileSync(dashboardHtmlPath, 'utf8'));
         return;
       }
 
@@ -358,6 +377,11 @@ function createRequestHandler(options = {}) {
             'This route is for manual CSV uploads only. The uploaded file and imported records are labelled MANUAL, with source and reporting period shown where available.',
           endpoints: [
             { method: 'GET', path: '/', purpose: 'Manual upload console' },
+            {
+              method: 'GET',
+              path: DASHBOARD_VIEW_ROUTE,
+              purpose: 'Email Open Rate dashboard verification view (reads manual import store)',
+            },
             { method: 'GET', path: '/api', purpose: 'Route metadata and disclaimer' },
             { method: 'GET', path: '/api/health', purpose: 'Local route and store health' },
             {
@@ -379,6 +403,11 @@ function createRequestHandler(options = {}) {
               method: 'GET',
               path: `${HISTORY_ROUTE}?limit=10`,
               purpose: 'Read manual import history, newest first',
+            },
+            {
+              method: 'GET',
+              path: `${DASHBOARD_API_ROUTE}?reportingPeriod=YYYY-MM`,
+              purpose: 'Read the Email Open Rate dashboard view with input comparison, source, and manual refresh status',
             },
           ],
         });
@@ -448,6 +477,50 @@ function createRequestHandler(options = {}) {
           disclaimer: DISCLAIMERS.ROUTE,
           manualImportNotice:
             'Every record listed here was created through the manual upload route and is labelled MANUAL.',
+        });
+        return;
+      }
+
+      if (pathname === DASHBOARD_API_ROUTE) {
+        if (req.method !== 'GET') {
+          sendMethodNotAllowed(res, ['GET']);
+          return;
+        }
+        const requestedPeriod = url.searchParams.get('reportingPeriod') || null;
+        if (
+          requestedPeriod !== null &&
+          !/^(20\d{2})-(0[1-9]|1[0-2])$/.test(requestedPeriod)
+        ) {
+          throw new HttpError(
+            400,
+            'INVALID_REPORTING_PERIOD',
+            'reportingPeriod must use YYYY-MM with a valid month.',
+          );
+        }
+        const latestOverall = store.getLatestSuccessfulBatch();
+        const reportingPeriod =
+          requestedPeriod || (latestOverall ? latestOverall.reportingPeriod : null);
+        const records = store.getRecords({
+          reportingPeriod: reportingPeriod || undefined,
+        });
+        const latestBatch = reportingPeriod
+          ? store.getLatestSuccessfulBatch(reportingPeriod)
+          : latestOverall;
+        const dashboard = buildEmailOpenRateDashboard({
+          records,
+          latestBatch,
+          reportingPeriod,
+        });
+        sendJson(res, 200, {
+          ...dashboard,
+          ...routeMeta(),
+          dashboard: {
+            view: dashboard.view,
+            dashboardView: dashboard.dashboardView,
+            path: DASHBOARD_VIEW_ROUTE,
+          },
+          manualImportNotice:
+            'This dashboard view reads stored manual import rows only. Values change only after a manual CSV upload through the manual upload route.',
         });
         return;
       }
@@ -580,10 +653,11 @@ function startServer(options = {}) {
 
 function printBanner(url) {
   console.log('Hexaverse — CWS Communications Analytics Dashboard');
-  console.log('Milestone 2 · Task 3 · Subtask 2 — Manual Upload Route');
+  console.log('Milestone 2 · Task 3 · Subtasks 2–4 — Manual Upload Route & Dashboard View');
   console.log('Import mode: MANUAL · Route type: MANUAL_UPLOAD · Source: Flodesk · Metric: Email Open Rate');
   console.log('Data label: SIMULATED sample only · Live Flodesk connection: NOT_CONNECTED');
   console.log(`Manual upload console: ${url}`);
+  console.log(`Dashboard verification view: ${url}${DASHBOARD_VIEW_ROUTE}`);
   console.log(`Upload endpoint: POST ${UPLOAD_ROUTE}`);
   console.log('Manual uploads only. No API authentication or rate limiting; local development use.');
 }
@@ -613,6 +687,8 @@ module.exports = {
   RECORDS_ROUTE,
   HISTORY_ROUTE,
   SAMPLE_ROUTE,
+  DASHBOARD_VIEW_ROUTE,
+  DASHBOARD_API_ROUTE,
   createRequestHandler,
   startServer,
 };

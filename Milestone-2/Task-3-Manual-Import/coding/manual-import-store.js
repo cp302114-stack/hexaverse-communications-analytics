@@ -153,9 +153,12 @@ function createManualImportStore(options = {}) {
     return clone(batches.slice(-safeLimit).reverse());
   }
 
-  function getLatestSuccessfulBatch() {
+  function getLatestSuccessfulBatch(reportingPeriod) {
     for (let i = batches.length - 1; i >= 0; i -= 1) {
-      if (batches[i].status === 'SUCCESS') {
+      if (
+        batches[i].status === 'SUCCESS' &&
+        (!reportingPeriod || batches[i].reportingPeriod === reportingPeriod)
+      ) {
         return clone(batches[i]);
       }
     }

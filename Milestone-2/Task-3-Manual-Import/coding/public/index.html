@@ -263,6 +263,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      text-decoration: none;
     }
     .btn:active { transform: translateY(1px); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
@@ -677,6 +678,9 @@
               <button id="sampleBtn" class="btn btn-secondary" type="button">
                 Upload simulated sample
               </button>
+              <a id="dashboardLink" class="btn btn-secondary" href="/dashboard">
+                Open dashboard view &rarr;
+              </a>
             </div>
             <p id="formHint" class="form-hint" role="status" aria-live="polite">
               Choose the CSV file from the Flodesk Manual CSV fallback, or use the labelled simulated sample.
