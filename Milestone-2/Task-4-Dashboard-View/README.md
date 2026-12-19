@@ -10,6 +10,25 @@ This folder contains the **Milestone 2, Task 4** deliverables for the Hexaverse 
 
 > **WORKING DASHBOARD SCREEN WITH LABELLED SYNTHETIC / SIMULATED DATA.** The working screen displays only the labelled Task 2 synthetic GA4-style Website Sessions dataset/output (`SYNTHETIC DATASET.`, `LIVE GA4: PENDING AUTHORIZATION`) and the labelled Task 3 simulated Flodesk campaign sample/output (`SIMULATED`, `LIVE FLODESK: NOT CONNECTED`). No live GA4 or Flodesk connection, credential, or CWS approval is used or claimed. The Email Open Rate headline 39.82% is a demonstration weighted aggregation pending CWS confirmation (Task 3 Subtask 1, Assumption A-04). No figure is invented; when an upstream output is unreachable or invalid, the screen shows the labelled fallback snapshot and the recorded reason.
 
+## Dashboard evidence — source and refresh type for each displayed measure (TS2558)
+
+Each displayed measure on the working dashboard carries its source and a clear **Automatic** or **Manual** refresh-type label. The screenshots below are real Chrome captures from the screen connected to the real local Task 2 automatic refresh API (Express + throwaway PostgreSQL) and Task 3 manual upload server.
+
+| Display | Measure | Source shown on screen | Refresh type shown on screen | Evidence |
+|---|---|---|---|---|
+| **D1** | Website Sessions | `Google Analytics 4 (GA4)` · automatic synthetic GA4-style test route | **`Refresh type: Automatic`** · `AUTOMATIC REFRESH` · last refreshed timestamp | `docs/screenshots/17-dashboard-d1-source-refresh-live.png` (connected); `docs/screenshots/15-dashboard-d1-source-refresh-fallback.png` (fallback) |
+| **D2** | Email Open Rate | `Flodesk` · campaign performance CSV (manual upload) | **`Refresh type: Manual`** · `MANUAL UPLOAD` · last uploaded timestamp, batch, and file | `docs/screenshots/18-dashboard-d2-source-refresh-live.png` (connected); `docs/screenshots/16-dashboard-d2-source-refresh-fallback.png` (fallback) |
+
+![D1 Website Sessions showing source Google Analytics 4 (GA4) and Refresh type: Automatic](docs/screenshots/17-dashboard-d1-source-refresh-live.png)
+
+*D1 Website Sessions — source Google Analytics 4 (GA4); `Refresh type: Automatic`; `AUTOMATIC REFRESH`; real Task 2 refresh timestamp.*
+
+![D2 Email Open Rate showing source Flodesk and Refresh type: Manual](docs/screenshots/18-dashboard-d2-source-refresh-live.png)
+
+*D2 Email Open Rate — source Flodesk (manual CSV upload); `Refresh type: Manual`; `MANUAL UPLOAD`; upload timestamp, batch `MIMP-0001`, and filename.*
+
+Full-screen evidence: `docs/screenshots/09-dashboard-connected-full.png` (connected) and `docs/screenshots/07-dashboard-fallback-full.png` (fallback). Captured evidence output: `coding/dashboard-evidence.txt` (18/18 checks) and `coding/live-integration-evidence.txt` (7/7 checks). Dedicated evidence record: [`DASHBOARD_EVIDENCE.md`](DASHBOARD_EVIDENCE.md). Detailed report: `docs/Hexaverse_Milestone_2_Task_4_Subtask_3.md` / `.docx`.
+
 ## Selected measures and displays on the working screen
 
 | Display | Measure | Source | Screen chart or display | Primary user | Label / live status |
@@ -44,6 +63,7 @@ The D2 strip states that the dashboard does not pull from Flodesk automatically,
 | Path | Contents |
 |---|---|
 | `docs/Hexaverse_Milestone_2_Task_4_Subtask_1.md` / `.docx` | Subtask 1 report — selection method, D1/D2 display specification, intended users and understanding, deferred measures, data safety rules DS-01 to DS-12, evidence, done-when traceability |
+| `DASHBOARD_EVIDENCE.md` | Concise evidence record for TS2558: each displayed measure's source, Automatic/Manual refresh type, timestamps, screenshots, saved output, and captured checks |
 | `docs/Hexaverse_Milestone_2_Task_4_Subtask_2.md` / `.docx` | Subtask 2 report — working screen, Task 2 / Task 3 connector implementation, contract validation, fallback behaviour, live integration evidence, safety rules, done-when traceability |
 | `docs/Hexaverse_Milestone_2_Task_4_Subtask_3.md` / `.docx` | Subtask 3 report — visible source/refresh labels beside each measure, automatic vs manual refresh, last refreshed/uploaded timestamps, API provenance, tests, evidence, screenshots, done-when traceability |
 | `docs/screenshots/01–06-*.png` | Six real Chrome screenshots of the Subtask 1 intended display preview |
