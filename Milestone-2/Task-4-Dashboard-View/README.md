@@ -16,16 +16,16 @@ Each displayed measure on the working dashboard carries its source and a clear *
 
 | Display | Measure | Source shown on screen | Refresh type shown on screen | Evidence |
 |---|---|---|---|---|
-| **D1** | Website Sessions | `Google Analytics 4 (GA4)` · automatic synthetic GA4-style test route | **`Refresh type: Automatic`** · `AUTOMATIC REFRESH` · last refreshed timestamp | `docs/screenshots/17-dashboard-d1-source-refresh-live.png` (connected); `docs/screenshots/15-dashboard-d1-source-refresh-fallback.png` (fallback) |
-| **D2** | Email Open Rate | `Flodesk` · campaign performance CSV (manual upload) | **`Refresh type: Manual`** · `MANUAL UPLOAD` · last uploaded timestamp, batch, and file | `docs/screenshots/18-dashboard-d2-source-refresh-live.png` (connected); `docs/screenshots/16-dashboard-d2-source-refresh-fallback.png` (fallback) |
+| **D1** | Website Sessions | `Google Analytics 4 (GA4)` · automatic synthetic GA4-style test route | **`Refresh type: Automatic`** · `AUTOMATIC REFRESH` · last refreshed `2026-12-19 18:42:47 UTC` (connected) / `2026-12-13 00:00:00 UTC` (fallback) | `docs/screenshots/17-dashboard-d1-source-refresh-live.png` (connected); `docs/screenshots/15-dashboard-d1-source-refresh-fallback.png` (fallback) |
+| **D2** | Email Open Rate | `Flodesk` · campaign performance CSV (manual upload) | **`Refresh type: Manual`** · `MANUAL UPLOAD` · last uploaded `2026-12-19 18:42:47 UTC`, batch `MIMP-0001`, and file (connected); `Not available — no manual upload batch connected` (fallback) | `docs/screenshots/18-dashboard-d2-source-refresh-live.png` (connected); `docs/screenshots/16-dashboard-d2-source-refresh-fallback.png` (fallback) |
 
 ![D1 Website Sessions showing source Google Analytics 4 (GA4) and Refresh type: Automatic](docs/screenshots/17-dashboard-d1-source-refresh-live.png)
 
-*D1 Website Sessions — source Google Analytics 4 (GA4); `Refresh type: Automatic`; `AUTOMATIC REFRESH`; real Task 2 refresh timestamp.*
+*D1 Website Sessions — source Google Analytics 4 (GA4); `Refresh type: Automatic`; `AUTOMATIC REFRESH`; last refreshed `2026-12-19 18:42:47 UTC`.*
 
 ![D2 Email Open Rate showing source Flodesk and Refresh type: Manual](docs/screenshots/18-dashboard-d2-source-refresh-live.png)
 
-*D2 Email Open Rate — source Flodesk (manual CSV upload); `Refresh type: Manual`; `MANUAL UPLOAD`; upload timestamp, batch `MIMP-0001`, and filename.*
+*D2 Email Open Rate — source Flodesk (manual CSV upload); `Refresh type: Manual`; `MANUAL UPLOAD`; last uploaded `2026-12-19 18:42:47 UTC`, batch `MIMP-0001`, and filename.*
 
 Full-screen evidence: `docs/screenshots/09-dashboard-connected-full.png` (connected) and `docs/screenshots/07-dashboard-fallback-full.png` (fallback). Captured evidence output: `coding/dashboard-evidence.txt` (18/18 checks) and `coding/live-integration-evidence.txt` (7/7 checks). Dedicated evidence record: [`DASHBOARD_EVIDENCE.md`](DASHBOARD_EVIDENCE.md). Detailed report: `docs/Hexaverse_Milestone_2_Task_4_Subtask_3.md` / `.docx`.
 

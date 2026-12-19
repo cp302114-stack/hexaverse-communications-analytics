@@ -8,8 +8,8 @@ This evidence record shows the source and refresh-type labels for every displaye
 
 | Display | Measure | Source on screen | Automatic or manual refresh type on screen | Last refreshed / uploaded on screen | Route and evidence |
 |---|---|---|---|---|---|
-| **D1** | Website Sessions | **Google Analytics 4 (GA4)** — automatic synthetic GA4-style test route | **Refresh type: Automatic** (green title badge) · **AUTOMATIC REFRESH** strip badge · `isManual: false` | Latest Task 2 `refreshedAt` when connected; snapshot `generated_at` `2026-12-13 00:00:00 UTC` in fallback | Task 2 automatic refresh API `GET /api/website-sessions?limit=366`; screenshot `docs/screenshots/17-dashboard-d1-source-refresh-live.png` (connected) and `15-dashboard-d1-source-refresh-fallback.png` (fallback) |
-| **D2** | Email Open Rate | **Flodesk** — campaign performance CSV (manual upload) | **Refresh type: Manual** (gold title badge) · **MANUAL UPLOAD** strip badge · `isManual: true` | Task 3 upload `importedAt` plus batch ID and file name when connected; `Not available — no manual upload batch connected` in fallback | Task 3 manual CSV import API (`POST /api/manual-imports/flodesk-email-open-rate`); the dashboard does not pull from Flodesk automatically; screenshot `docs/screenshots/18-dashboard-d2-source-refresh-live.png` (connected) and `16-dashboard-d2-source-refresh-fallback.png` (fallback) |
+| **D1** | Website Sessions | **Google Analytics 4 (GA4)** — automatic synthetic GA4-style test route | **Refresh type: Automatic** (green title badge) · **AUTOMATIC REFRESH** strip badge · `isManual: false` | Last refreshed `2026-12-19 18:42:47 UTC` in the captured connected run (Task 2 `refreshedAt`); snapshot `generated_at` `2026-12-13 00:00:00 UTC` in fallback | Task 2 automatic refresh API `GET /api/website-sessions?limit=366`; screenshot `docs/screenshots/17-dashboard-d1-source-refresh-live.png` (connected) and `15-dashboard-d1-source-refresh-fallback.png` (fallback) |
+| **D2** | Email Open Rate | **Flodesk** — campaign performance CSV (manual upload) | **Refresh type: Manual** (gold title badge) · **MANUAL UPLOAD** strip badge · `isManual: true` | Last uploaded `2026-12-19 18:42:47 UTC` in the captured connected run (Task 3 `importedAt`), batch `MIMP-0001`, and file name; `Not available — no manual upload batch connected` in fallback | Task 3 manual CSV import API (`POST /api/manual-imports/flodesk-email-open-rate`); the dashboard does not pull from Flodesk automatically; screenshot `docs/screenshots/18-dashboard-d2-source-refresh-live.png` (connected) and `16-dashboard-d2-source-refresh-fallback.png` (fallback) |
 
 ## Captured dashboard screenshots
 
@@ -17,13 +17,13 @@ This evidence record shows the source and refresh-type labels for every displaye
 
 ![D1 Website Sessions showing source Google Analytics 4 (GA4) and Refresh type: Automatic](docs/screenshots/17-dashboard-d1-source-refresh-live.png)
 
-*Connected D1 card: green `Refresh type: Automatic` badge beside the title; strip shows source `Google Analytics 4 (GA4)`, `Refresh type` `Automatic`, `AUTOMATIC REFRESH`, and the real Task 2 refresh timestamp.*
+*Connected D1 card: green `Refresh type: Automatic` badge beside the title; strip shows source `Google Analytics 4 (GA4)`, `Refresh type` `Automatic`, `AUTOMATIC REFRESH`, and last refreshed `2026-12-19 18:42:47 UTC`.*
 
 ### D2 Email Open Rate — Manual
 
 ![D2 Email Open Rate showing source Flodesk and Refresh type: Manual](docs/screenshots/18-dashboard-d2-source-refresh-live.png)
 
-*Connected D2 card: gold `Refresh type: Manual` badge beside the title; strip shows source `Flodesk`, `Refresh type` `Manual`, `MANUAL UPLOAD`, upload timestamp, batch `MIMP-0001`, and file name.*
+*Connected D2 card: gold `Refresh type: Manual` badge beside the title; strip shows source `Flodesk`, `Refresh type` `Manual`, `MANUAL UPLOAD`, last uploaded `2026-12-19 18:42:47 UTC`, batch `MIMP-0001`, and file name.*
 
 ### Fallback state (both measures still labelled)
 
