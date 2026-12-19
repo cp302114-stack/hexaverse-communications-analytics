@@ -32,8 +32,10 @@ if (require.main === module) {
       console.log(`Wrote ${result.outputHtml} (${result.bytes} bytes)`);
       console.log(`Wrote ${result.outputJson}`);
       console.log(`D1 connection: ${d1.badge} — ${d1.originUsed}`);
+      console.log(`D1 source/refresh: ${result.data.sourceRefresh.websiteSessions.sourcePlatform} · ${result.data.sourceRefresh.websiteSessions.refreshModeDisplay} · last refreshed ${result.data.sourceRefresh.websiteSessions.lastRefreshLabel}`);
       if (d1.usedFallback) console.log(`D1 fallback reason: ${d1.fallbackReason}`);
       console.log(`D2 connection: ${d2.badge} — ${d2.originUsed}`);
+      console.log(`D2 source/refresh: ${result.data.sourceRefresh.emailOpenRate.sourcePlatform} · ${result.data.sourceRefresh.emailOpenRate.refreshModeDisplay} · last uploaded ${result.data.sourceRefresh.emailOpenRate.lastRefreshLabel}`);
       if (d2.usedFallback) console.log(`D2 fallback reason: ${d2.fallbackReason}`);
       console.log(`Website Sessions total: ${result.data.websiteSessions.totals.sessions} (${result.data.websiteSessions.dataLabel})`);
       console.log(`Email Open Rate headline: ${result.data.emailOpenRate.totals.weightedOpenRateDisplay} (${result.data.emailOpenRate.dataLabel})`);

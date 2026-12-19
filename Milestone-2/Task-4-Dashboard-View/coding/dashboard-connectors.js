@@ -2,6 +2,7 @@
 
 const register = require('./dashboard-key-information');
 const previewData = require('./preview-data');
+const sourceRefresh = require('./dashboard-source-refresh');
 
 const SCREEN_TASK_REF = 'TS2557';
 const SCREEN_SUBTASK_NAME = 'Subtask 2: Build the dashboard screen';
@@ -403,14 +404,20 @@ async function buildDashboardData(options = {}) {
     connectWebsiteSessions({ ...options, reportingMonth }),
     connectEmailOpenRate({ ...options, reportingMonth }),
   ]);
+  const connections = {
+    websiteSessions: d1.connection,
+    emailOpenRate: d2.connection,
+  };
 
   return {
     status: 'OK',
     view: 'FIRST_DASHBOARD_VIEW',
     viewTitle: register.DASHBOARD_VIEW_TITLE,
     taskRef: SCREEN_TASK_REF,
+    sourceRefreshTaskRef: sourceRefresh.SOURCE_REFRESH_TASK_REF,
     rubric: SCREEN_RUBRIC,
     subtaskName: SCREEN_SUBTASK_NAME,
+    sourceRefreshSubtaskName: sourceRefresh.SOURCE_REFRESH_SUBTASK_NAME,
     reportingMonth,
     reportingMonthLabel: REPORTING_MONTH_LABEL,
     reportingMonthRule: REPORTING_MONTH_RULE,
@@ -423,10 +430,12 @@ async function buildDashboardData(options = {}) {
     },
     websiteSessions: d1.model,
     emailOpenRate: d2.model,
-    connections: {
-      websiteSessions: d1.connection,
-      emailOpenRate: d2.connection,
-    },
+    connections,
+    sourceRefresh: sourceRefresh.buildSourceRefreshSummary({
+      websiteSessions: d1.model,
+      emailOpenRate: d2.model,
+      connections,
+    }),
   };
 }
 

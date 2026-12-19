@@ -152,10 +152,11 @@ async function startDashboard(connectorOptions) {
 }
 
 async function main() {
-  lines.push('Task 4 Subtask 2 — working dashboard screen evidence');
+  lines.push('Task 4 Subtask 3 — dashboard source and refresh type evidence');
   lines.push(`Captured at: ${new Date().toISOString()}`);
   lines.push(`Node version: ${process.version}`);
-  lines.push(`Task reference: ${connectors.SCREEN_TASK_REF} · ${register.MILESTONE} · ${register.TASK_NAME} · ${connectors.SCREEN_SUBTASK_NAME}`);
+  lines.push(`Base screen task: ${connectors.SCREEN_TASK_REF} · Source/refresh task: TS2558 · ${register.MILESTONE} · ${register.TASK_NAME}`);
+  lines.push('Subtask 3: Show data source and refresh type — every displayed measure shows its source and whether it is automatic or manual');
   lines.push(`Rubric: ${connectors.SCREEN_RUBRIC}`);
   lines.push(`Reporting month: ${register.REPORTING_MONTH} (${register.REPORTING_MONTH_LABEL}), ${register.REPORTING_MONTH_RULE}`);
   lines.push('Data: D1 SYNTHETIC DATASET. (synthetic GA4-style test route) · D2 SIMULATED (Flodesk manual CSV sample)');
@@ -253,6 +254,30 @@ async function main() {
       'Fallback screen renders both charts, 30 daily table rows, 5 campaign rows, and no placeholder values',
     );
     check(
+      response.headers.get('x-asip-source-refresh-task') === 'TS2558' &&
+        data.sourceRefreshTaskRef === 'TS2558' &&
+        data.sourceRefresh.websiteSessions.refreshMode === 'AUTOMATIC' &&
+        data.sourceRefresh.websiteSessions.refreshModeDisplay === 'AUTOMATIC REFRESH' &&
+        data.sourceRefresh.websiteSessions.lastRefreshLabel === '2026-12-13 00:00:00 UTC' &&
+        data.sourceRefresh.emailOpenRate.refreshMode === 'MANUAL' &&
+        data.sourceRefresh.emailOpenRate.refreshModeDisplay === 'MANUAL UPLOAD' &&
+        data.sourceRefresh.emailOpenRate.lastRefreshAt === null,
+      'API output carries TS2558 source/refresh labels: D1 AUTOMATIC REFRESH with timestamp; D2 MANUAL UPLOAD with no upload recorded',
+    );
+    check(
+      (html.match(/class="source-refresh"/g) || []).length === 2 &&
+        html.includes('D1 · SOURCE &amp; REFRESH') &&
+        html.includes('D2 · SOURCE &amp; REFRESH') &&
+        html.includes('Google Analytics 4 (GA4)') &&
+        html.includes('AUTOMATIC REFRESH') &&
+        html.includes('Flodesk') &&
+        html.includes('MANUAL UPLOAD') &&
+        html.includes('Last refreshed') &&
+        html.includes('Last uploaded') &&
+        html.includes('Not available — no manual upload batch connected'),
+      'Rendered screen places a visible source-and-refresh label beside D1 and D2, marking D2 as a manual upload',
+    );
+    check(
       !/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(html) &&
         !/\b\d{10,}\b/.test(html) &&
         !/TOTAL ACROSS PLATFORMS/i.test(html) &&
@@ -323,6 +348,17 @@ async function main() {
         html.includes('Both outputs are connected to their local Task 2 / Task 3 APIs.'),
       'Connected screen keeps honest data labels, live-platform statuses, A-04 caveat, and batch provenance visible',
     );
+    check(
+      data.sourceRefresh.websiteSessions.lastRefreshLabel === '2026-12-19 10:15:00 UTC' &&
+        data.sourceRefresh.emailOpenRate.lastRefreshLabel === '2026-12-19 11:30:00 UTC' &&
+        /MIMP-0007/.test(data.sourceRefresh.emailOpenRate.lastRefreshNote) &&
+        /flodesk-nov-2026-upload\.csv/.test(data.sourceRefresh.emailOpenRate.lastRefreshNote) &&
+        html.includes('2026-12-19 10:15:00 UTC') &&
+        html.includes('2026-12-19 11:30:00 UTC') &&
+        html.includes('MANUAL UPLOAD') &&
+        html.includes('AUTOMATIC REFRESH'),
+      'Connected screen shows D1 last automatic refresh and D2 last manual upload timestamp with batch and file provenance',
+    );
 
     task2Delta = 10;
     task3Delta = 50;
@@ -367,6 +403,7 @@ async function main() {
   section('5. Result');
   info(`Checks passed: ${passed}/${passed + failed}`);
   info('The working screen displays the two chosen measures using available automatic, manual, or labelled sample data.');
+  info('Every displayed measure shows its data source and refresh type; manual uploads are marked MANUAL UPLOAD and timestamps are shown where available.');
   info('No live GA4 or Flodesk connection is claimed; all fallback reasons are visible on screen.');
 
   console.log(lines.join('\n'));

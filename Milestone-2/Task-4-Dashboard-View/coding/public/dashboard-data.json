@@ -3,12 +3,14 @@
   "view": "FIRST_DASHBOARD_VIEW",
   "viewTitle": "First dashboard view — CWS Communications Analytics",
   "taskRef": "TS2557",
+  "sourceRefreshTaskRef": "TS2558",
   "rubric": "Dashboard and data safety (20)",
   "subtaskName": "Subtask 2: Build the dashboard screen",
+  "sourceRefreshSubtaskName": "Subtask 3: Show data source and refresh type",
   "reportingMonth": "2026-11",
   "reportingMonthLabel": "November 2026",
   "reportingMonthRule": "Standard calendar month in IST",
-  "generatedAt": "2026-12-19T14:26:25.481Z",
+  "generatedAt": "2026-12-19T15:25:41.551Z",
   "labels": {
     "d1DataLabel": "SYNTHETIC DATASET.",
     "d1LiveStatusLabel": "LIVE GA4: PENDING AUTHORIZATION",
@@ -338,7 +340,7 @@
       "badge": "FALLBACK · LABELLED TASK 2 SNAPSHOT",
       "endpointTried": "http://127.0.0.1:4000/api/website-sessions?limit=366",
       "originUsed": "Labelled Task 2 synthetic dataset snapshot (coding/data/website-sessions-2026-11-SYNTHETIC.csv)",
-      "checkedAt": "2026-12-19T14:26:25.419Z",
+      "checkedAt": "2026-12-19T15:25:41.434Z",
       "usedFallback": true,
       "fallbackReason": "Task 2 automatic refresh API request failed (ECONNREFUSED).",
       "batch": null
@@ -350,10 +352,49 @@
       "badge": "FALLBACK · LABELLED TASK 3 SAMPLE",
       "endpointTried": "http://127.0.0.1:4100/api/dashboard/email-open-rate?reportingPeriod=2026-11",
       "originUsed": "Labelled Task 3 simulated campaign sample (coding/data/flodesk-email-open-rate-2026-11-SIMULATED.csv)",
-      "checkedAt": "2026-12-19T14:26:25.468Z",
+      "checkedAt": "2026-12-19T15:25:41.531Z",
       "usedFallback": true,
       "fallbackReason": "Task 3 manual import API request failed (ECONNREFUSED).",
       "batch": null
+    }
+  },
+  "sourceRefresh": {
+    "taskRef": "TS2558",
+    "subtaskName": "Subtask 3: Show data source and refresh type",
+    "doneWhen": "Every displayed measure identifies its source and whether it is automatic or manual.",
+    "websiteSessions": {
+      "displayId": "D1",
+      "measureName": "Website Sessions",
+      "sourcePlatform": "Google Analytics 4 (GA4)",
+      "sourceLabel": "Google Analytics 4 (GA4) · labelled Task 2 synthetic snapshot",
+      "sourceDetail": "Automatic synthetic GA4-style test route",
+      "refreshMode": "AUTOMATIC",
+      "refreshModeDisplay": "AUTOMATIC REFRESH",
+      "isManual": false,
+      "refreshRoute": "Task 2 labelled synthetic snapshot (fallback)",
+      "refreshExplanation": "Refreshed automatically by the Task 2 source workflow; the dashboard re-reads the output on every page load and refresh.",
+      "lastRefreshKind": "REFRESHED",
+      "lastRefreshAt": "2026-12-13T00:00:00.000Z",
+      "lastRefreshLabel": "2026-12-13 00:00:00 UTC",
+      "lastRefreshAvailable": true,
+      "lastRefreshNote": "generated_at in the labelled Task 2 snapshot; no API refresh was available."
+    },
+    "emailOpenRate": {
+      "displayId": "D2",
+      "measureName": "Email Open Rate",
+      "sourcePlatform": "Flodesk",
+      "sourceLabel": "Flodesk · labelled Task 3 simulated sample",
+      "sourceDetail": "Flodesk campaign performance CSV (manual upload)",
+      "refreshMode": "MANUAL",
+      "refreshModeDisplay": "MANUAL UPLOAD",
+      "isManual": true,
+      "refreshRoute": "Task 3 manual CSV import API",
+      "refreshExplanation": "Updated only when an operator uploads a validated Flodesk campaign CSV through Task 3; the dashboard does not pull from Flodesk automatically.",
+      "lastRefreshKind": "UPLOADED",
+      "lastRefreshAt": null,
+      "lastRefreshLabel": "Not available — no manual upload batch connected",
+      "lastRefreshAvailable": false,
+      "lastRefreshNote": "The labelled Task 3 simulated sample is in use; no upload timestamp is recorded."
     }
   }
 }

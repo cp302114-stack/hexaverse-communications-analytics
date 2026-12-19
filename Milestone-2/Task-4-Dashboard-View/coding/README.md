@@ -1,9 +1,10 @@
-# Coding — Task 4 Dashboard View (Subtask 1 Key Information and Subtask 2 Working Screen)
+# Coding — Task 4 Dashboard View (Subtask 1 Key Information, Subtask 2 Working Screen, Subtask 3 Source and Refresh Labels)
 
 This folder contains the zero-dependency Node.js code, generated outputs, tests, and repeatable evidence scripts for **Milestone 2, Task 4 — Build the Dashboard View**:
 
 - **Subtask 1 — Choose the dashboard's key information (TS2556):** key information register and intended display preview.
 - **Subtask 2 — Build the dashboard screen (TS2557):** working dashboard screen around D1 Website Sessions and D2 Email Open Rate, connected to the Task 2 automatic refresh output and Task 3 manual import output where available, with honest labelled fallbacks and visible reasons when an output is not ready.
+- **Subtask 3 — Show data source and refresh type (TS2558):** visible source/refresh strip beside each measure, explicit automatic vs manual refresh, last refreshed/uploaded timestamps where available, and the same provenance in the dashboard API and saved data output.
 
 > **WORKING SCREEN WITH LABELLED SYNTHETIC / SIMULATED DATA.** `public/dashboard.html` (and the server at `/dashboard`) renders only the Task 2 synthetic GA4-style Website Sessions data (`SYNTHETIC DATASET.`, `LIVE GA4: PENDING AUTHORIZATION`) and the Task 3 simulated Flodesk campaign sample (`SIMULATED`, `LIVE FLODESK: NOT CONNECTED`). No live GA4 or Flodesk connection is claimed. No figure is invented; fallback reasons are shown on screen.
 
@@ -15,23 +16,25 @@ This folder contains the zero-dependency Node.js code, generated outputs, tests,
 | `preview-data.js` | Zero-dependency CSV parser, validators, and pure aggregators (`finalizeWebsiteSessions`, `finalizeEmailOpenRate`) for the November 2026 snapshots; computes Website Sessions totals/peak/low/averages and Email Open Rate weighted aggregation, simple average, campaign consistency, and match flags |
 | `build-preview.js` | Generates `public/key-information-preview.html` (Subtask 1 planning preview): summary register, D1 Website Sessions panel (KPI card, SVG line chart, 30-day table), D2 Email Open Rate panel (KPI card, SVG horizontal bar chart, 5-campaign table), deferred measures, safety rules, labels, sources |
 | `public/key-information-preview.html` | Generated Subtask 1 planning preview |
-| `dashboard-connectors.js` | Subtask 2 connectors to Task 2 (`GET /api/website-sessions?limit=366`) and Task 3 (`GET /api/dashboard/email-open-rate?reportingPeriod=2026-11`); `AbortController` timeouts; strict response-contract parsers; labelled fallback loaders; `buildDashboardData` model with connection records and fallback reasons |
-| `build-dashboard.js` | Subtask 2 working screen HTML renderer: header pills, screen status and refresh control, connection cards (badge, origin, endpoint tried, checked at, last refresh/batch, label, fallback reason), D1 panel (KPI, facts, inline SVG line chart with zero-based y-axis, accessible 30-row table), D2 panel (KPI, formula A-04 caveat, inline SVG horizontal bar chart 0–100%, accessible 5-campaign table), deferred measures, safety rules, disclaimer |
-| `dashboard-server.js` | Subtask 2 HTTP server (default `127.0.0.1:4200`): `GET /dashboard`, `/dashboard.html`, `/`, `/api/dashboard`, `/api/health`, `GET /api`; reads upstream outputs fresh on each dashboard request; safe headers; 400 unsupported reporting month, 404 unknown route, 405 non-GET, 500 safe render failure |
-| `build-dashboard-snapshot.js` | Generates `public/dashboard.html` and `public/dashboard-data.json` using the connectors (falls back to labelled snapshots when local Task 2 / Task 3 APIs are not running) |
-| `public/dashboard.html` | Generated Subtask 2 working dashboard screen |
-| `public/dashboard-data.json` | Generated Subtask 2 dashboard data output where `dashboard.html` was served/built from; the server's `GET /api/dashboard` returns the same shape with live connection details |
+| `dashboard-connectors.js` | Connectors to Task 2 (`GET /api/website-sessions?limit=366`) and Task 3 (`GET /api/dashboard/email-open-rate?reportingPeriod=2026-11`); `AbortController` timeouts; strict response-contract parsers; labelled fallback loaders; `buildDashboardData` model with connection records, fallback reasons, and the Subtask 3 `sourceRefresh` summary |
+| `dashboard-source-refresh.js` | Subtask 3 source/refresh model: D1 GA4 automatic refresh, D2 Flodesk manual upload, refresh-mode display, route text, last refresh/upload timestamp, batch/file provenance, and the done-when statement |
+| `build-dashboard.js` | Working screen HTML renderer: header pills, screen status and refresh control, connection cards, visible D1/D2 source-and-refresh strips, D1 panel (KPI, facts, inline SVG line chart with zero-based y-axis, accessible 30-row table), D2 panel (KPI, formula A-04 caveat, inline SVG horizontal bar chart 0–100%, accessible 5-campaign table), deferred measures, safety rules, disclaimer |
+| `dashboard-server.js` | HTTP server (default `127.0.0.1:4200`): `GET /dashboard`, `/dashboard.html`, `/`, `/api/dashboard`, `/api/health`, `GET /api`; reads upstream outputs fresh on each dashboard request; safe headers including `X-ASIP-Task: TS2557` and `X-ASIP-Source-Refresh-Task: TS2558`; 400 unsupported reporting month, 404 unknown route, 405 non-GET, 500 safe render failure |
+| `build-dashboard-snapshot.js` | Generates `public/dashboard.html` and `public/dashboard-data.json` using the connectors (falls back to labelled snapshots when local Task 2 / Task 3 APIs are not running); prints D1/D2 source/refresh summary lines |
+| `public/dashboard.html` | Generated working dashboard screen with visible source/refresh strips |
+| `public/dashboard-data.json` | Generated dashboard data output where `dashboard.html` was served/built from, including `sourceRefreshTaskRef: TS2558` and the D1/D2 `sourceRefresh` objects |
 | `data/README.md` | Provenance, column contracts, labels, verified figures, and privacy notes for the two aggregate snapshots |
 | `data/website-sessions-2026-11-SYNTHETIC.csv` | 30 daily November 2026 rows filtered from the Task 2 synthetic GA4-style dataset; labelled `SYNTHETIC DATASET.`; also the D1 labelled fallback snapshot |
 | `data/flodesk-email-open-rate-2026-11-SIMULATED.csv` | 5-campaign November 2026 simulated sample copied from the Task 3 sample; labelled `SIMULATED`; also the D2 labelled fallback sample |
 | `dashboard-key-information.test.js` | 17 Subtask 1 `node:test` tests |
-| `dashboard-server.test.js` | 10 Subtask 2 `node:test` tests covering saved screen, fallback mode, connected mode (Task 2 and Task 3 fixtures), live refresh re-read, incomplete-output rejection, contract rejection, routing/method/query handling, privacy/placeholder absence, and snapshot freshness/structure |
+| `dashboard-source-refresh.test.js` | 4 Subtask 3 `node:test` tests: fallback/connected summaries, missing or invalid timestamps, automatic vs manual wording, and no `undefined` values |
+| `dashboard-server.test.js` | 10 dashboard server `node:test` tests covering saved screen, fallback mode, connected mode (Task 2 and Task 3 fixtures), live refresh re-read, incomplete-output rejection, contract rejection, routing/method/query handling, privacy/placeholder absence, snapshot freshness, visible source/refresh strips, and the TS2558 API/header fields |
 | `run-key-information-evidence.js` | Subtask 1 repeatable evidence script (21 checks) |
-| `run-dashboard-evidence.js` | Subtask 2 repeatable evidence script (15 checks): saved screen, fallback mode, connected mode with contract-faithful local HTTP test doubles and altered values, refresh re-read, incomplete-output guard rail |
-| `run-live-integration-evidence.js` | Optional Subtask 2 live integration evidence (6 checks): starts the real Task 2 Express API on a throwaway local PostgreSQL cluster and the real Task 3 manual upload server, uploads the sample, and verifies the dashboard reads both outputs connected; skips cleanly if sibling Task 2 dependencies are missing |
+| `run-dashboard-evidence.js` | Repeatable dashboard evidence script (18 checks): saved screen, fallback mode, connected mode with contract-faithful local HTTP test doubles and altered values, refresh re-read, incomplete-output guard rail, visible D1/D2 source/refresh labels, and last refreshed/uploaded timestamps |
+| `run-live-integration-evidence.js` | Optional live integration evidence (7 checks): starts the real Task 2 Express API on a throwaway local PostgreSQL cluster and the real Task 3 manual upload server, uploads the sample, and verifies the dashboard reads both outputs connected with source/refresh labels and timestamps; skips cleanly if sibling Task 2 dependencies are missing |
 | `key-information-evidence.txt` | Captured Subtask 1 evidence output (21/21 checks passed) |
-| `dashboard-evidence.txt` | Captured Subtask 2 evidence output (15/15 checks passed) |
-| `live-integration-evidence.txt` | Captured Subtask 2 live integration output against real local Task 2 and Task 3 services (6/6 checks passed) |
+| `dashboard-evidence.txt` | Captured dashboard evidence output (18/18 checks passed) |
+| `live-integration-evidence.txt` | Captured live integration output against real local Task 2 and Task 3 services (7/7 checks passed) |
 | `package.json` | Local scripts only; no runtime dependencies |
 
 ## Run
@@ -40,16 +43,16 @@ Requires Node.js 20 or newer.
 
 ```bash
 cd coding
-npm run build            # rebuilds the Subtask 1 preview and Subtask 2 saved dashboard screen + JSON
-npm test                 # 27/27 tests pass (17 key-information + 10 dashboard server)
-npm run evidence         # 21/21 + 15/15 evidence checks pass
+npm run build            # rebuilds the Subtask 1 preview and saved dashboard screen + JSON with source/refresh labels
+npm test                 # 31/31 tests pass (17 key-information + 4 source/refresh + 10 dashboard server)
+npm run evidence         # 21/21 + 18/18 evidence checks pass
 npm run verify           # build + all tests + all core evidence in one command
 ```
 
 Optional live integration evidence (requires sibling `M2/TASK_2/Task-2-Automatic-Source` with its `node_modules` installed):
 
 ```bash
-npm run evidence:live    # 6/6 checks against the real local Task 2 API and Task 3 manual upload server
+npm run evidence:live    # 7/7 checks against the real local Task 2 API and Task 3 manual upload server
 ```
 
 To refresh the captured text files:
@@ -99,14 +102,26 @@ TASK2_API_URL=http://127.0.0.1:4000 TASK3_API_URL=http://127.0.0.1:4100 npm star
 
 The screen loads upstream values fresh on each `/api/dashboard` or `/dashboard` request and the `Refresh data` control re-fetches `/api/dashboard`; it does not serve hard-coded figures. Fallback reasons, endpoint tried, origin used, checked time, batch provenance (when connected), data labels, and live-platform statuses are all visible on screen. If both displays fall back, the screen says so plainly; if both are connected to local Task 2 / Task 3 APIs, it says that too, while still showing honest `SYNTHETIC DATASET.` / `SIMULATED` labels and `LIVE GA4: PENDING AUTHORIZATION` / `LIVE FLODESK: NOT CONNECTED` statuses.
 
+## Source and refresh type (Subtask 3)
+
+`dashboard-source-refresh.js` builds a summary with `taskRef: TS2558` and two display entries:
+
+| Display | Source | Refresh mode | Last refreshed / uploaded | Route |
+|---|---|---|---|---|
+| D1 Website Sessions | Google Analytics 4 (GA4), automatic synthetic GA4-style test route | `AUTOMATIC REFRESH` (`isManual: false`) | Latest Task 2 `refreshedAt` when connected; labelled snapshot `generated_at` (`2026-12-13 00:00:00 UTC`) in fallback; `Not available` if invalid | Task 2 automatic refresh API `GET /api/website-sessions?limit=366` |
+| D2 Email Open Rate | Flodesk, campaign performance CSV (manual upload) | `MANUAL UPLOAD` (`isManual: true`) | Task 3 batch `importedAt` plus batch ID and file name when connected; `Not available — no manual upload batch connected` in fallback | Task 3 manual CSV import API; the dashboard does not pull from Flodesk automatically |
+
+`build-dashboard.js` renders both entries as visible `.source-refresh` strips inside the D1 and D2 cards. `GET /api/dashboard` and `public/dashboard-data.json` carry the same object under `sourceRefresh`.
+
 ## What the working screen shows
 
 - **Data connections panel:** the two connection cards for D1 and D2 with connected/fallback badge, origin used, endpoint tried, checked time, last refresh info, data label, live connection status, and fallback reason when used.
+- **Source/refresh strips:** directly inside each measure card, D1 shows `Google Analytics 4 (GA4)` · `AUTOMATIC REFRESH` · last refreshed; D2 shows `Flodesk` · `MANUAL UPLOAD` · last uploaded/batch or an explicit no-upload note.
 - **D1 Website Sessions panel:** KPI card (**16,381** sessions, 30/30 days, average 546.03/day, peak 674 on 2026-11-25, low 358 on 2026-11-08, weekday average 593.62, weekend average 435) + zero-based daily line chart + accessible 30-row daily table; who will use it, what it helps them understand, why this display, what it must not imply.
 - **D2 Email Open Rate panel:** featured **39.82%** demonstration weighted aggregation (`SUM(unique_opens) / SUM(emails_delivered) × 100`; simple average 39.00%; pending CWS confirmation, Assumption A-04) + campaign horizontal bar chart ordered by send date (0–100% x-axis) + accessible 5-campaign table with reported vs computed rates and MATCH chips; users, understanding, rationale, guardrails.
 - **Deferred measures:** the other 5 core metrics and supporting YouTube Watch Time with reasons and revisit conditions, no placeholder numbers.
 - **Data safety rules DS-01 to DS-12:** applied to the working screen, including aggregate-only data, no cross-platform totals, visible source/refresh/period, honest labels and live statuses, no invented formula, IST calendar month, zero-baseline chart honesty, accessible text alternatives, no deferred placeholders, local prototype/credential safety, visible definitions, and working-screen labelling.
-- **Disclaimer/footer:** task ref `TS2557`, labels, live statuses, and the statement that the screen is rendered from local data outputs only.
+- **Disclaimer/footer:** task refs `TS2557` and `TS2558`, labels, live statuses, and the statement that the screen is rendered from local data outputs only.
 
 ## Data labels and live status
 
@@ -117,4 +132,4 @@ The screen loads upstream values fresh on each `/api/dashboard` or `/dashboard` 
 
 Every dashboard panel, connection card, and CSV snapshot carries these labels. The snapshots are aggregate-only and contain no personal data.
 
-Full rationale, traceability, and evidence are in `../docs/Hexaverse_Milestone_2_Task_4_Subtask_1.md` and `../docs/Hexaverse_Milestone_2_Task_4_Subtask_2.md` (and their `.docx` versions).
+Full rationale, traceability, and evidence are in `../docs/Hexaverse_Milestone_2_Task_4_Subtask_1.md`, `../docs/Hexaverse_Milestone_2_Task_4_Subtask_2.md`, and `../docs/Hexaverse_Milestone_2_Task_4_Subtask_3.md` (and their `.docx` versions).

@@ -39,10 +39,10 @@ function closeHttpServer(server) {
 }
 
 async function main() {
-  lines.push('Task 4 Subtask 2 — live integration evidence with real Task 2 and Task 3 services');
+  lines.push('Task 4 Subtask 3 — live integration evidence with real Task 2 and Task 3 services');
   lines.push(`Captured at: ${new Date().toISOString()}`);
   lines.push(`Node version: ${process.version}`);
-  lines.push(`Task reference: ${connectors.SCREEN_TASK_REF}`);
+  lines.push(`Base screen task: ${connectors.SCREEN_TASK_REF} · Source/refresh task: TS2558`);
   lines.push('');
 
   const task2Dir = findSiblingDir([
@@ -177,7 +177,9 @@ async function main() {
     const html = await (await fetch(`${dashboard.url}/dashboard`)).text();
     info(`GET ${dashboard.url}/api/dashboard -> HTTP ${dashRes.status}`);
     info(`D1: ${dashBody.connections.websiteSessions.badge} · sessions ${dashBody.websiteSessions.totals.sessions} · ${dashBody.websiteSessions.dataLabel} · ${dashBody.websiteSessions.liveStatusLabel}`);
+    info(`   source/refresh: ${dashBody.sourceRefresh.websiteSessions.sourcePlatform} · ${dashBody.sourceRefresh.websiteSessions.refreshModeDisplay} · last refreshed ${dashBody.sourceRefresh.websiteSessions.lastRefreshLabel}`);
     info(`D2: ${dashBody.connections.emailOpenRate.badge} · headline ${dashBody.emailOpenRate.totals.weightedOpenRateDisplay} · batch ${dashBody.connections.emailOpenRate.batch && dashBody.connections.emailOpenRate.batch.batchId} · ${dashBody.emailOpenRate.dataLabel} · ${dashBody.emailOpenRate.liveStatusLabel}`);
+    info(`   source/refresh: ${dashBody.sourceRefresh.emailOpenRate.sourcePlatform} · ${dashBody.sourceRefresh.emailOpenRate.refreshModeDisplay} · last uploaded ${dashBody.sourceRefresh.emailOpenRate.lastRefreshLabel}`);
     check(
       dashBody.connections.websiteSessions.status === 'CONNECTED' &&
         dashBody.connections.websiteSessions.mode === 'AUTOMATIC_REFRESH_API' &&
@@ -210,6 +212,17 @@ async function main() {
         !html.includes('undefined') &&
         !html.includes('NaN'),
       'Live-connected rendered dashboard HTML contains no personal-data patterns or placeholder values',
+    );
+    check(
+      dashBody.sourceRefreshTaskRef === 'TS2558' &&
+        dashBody.sourceRefresh.websiteSessions.refreshModeDisplay === 'AUTOMATIC REFRESH' &&
+        dashBody.sourceRefresh.emailOpenRate.refreshModeDisplay === 'MANUAL UPLOAD' &&
+        html.includes('D1 · SOURCE &amp; REFRESH') &&
+        html.includes('D2 · SOURCE &amp; REFRESH') &&
+        html.includes('Last uploaded') &&
+        html.includes(dashBody.sourceRefresh.emailOpenRate.lastRefreshLabel) &&
+        /MIMP-\d{4}/.test(dashBody.sourceRefresh.emailOpenRate.lastRefreshNote),
+      'Live-connected screen labels each measure with source and refresh type, showing real Task 2 refresh and Task 3 manual upload timestamps',
     );
 
     lines.push('');

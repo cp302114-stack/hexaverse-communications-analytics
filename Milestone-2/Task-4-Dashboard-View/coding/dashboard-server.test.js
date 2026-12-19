@@ -159,11 +159,21 @@ test('fallback mode uses labelled Task 2 snapshot and Task 3 sample with visible
   assert.equal(pageRes.status, 200);
   assert.match(pageRes.headers.get('content-type'), /text\/html/);
   assert.equal(pageRes.headers.get('x-asip-task'), 'TS2557');
+  assert.equal(pageRes.headers.get('x-asip-source-refresh-task'), 'TS2558');
   const html = await pageRes.text();
 
   for (const required of [
     'WORKING DASHBOARD SCREEN',
     'CWS Communications Analytics Dashboard — November 2026',
+    'Task 4 Subtask 3',
+    'D1 · SOURCE &amp; REFRESH',
+    'D2 · SOURCE &amp; REFRESH',
+    'AUTOMATIC REFRESH',
+    'MANUAL UPLOAD',
+    'Last refreshed',
+    'Last uploaded',
+    'Task 2 automatic refresh API',
+    'Task 3 manual CSV import API',
     'FALLBACK · LABELLED TASK 2 SNAPSHOT',
     'FALLBACK · LABELLED TASK 3 SAMPLE',
     'Task 2 automatic refresh API request failed (ECONNREFUSED)',
@@ -186,6 +196,7 @@ test('fallback mode uses labelled Task 2 snapshot and Task 3 sample with visible
     assert.ok(html.includes(required), `fallback dashboard HTML should include: ${required}`);
   }
   assert.equal((html.match(/<svg class="chart-svg"/g) || []).length, 2);
+  assert.equal((html.match(/class="source-refresh"/g) || []).length, 2);
   assert.equal((html.match(/<tr><td>2026-11-\d{2}<\/td>/g) || []).length, 30);
   assert.equal((html.match(/SIM-2026-11-0\d/g) || []).length, 5);
   assert.ok(html.includes('line-series'));
@@ -212,6 +223,14 @@ test('fallback mode uses labelled Task 2 snapshot and Task 3 sample with visible
   assert.equal(data.connections.emailOpenRate.mode, 'LABELLED_SAMPLE');
   assert.match(data.connections.websiteSessions.fallbackReason, /Task 2 automatic refresh API request failed/);
   assert.match(data.connections.emailOpenRate.fallbackReason, /Task 3 manual import API request failed/);
+  assert.equal(data.taskRef, 'TS2557');
+  assert.equal(data.sourceRefreshTaskRef, 'TS2558');
+  assert.equal(data.sourceRefresh.websiteSessions.refreshMode, 'AUTOMATIC');
+  assert.equal(data.sourceRefresh.websiteSessions.refreshModeDisplay, 'AUTOMATIC REFRESH');
+  assert.equal(data.sourceRefresh.websiteSessions.lastRefreshLabel, '2026-12-13 00:00:00 UTC');
+  assert.equal(data.sourceRefresh.emailOpenRate.refreshMode, 'MANUAL');
+  assert.equal(data.sourceRefresh.emailOpenRate.refreshModeDisplay, 'MANUAL UPLOAD');
+  assert.match(data.sourceRefresh.emailOpenRate.lastRefreshLabel, /Not available — no manual upload batch connected/);
 });
 
 test('connected Task 2 API output is read, validated, sorted, and displayed instead of fallback values', async (t) => {
@@ -304,6 +323,11 @@ test('both upstreams connected shows both live local outputs and connected summa
   const api = await (await fetch(`${dashboard.url}/api`)).json();
   assert.equal(api.status, 'READY');
   assert.equal(api.endpoints.dashboardScreen, 'GET /dashboard');
+  assert.equal(api.sourceRefreshTaskRef, 'TS2558');
+  const data = await (await fetch(`${dashboard.url}/api/dashboard`)).json();
+  assert.equal(data.sourceRefresh.websiteSessions.lastRefreshLabel, '2026-12-19 10:15:00 UTC');
+  assert.equal(data.sourceRefresh.emailOpenRate.lastRefreshLabel, '2026-12-19 11:30:00 UTC');
+  assert.match(data.sourceRefresh.emailOpenRate.lastRefreshNote, /MIMP-0007/);
 
   for (const required of [
     'Both outputs are connected to their local Task 2 / Task 3 APIs.',
@@ -312,6 +336,10 @@ test('both upstreams connected shows both live local outputs and connected summa
     '19,381',
     '42.26%',
     'MIMP-0007',
+    'AUTOMATIC REFRESH',
+    'MANUAL UPLOAD',
+    '2026-12-19 10:15:00 UTC',
+    '2026-12-19 11:30:00 UTC',
   ]) {
     assert.ok(html.includes(required), `connected dashboard should include: ${required}`);
   }
@@ -488,6 +516,12 @@ test('saved working screen snapshot exists, is current in structure, and carries
     'Email Open Rate',
     '16,381',
     '39.82%',
+    'D1 · SOURCE &amp; REFRESH',
+    'D2 · SOURCE &amp; REFRESH',
+    'AUTOMATIC REFRESH',
+    'MANUAL UPLOAD',
+    'Last refreshed',
+    'Last uploaded',
     'SYNTHETIC DATASET.',
     'SIMULATED',
     'LIVE GA4: PENDING AUTHORIZATION',
@@ -509,6 +543,7 @@ test('saved working screen snapshot exists, is current in structure, and carries
     assert.ok(html.includes(required), `saved dashboard snapshot should include: ${required}`);
   }
   assert.equal((html.match(/<svg class="chart-svg"/g) || []).length, 2);
+  assert.equal((html.match(/class="source-refresh"/g) || []).length, 2);
   assert.equal((html.match(/<tr><td>2026-11-\d{2}<\/td>/g) || []).length, 30);
   assert.equal(html.includes('undefined'), false);
   assert.equal(html.includes('NaN'), false);
@@ -517,5 +552,8 @@ test('saved working screen snapshot exists, is current in structure, and carries
   assert.equal(data.emailOpenRate.totals.weightedOpenRateDisplay, '39.82%');
   assert.ok(['CONNECTED', 'FALLBACK'].includes(data.connections.websiteSessions.status));
   assert.ok(['CONNECTED', 'FALLBACK'].includes(data.connections.emailOpenRate.status));
+  assert.equal(data.sourceRefreshTaskRef, 'TS2558');
+  assert.equal(data.sourceRefresh.websiteSessions.refreshModeDisplay, 'AUTOMATIC REFRESH');
+  assert.equal(data.sourceRefresh.emailOpenRate.refreshModeDisplay, 'MANUAL UPLOAD');
   assert.equal(register.DATA_SAFETY_RULES.length, 12);
 });

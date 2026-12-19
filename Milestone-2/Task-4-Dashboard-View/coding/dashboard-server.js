@@ -4,6 +4,7 @@ const http = require('node:http');
 
 const register = require('./dashboard-key-information');
 const connectors = require('./dashboard-connectors');
+const sourceRefresh = require('./dashboard-source-refresh');
 const { buildDashboardHtml } = require('./build-dashboard');
 
 const DEFAULT_HOST = connectors.DEFAULT_HOST;
@@ -50,6 +51,7 @@ function createDashboardRequestHandler(options = {}) {
     const pathname = url.pathname;
 
     res.setHeader('X-ASIP-Task', connectors.SCREEN_TASK_REF);
+    res.setHeader('X-ASIP-Source-Refresh-Task', sourceRefresh.SOURCE_REFRESH_TASK_REF);
     res.setHeader('X-ASIP-Dashboard-Mode', 'WORKING_DASHBOARD_SCREEN');
     res.setHeader('X-ASIP-Data-Labels', 'SYNTHETIC DATASET. / SIMULATED');
 
@@ -63,8 +65,10 @@ function createDashboardRequestHandler(options = {}) {
       }
       sendJson(res, 200, {
         status: 'ok',
-        service: 'cws-asip-m2-task4-subtask2-dashboard-screen',
+        service: 'cws-asip-m2-task4-subtask3-dashboard-source-refresh',
         view: 'FIRST_DASHBOARD_VIEW',
+        taskRef: connectors.SCREEN_TASK_REF,
+        sourceRefreshTaskRef: sourceRefresh.SOURCE_REFRESH_TASK_REF,
         reportingMonth: register.REPORTING_MONTH,
         dataLabels: {
           d1: register.DATA_LABELS.WEBSITE_SESSIONS,
@@ -91,9 +95,12 @@ function createDashboardRequestHandler(options = {}) {
         return;
       }
       sendJson(res, 200, {
-        name: 'CWS ASIP — Milestone 2 Task 4 Subtask 2 Working Dashboard Screen',
+        name: 'CWS ASIP — Milestone 2 Task 4 Subtask 3 Dashboard Source and Refresh Labels',
         status: 'READY',
         taskRef: connectors.SCREEN_TASK_REF,
+        sourceRefreshTaskRef: sourceRefresh.SOURCE_REFRESH_TASK_REF,
+        sourceRefreshSubtaskName: sourceRefresh.SOURCE_REFRESH_SUBTASK_NAME,
+        doneWhen: sourceRefresh.DONE_WHEN,
         rubric: connectors.SCREEN_RUBRIC,
         reportingMonth: register.REPORTING_MONTH,
         endpoints: {
@@ -104,6 +111,10 @@ function createDashboardRequestHandler(options = {}) {
         connections: {
           d1: 'Task 2 automatic refresh API GET /api/website-sessions?limit=366, with labelled Task 2 snapshot fallback',
           d2: 'Task 3 manual import API GET /api/dashboard/email-open-rate?reportingPeriod=2026-11, with labelled Task 3 sample fallback',
+        },
+        sourceRefresh: {
+          d1: 'Google Analytics 4 (GA4) · AUTOMATIC REFRESH · last refreshed timestamp shown where available',
+          d2: 'Flodesk · MANUAL UPLOAD · last uploaded batch and timestamp shown where available',
         },
         note: 'Displays only D1 Website Sessions (SYNTHETIC DATASET.) and D2 Email Open Rate (SIMULATED). No live GA4 or Flodesk connection is claimed.',
       });
@@ -197,8 +208,9 @@ function startDashboardServer(options = {}) {
 
 function printBanner(url, connectorOptions = {}) {
   console.log('Hexaverse — CWS Communications Analytics Dashboard');
-  console.log('Milestone 2 · Task 4 · Subtask 2 — Working Dashboard Screen');
-  console.log('Selected measures: D1 Website Sessions (GA4, SYNTHETIC DATASET.) · D2 Email Open Rate (Flodesk, SIMULATED)');
+  console.log('Milestone 2 · Task 4 · Subtask 3 — Show data source and refresh type');
+  console.log(`Base screen task ${connectors.SCREEN_TASK_REF} · Source/refresh task ${sourceRefresh.SOURCE_REFRESH_TASK_REF}`);
+  console.log('Selected measures: D1 Website Sessions (GA4, AUTOMATIC REFRESH) · D2 Email Open Rate (Flodesk, MANUAL UPLOAD)');
   console.log(`Dashboard screen: ${url}/dashboard`);
   console.log(`Dashboard JSON:   ${url}/api/dashboard`);
   console.log(`Task 2 automatic refresh API: ${connectors.task2Endpoint(connectorOptions.task2BaseUrl)}`);
