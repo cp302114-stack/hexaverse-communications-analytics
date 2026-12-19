@@ -1,0 +1,99 @@
+# Milestone 2, Task 4 — Build the Dashboard View
+
+This folder contains the **Milestone 2, Task 4** deliverables for the Hexaverse Communications Analytics Dashboard for the Centre for Wildlife Studies (CWS):
+
+- **Subtask 1 — Choose the dashboard's key information (TS2556):** used the agreed metric definitions (Task 1 Subtask 3) and source map (Task 1 Subtask 4) to select the measures this first dashboard will show, chose a clear chart or display for each, and recorded who will use it and what it should help them understand.
+- **Subtask 2 — Build the dashboard screen (TS2557):** built the working dashboard screen around the two chosen measures, connected it to the Task 2 automatic refresh output and the Task 3 manual import output where available, and fell back to the already-available labelled snapshot or sample with an explicit visible reason when an output is not ready.
+
+**Reporting month:** November 2026 (`2026-11`), standard calendar month in IST. **Rubric:** Dashboard and data safety (20).
+
+> **WORKING DASHBOARD SCREEN WITH LABELLED SYNTHETIC / SIMULATED DATA.** The working screen displays only the labelled Task 2 synthetic GA4-style Website Sessions dataset/output (`SYNTHETIC DATASET.`, `LIVE GA4: PENDING AUTHORIZATION`) and the labelled Task 3 simulated Flodesk campaign sample/output (`SIMULATED`, `LIVE FLODESK: NOT CONNECTED`). No live GA4 or Flodesk connection, credential, or CWS approval is used or claimed. The Email Open Rate headline 39.82% is a demonstration weighted aggregation pending CWS confirmation (Task 3 Subtask 1, Assumption A-04). No figure is invented; when an upstream output is unreachable or invalid, the screen shows the labelled fallback snapshot and the recorded reason.
+
+## Selected measures and displays on the working screen
+
+| Display | Measure | Source | Screen chart or display | Primary user | Label / live status |
+|---|---|---|---|---|---|
+| **D1** | Website Sessions | Google Analytics 4 (GA4), automatic synthetic test route (Task 2) | Monthly KPI summary card + single-series daily trend line chart (30 points, zero-based y-axis) + accessible 30-row daily table | CWS Media and Outreach team | `SYNTHETIC DATASET.` · `LIVE GA4: PENDING AUTHORIZATION` |
+| **D2** | Email Open Rate | Flodesk, manual CSV upload (Task 3) | Featured percentage KPI card + campaign horizontal bar chart (5 campaigns ordered by send date, zero-based 0–100% x-axis) + accessible 5-campaign table | CWS Media and Outreach team and the manual-upload operator | `SIMULATED` · `LIVE FLODESK: NOT CONNECTED` |
+
+Why these two: they are the only agreed Version 1 measures with an implemented, tested collection route and a validated aggregate for the November 2026 reporting month. The other five core measures (Organic Search Clicks, Instagram Reach, YouTube Video Views, Total Donation Amount (Aggregate), Successful Donation Count (Aggregate)) and supporting YouTube Watch Time (hours) remain in the agreed Version 1 plan but are **deferred** with a recorded reason and revisit condition — no placeholder, zero, or sample numbers appear for them. Each display is shown in its own panel; metrics are never summed, stacked, averaged together, or combined across platforms.
+
+## How the Subtask 2 screen connects to upstream outputs
+
+| Display | Upstream output tried first | Connected badge | Fallback when unavailable or invalid | Fallback badge |
+|---|---|---|---|---|
+| **D1 Website Sessions** | Task 2 automatic refresh API `GET /api/website-sessions?limit=366` (default base URL `http://127.0.0.1:4000`) | `CONNECTED · TASK 2 AUTOMATIC REFRESH API` | Labelled Task 2 synthetic snapshot `coding/data/website-sessions-2026-11-SYNTHETIC.csv`; visible reason (connection error, timeout, or contract validation failure) | `FALLBACK · LABELLED TASK 2 SNAPSHOT` |
+| **D2 Email Open Rate** | Task 3 manual import API `GET /api/dashboard/email-open-rate?reportingPeriod=2026-11` (default base URL `http://127.0.0.1:4100`) | `CONNECTED · TASK 3 MANUAL IMPORT API` | Labelled Task 3 simulated sample `coding/data/flodesk-email-open-rate-2026-11-SIMULATED.csv`; visible reason (connection error, timeout, or contract validation failure) | `FALLBACK · LABELLED TASK 3 SAMPLE` |
+
+The connectors validate the exact upstream contract before displaying anything: D1 requires `sourceLabel: SYNTHETIC DATASET.`, `dataMode: SYNTHETIC`, `metric: website_sessions`, `liveIntegrationStatus: PENDING_AUTHORIZATION`, and exactly 30 unique November 2026 daily records with valid integer sessions and ISO refresh timestamps; D2 requires `status: OK`, `hasData: true`, `reportingPeriod: 2026-11`, `sourceSystem: Flodesk`, `metric: Email Open Rate`, `dataLabel: SIMULATED`, `sourceLabel: Flodesk campaign performance CSV (manual upload)`, `liveConnectionStatus: NOT_CONNECTED`, and exactly 5 valid campaigns within ±0.5 pp tolerance. An incomplete, mislabelled, or malformed upstream output is rejected and the screen falls back with the explicit reason shown — never with a fabricated value.
+
+## Folder guide
+
+| Path | Contents |
+|---|---|
+| `docs/Hexaverse_Milestone_2_Task_4_Subtask_1.md` / `.docx` | Subtask 1 report — selection method, D1/D2 display specification, intended users and understanding, deferred measures, data safety rules DS-01 to DS-12, evidence, done-when traceability |
+| `docs/Hexaverse_Milestone_2_Task_4_Subtask_2.md` / `.docx` | Subtask 2 report — working screen, Task 2 / Task 3 connector implementation, contract validation, fallback behaviour, live integration evidence, safety rules, done-when traceability |
+| `docs/screenshots/01–06-*.png` | Six real Chrome screenshots of the Subtask 1 intended display preview |
+| `docs/screenshots/07–14-*.png` | Eight real Chrome screenshots of the Subtask 2 working dashboard screen: fallback full page and connection cards; live-connected full page (real local Task 2 + Task 3 services), connection cards, D1 panel, D2 panel, deferred measures, safety rules |
+| `coding/dashboard-key-information.js` | Subtask 1 key information register: agreed measure set, selection criteria, D1/D2 display specs, users, understanding, guardrails, deferred list, data safety rules |
+| `coding/preview-data.js` | CSV parser, validators, and Aggregators for the two November 2026 snapshots; computes verified figures for preview, fallback, and connectors |
+| `coding/build-preview.js` | Generates `coding/public/key-information-preview.html` (Subtask 1 planning preview) |
+| `coding/public/key-information-preview.html` | Subtask 1 intended display plan preview with D1 and D2 panels, SVG charts, accessible tables, deferred list, and safety rules |
+| `coding/dashboard-connectors.js` | Subtask 2 connectors to the Task 2 and Task 3 HTTP APIs, strict response-contract parsers, labelled fallback loaders, and dashboard data model |
+| `coding/build-dashboard.js` | Subtask 2 working screen HTML renderer: connection cards, D1/D2 panels, inline SVG line and bar charts, accessible tables, deferred table, safety rules, labels, fallback notices, refresh button |
+| `coding/dashboard-server.js` | Subtask 2 HTTP server: `GET /dashboard`, `/dashboard.html`, `/`, `/api/dashboard`, `/api/health`, `GET /api`; fresh upstream read per request; safe response headers |
+| `coding/build-dashboard-snapshot.js` | Writes the saved working screen `coding/public/dashboard.html` and data output `coding/public/dashboard-data.json` |
+| `coding/public/dashboard.html` | Saved working dashboard screen (open in any browser); fallback captions when local upstream APIs are not running |
+| `coding/public/dashboard-data.json` | Saved dashboard data output with connections, fallback reasons, values, labels, and provenance |
+| `coding/dashboard-key-information.test.js` | 17 Subtask 1 automated tests |
+| `coding/dashboard-server.test.js` | 10 Subtask 2 automated tests |
+| `coding/run-key-information-evidence.js` | Subtask 1 repeatable evidence script (21 checks) |
+| `coding/run-dashboard-evidence.js` | Subtask 2 repeatable evidence script (15 checks: saved screen, fallback mode, contract-faithful connected test doubles, refresh re-read, invalid-output guard rail) |
+| `coding/run-live-integration-evidence.js` | Optional live integration evidence script (6 checks) starting the real Task 2 Express + throwaway PostgreSQL API and real Task 3 manual upload server; skips cleanly when sibling Task 2 dependencies are not installed |
+| `coding/key-information-evidence.txt` | Captured Subtask 1 evidence output (21/21 checks passed) |
+| `coding/dashboard-evidence.txt` | Captured Subtask 2 evidence output (15/15 checks passed) |
+| `coding/live-integration-evidence.txt` | Captured Subtask 2 live integration output against real local Task 2 and Task 3 services (6/6 checks passed) |
+| `coding/data/` | Two aggregate-only November 2026 snapshots with provenance, labels, and privacy notes; also used as the labelled fallback sources |
+| `coding/README.md` | Coding-folder usage instructions, endpoints, environment variables, and verification commands |
+| `coding/package.json` | Local scripts only; no runtime dependencies |
+
+## Quick verification
+
+```bash
+cd coding
+npm run verify
+```
+
+Expected: preview HTML and dashboard snapshot rebuilt (`coding/public/key-information-preview.html`, `coding/public/dashboard.html`, `coding/public/dashboard-data.json`); **27/27** tests pass (17 Subtask 1 + 10 Subtask 2); **21/21** key-information checks and **15/15** dashboard evidence checks pass.
+
+Optional live integration evidence (requires sibling `M2/TASK_2/Task-2-Automatic-Source` with its `node_modules` installed):
+
+```bash
+npm run evidence:live
+```
+
+Expected when sibling Task 2 dependencies are present: **6/6** live integration checks pass against the real local Task 2 API and real Task 3 manual upload server.
+
+## Open the working dashboard
+
+Static saved screen (no server needed): open `coding/public/dashboard.html` in any browser. It shows the labelled fallback badges/reasons because no local upstream APIs were running when the snapshot was built.
+
+Live local screen connected to the real local Task 2 and Task 3 APIs:
+
+```bash
+# terminal 1 — Task 2 automatic refresh API (default http://127.0.0.1:4000)
+# terminal 2 — Task 3 manual upload server (default http://127.0.0.1:4100)
+# terminal 3 — Task 4 working dashboard screen (default http://127.0.0.1:4200)
+cd coding
+npm start
+# open http://127.0.0.1:4200/dashboard
+```
+
+Environment variables: `PORT` (default `4200`), `HOST` (default `127.0.0.1`), `TASK2_API_URL` (default `http://127.0.0.1:4000`), `TASK3_API_URL` (default `http://127.0.0.1:4100`), `UPSTREAM_TIMEOUT_MS` (default `1500`).
+
+## Headline November 2026 figures on the screen
+
+- **Website Sessions (D1):** 16,381 sessions across 30 of 30 November days; average 546.03/day; peak 674 on 2026-11-25; low 358 on 2026-11-08; weekend average 435 vs weekday 593.62. Label: `SYNTHETIC DATASET.`
+- **Email Open Rate (D2):** 39.82% demonstration weighted aggregation (8,143 unique opens ÷ 20,450 emails delivered × 100) across 5 campaigns; simple average of reported campaign rates 39.00% (difference 0.82 pp); all 5 campaign rows match reported input within ±0.5 pp. Label: `SIMULATED`; formula status `DEMONSTRATION_ONLY_PENDING_CWS_CONFIRMATION`.
+
+Full rationale, safe display rules, and evidence are in `docs/Hexaverse_Milestone_2_Task_4_Subtask_1.md` / `.docx` and `docs/Hexaverse_Milestone_2_Task_4_Subtask_2.md` / `.docx`.

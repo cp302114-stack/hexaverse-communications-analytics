@@ -1,0 +1,124 @@
+Task 4 Subtask 1 — dashboard key information evidence
+Captured at: 2026-12-19T14:02:49.580Z
+Node version: v24.16.0
+Task reference: TS2556 · Milestone 2 · Task 4: Build the dashboard view · Subtask 1: Choose the dashboard's key information
+Rubric: Dashboard and data safety (20)
+Reporting month: 2026-11 (November 2026), Standard calendar month in IST
+Preview: planning record only — labelled SYNTHETIC DATASET. / SIMULATED data; no live platform claim
+
+1. Agreed metric set and first-dashboard selection
+   Agreed Version 1 core metrics: 7; supporting measures: 1
+   Selected for first dashboard: 2 — D1 Website Sessions (Google Analytics 4 (GA4)); D2 Email Open Rate (Flodesk)
+   Deferred: 6 — Organic Search Clicks; Instagram Reach; YouTube Video Views; YouTube Watch Time (hours); Total Donation Amount (Aggregate); Successful Donation Count (Aggregate)
+PASS  Agreed Version 1 metric set has 7 core metrics (Task 1 Subtask 2) and 1 supporting measure
+PASS  First dashboard selects exactly 2 measures: Website Sessions (D1) and Email Open Rate (D2)
+
+2. Traceability to agreed metric definitions and source map
+   D1 Website Sessions — definition: M2 Task 1 Subtask 3 — Section 4.1 Website Sessions
+   D1 Website Sessions — source map: M2 Task 1 Subtask 4 — Section 4.1 Website Sessions (GA4)
+   D1 Website Sessions — unit: sessions · reporting period: 2026-11 · Standard calendar month in IST
+PASS  D1 traces to the agreed Task 1 definition and source map
+   D2 Email Open Rate — definition: M2 Task 1 Subtask 3 — Section 4.5 Email Open Rate
+   D2 Email Open Rate — source map: M2 Task 1 Subtask 4 — Section 4.5 Email Open Rate (Flodesk)
+   D2 Email Open Rate — unit: percentage (%) · reporting period: 2026-11 · Calendar month in IST covering campaigns sent within the month
+PASS  D2 traces to the agreed Task 1 definition and source map
+
+3. Intended chart or display for each selected measure
+   D1 Website Sessions: Monthly KPI summary card + daily trend line chart + accessible daily data table
+       Chart: Website Sessions by day — November 2026 · One point per reporting date (day) in November 2026 — 30 points
+       Axes: x = Reporting date 2026-11-01 to 2026-11-30 (day of month tick labels at 1, 7, 14, 21, 28, 30); y = Website Sessions (count), linear scale starting at 0
+       Text alternative: Daily data table (reporting date and sessions) shown with the chart
+PASS  D1 intended display recorded: monthly KPI summary card + daily trend line chart + accessible daily table
+   D2 Email Open Rate: Featured percentage KPI card + campaign comparison horizontal bar chart + accessible campaign table
+       Chart: Email Open Rate by campaign — November 2026 · One bar per campaign sent in November 2026 — 5 campaigns
+       Axes: x = Open rate percentage, linear scale 0–100% starting at 0; y = Campaign name, ordered by send date ascending (2026-11-04 to 2026-11-28)
+       Formula status: DEMONSTRATION_ONLY_PENDING_CWS_CONFIRMATION
+       Text alternative: Campaign table with campaign, send date, emails delivered, unique opens, reported rate, computed rate and match result
+PASS  D2 intended display recorded: featured percentage KPI card + campaign horizontal bar chart + accessible table
+
+4. Intended users and what each display should help them understand
+   D1 Website Sessions users:
+       - CWS Media and Outreach team (Primary — day-to-day monthly reporting user): Reviews the monthly website traffic baseline and checks whether outreach activity or media coverage coincided with traffic changes.
+       - CWS Media Lead (Reviewer — verifies the monthly figure): Spot-checks the displayed monthly total against the native GA4 summary once live access and the report are confirmed.
+       - CWS leadership (Secondary — occasional headline reader): Reads the monthly traffic total as one separate channel headline; never combined with other platform totals.
+   D1 Website Sessions understanding:
+       - How many website sessions were initiated on the CWS website during the calendar month — a single baseline for overall website traffic that the Media and Outreach team currently compiles by hand.
+       - Whether visitor activity was steady, rising or falling across the days of the month, including weekend dips and mid-month peaks that may line up with a campaign, newsletter or media mention.
+       - How the latest complete month compares with the previous complete month at headline level once a second validated month exists.
+   D1 Website Sessions guardrails: 3 interpretation limits, 5 chart avoid rules
+PASS  D1 records intended users, what it should help them understand, and interpretation guardrails
+   D2 Email Open Rate users:
+       - CWS Media and Outreach team (Primary — day-to-day monthly reporting user): Reviews newsletter engagement across the month and compares campaigns to adjust subject lines, timing and cadence ahead of fundraising appeals.
+       - CWS Media & Outreach Operator (Primary operator and maintainer): Uploads the monthly Flodesk campaign CSV through the manual upload route and confirms reporting month, source and SIMULATED / approved data label.
+       - CWS Media Lead (Reviewer — verifies the monthly figure and campaign rows): Spot-checks the displayed monthly figure and campaign rates against the Flodesk campaign dashboard or export once real access is approved.
+   D2 Email Open Rate understanding:
+       - The share of delivered campaign emails opened by subscribers during the month, as a single percentage headline (shown with the pending-aggregation limitation).
+       - Which email campaigns in the month earned higher or lower open rates — for example comparing the Giving Tuesday Reminder with the Volunteer Callout — so the team can see what subject lines, send dates or formats landed better.
+       - Whether open-rate engagement is moving up or down across months once multiple validated months are imported.
+   D2 Email Open Rate guardrails: 4 interpretation limits, 5 chart avoid rules
+PASS  D2 records intended users, what it should help them understand, and interpretation guardrails
+
+5. Deferred agreed measures (no placeholder numbers)
+   - Organic Search Clicks (Google Search Console (GSC)) — deferred: The agreed GSC Search Analytics API / Performance CSV route is proposed only: CWS property access and property type are unconfirmed and no Milestone 2 collection route or validated monthly clicks aggregate exists yet.
+   - Instagram Reach (Instagram) — deferred: Monthly unique reach must be an account-level figure and never a sum of post-level reach; CWS account type (Professional account and Facebook Page link) is unconfirmed and no collection route or validated reach value exists yet.
+   - YouTube Video Views (YouTube) — deferred: Channel ownership and OAuth authorization are unconfirmed and no collection route or validated monthly views total exists yet.
+   - YouTube Watch Time (hours) (YouTube) [supporting] — deferred: Supporting measure only (not an eighth core metric); it depends on the same unconfirmed YouTube channel access and reliable field availability as YouTube Video Views.
+   - Total Donation Amount (Aggregate) (Razorpay) — deferred: Mandatory CWS Finance/IT read-only approval and the accounting rules (gross vs net of fees, refunds, captured vs settled status) are unconfirmed; no collection route or approved aggregate total exists yet.
+   - Successful Donation Count (Aggregate) (Razorpay) — deferred: Same Razorpay Finance/IT approval and transaction-status rules as Total Donation Amount are unconfirmed; no collection route or approved aggregate count exists yet, and the count must never be labelled unique donors.
+PASS  Deferred measures recorded: 5 core metrics + YouTube Watch Time (supporting) with reasons and revisit conditions; no placeholders
+
+6. Data safety rules for every display
+   DS-01 Aggregate-only data and personal-data exclusion
+   DS-02 No cross-platform totals or blending
+   DS-03 Source, refresh status and period visible on every display
+   DS-04 Honest data labels and live status
+   DS-05 No invented official formula
+   DS-06 Consistent IST calendar-month reporting period
+   DS-07 Chart honesty: correct chart type, zero baseline, clear units
+   DS-08 Accessible text alternative for every chart
+   DS-09 Deferred measures carry no placeholder numbers
+   DS-10 Local prototype and credential safety
+   DS-11 Definitions and interpretation notes visible
+   DS-12 Planning preview is labelled as a plan
+PASS  Data safety rules DS-01 to DS-12 recorded with enforcement notes
+
+7. November 2026 Website Sessions snapshot (Task 2 source)
+   File: coding/data/website-sessions-2026-11-SYNTHETIC.csv
+   Label: SYNTHETIC DATASET. · Source: synthetic_ga4 · Live GA4: LIVE GA4: PENDING AUTHORIZATION
+   Completeness: 30 of 30 days reported — complete calendar month (30/30)
+   Total sessions: 16,381 · Average/day: 546.03
+   Peak: 674 on 2026-11-25 · Low: 358 on 2026-11-08
+   Weekday average: 593.62 · Weekend average: 435
+   Dataset generated_at: 2026-12-13T00:00:00.000Z
+PASS  Website Sessions snapshot validated: 30/30 November days, 16,381 total sessions, SYNTHETIC DATASET. label
+PASS  Website Sessions daily range verified: low 358 (2026-11-08), peak 674 (2026-11-25), average 546.03
+
+8. November 2026 Email Open Rate snapshot (Task 3 sample)
+   File: coding/data/flodesk-email-open-rate-2026-11-SIMULATED.csv
+   Label: SIMULATED · Source: Flodesk · Live Flodesk: LIVE FLODESK: NOT CONNECTED
+   Campaigns: 5 · Emails delivered: 20,450 · Unique opens: 8,143
+   Demonstration weighted open rate: 39.82% = 8143 / 20450 × 100 (DEMONSTRATION_ONLY_PENDING_CWS_CONFIRMATION)
+   Simple average of reported campaign rates: 39.00% (difference 0.82 pp)
+       SIM-2026-11-01 · 2026-11-04 · delivered=4200 · opens=1680 · reported=40.00% · computed=40.00% · diff=0 pp · MATCH
+       SIM-2026-11-02 · 2026-11-11 · delivered=3900 · opens=1404 · reported=36.00% · computed=36.00% · diff=0 pp · MATCH
+       SIM-2026-11-03 · 2026-11-18 · delivered=4500 · opens=1935 · reported=43.00% · computed=43.00% · diff=0 pp · MATCH
+       SIM-2026-11-04 · 2026-11-24 · delivered=5100 · opens=2244 · reported=44.00% · computed=44.00% · diff=0 pp · MATCH
+       SIM-2026-11-05 · 2026-11-28 · delivered=2750 · opens=880 · reported=32.00% · computed=32.00% · diff=0 pp · MATCH
+PASS  Email Open Rate snapshot validated: 5 campaigns, 20,450 delivered, 8,143 unique opens, SIMULATED label, live NOT CONNECTED
+PASS  Email Open Rate headline recorded as demonstration aggregation 39.82% vs simple average 39.00% (pending CWS, A-04)
+PASS  All 5 campaign rows match reported input within ±0.5 pp tolerance (0.00 pp each)
+
+9. Privacy and aggregate-only check on snapshots
+PASS  Snapshot files contain only aggregate fields and no personal-data patterns
+
+10. Intended dashboards preview HTML
+   Preview HTML: coding/public/key-information-preview.html (51611 bytes)
+   Preview panels: D1 Website Sessions panel (KPI card + SVG line chart + 30-day table); D2 Email Open Rate panel (KPI card + SVG bar chart + 5-campaign table)
+PASS  Preview HTML renders both selected displays, chart SVGs, labels, sources, refresh status, accessible tables, deferred list, and safety rules
+PASS  Preview HTML contains 30 plotted daily values and 5 campaign bars with accessible table rows
+PASS  Preview HTML contains no personal-data patterns and no blended cross-platform total
+PASS  Preview HTML contains no unresolved placeholder values (no undefined or NaN)
+PASS  Preview HTML file on disk matches the current generated output
+
+Summary: 21/21 key-information checks passed.
+

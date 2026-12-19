@@ -1,0 +1,64 @@
+Task 4 Subtask 2 — working dashboard screen evidence
+Captured at: 2026-12-19T14:20:41.789Z
+Node version: v24.16.0
+Task reference: TS2557 · Milestone 2 · Task 4: Build the dashboard view · Subtask 2: Build the dashboard screen
+Rubric: Dashboard and data safety (20)
+Reporting month: 2026-11 (November 2026), Standard calendar month in IST
+Data: D1 SYNTHETIC DATASET. (synthetic GA4-style test route) · D2 SIMULATED (Flodesk manual CSV sample)
+Live platform status: LIVE GA4: PENDING AUTHORIZATION · LIVE FLODESK: NOT CONNECTED
+
+1. Working screen artefact and key-information register
+   Saved working screen: coding/public/dashboard.html (57122 bytes)
+   Saved data output:   coding/public/dashboard-data.json (6957 bytes)
+   Selected measures: D1 Website Sessions (SYNTHETIC DATASET.) · D2 Email Open Rate (SIMULATED)
+PASS  Working dashboard HTML exists and displays both chosen measures
+PASS  Saved data output carries the validated November 2026 figures (16,381 sessions; 39.82% demonstration open rate)
+PASS  Working screen includes both zero-based charts with accessible 30-day and 5-campaign text alternatives
+PASS  Working screen shows visible labels, live statuses, deferred measures, A-04 formula caveat, and 12 safety rules
+
+2. Fallback mode (Task 2 / Task 3 local APIs not reachable)
+   GET /api/dashboard -> HTTP 200
+   D1 connection: FALLBACK · LABELLED TASK 2 SNAPSHOT
+      origin used: Labelled Task 2 synthetic dataset snapshot (coding/data/website-sessions-2026-11-SYNTHETIC.csv)
+      endpoint tried: http://127.0.0.1:53775/api/website-sessions?limit=366
+      fallback reason: Task 2 automatic refresh API request failed (ECONNREFUSED).
+      values: 16381 sessions across 30/30 days · SYNTHETIC DATASET. · LIVE GA4: PENDING AUTHORIZATION
+   D2 connection: FALLBACK · LABELLED TASK 3 SAMPLE
+      origin used: Labelled Task 3 simulated campaign sample (coding/data/flodesk-email-open-rate-2026-11-SIMULATED.csv)
+      endpoint tried: http://127.0.0.1:53775/api/dashboard/email-open-rate?reportingPeriod=2026-11
+      fallback reason: Task 3 manual import API request failed (ECONNREFUSED).
+      values: 39.82% demonstration weighted open rate · SIMULATED · LIVE FLODESK: NOT CONNECTED
+PASS  When Task 2 API is unreachable, D1 falls back to the labelled Task 2 snapshot (16,381 sessions) and records the reason
+PASS  When Task 3 API is unreachable, D2 falls back to the labelled Task 3 sample (39.82%) and records the reason
+PASS  Rendered fallback screen visibly shows fallback badges and reasons for both displays
+PASS  Fallback screen renders both charts, 30 daily table rows, 5 campaign rows, and no placeholder values
+PASS  Fallback screen contains no personal-data patterns and no cross-platform combined total
+
+3. Connected mode (contract-faithful local HTTP test doubles for Task 2 / Task 3 output shapes)
+   Note: these upstream servers are local HTTP test doubles that mirror the Task 2 and Task 3 API response contracts,
+         with deliberately adjusted values to prove the screen displays upstream values rather than hard-coded snapshot values.
+   Task 2 double requests: GET /api/website-sessions?limit=366, GET /api/website-sessions?limit=366
+   Task 3 double requests: GET /api/dashboard/email-open-rate?reportingPeriod=2026-11, GET /api/dashboard/email-open-rate?reportingPeriod=2026-11
+   D1 connection: CONNECTED · TASK 2 AUTOMATIC REFRESH API
+      values from upstream: 19381 sessions (base snapshot 16,381 + 100/day × 30 days)
+      latest refreshedAt used: 2026-12-19T10:15:00.000Z
+   D2 connection: CONNECTED · TASK 3 MANUAL IMPORT API
+      batch: MIMP-0007 · flodesk-nov-2026-upload.csv
+      values from upstream: 42.26% weighted open rate (adjusted test value)
+PASS  D1 reads the Task 2 GET /api/website-sessions output; connected screen uses the upstream value 19,381
+PASS  D2 reads the Task 3 GET /api/dashboard/email-open-rate output; connected screen uses the upstream value 42.26% and batch MIMP-0007
+PASS  Rendered connected screen shows connected badges and upstream values on both panels without fallback badges
+PASS  Connected screen keeps honest data labels, live-platform statuses, A-04 caveat, and batch provenance visible
+   After upstream values changed: D1 16681 sessions · D2 41.04%
+PASS  Refreshing the screen re-reads upstream outputs on request (16,681 sessions and changed open rate appear)
+
+4. Guard rails when an upstream output is not ready or invalid
+   Task 2 incomplete output (29 of 30 November rows) -> FALLBACK · LABELLED TASK 2 SNAPSHOT
+      reason: Task 2 automatic refresh API output rejected: expected 30 stored daily records for 2026-11, found 29
+      value used: 16381 (labelled fallback snapshot, not a fabricated value)
+PASS  Incomplete Task 2 output is rejected and the screen falls back to the labelled snapshot with an explicit reason
+
+5. Result
+   Checks passed: 15/15
+   The working screen displays the two chosen measures using available automatic, manual, or labelled sample data.
+   No live GA4 or Flodesk connection is claimed; all fallback reasons are visible on screen.
