@@ -1,5 +1,6 @@
 'use strict';
 
+const crypto = require('crypto');
 const { before, after, beforeEach, describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 const request = require('supertest');
@@ -7,6 +8,8 @@ const { Pool } = require('pg');
 
 const { startTestDatabase, getFreePort } = require('../helpers/testDb');
 const { createApp } = require('../../backend/src/app');
+const { loadConfig } = require('../../backend/src/config/env');
+const { createPool } = require('../../backend/src/config/db');
 const { createSyntheticSource } = require('../../backend/src/services/syntheticGa4Source');
 const { createLogger } = require('../../backend/src/utils/logger');
 const {
@@ -74,8 +77,10 @@ describe('POST /api/refresh/website-sessions — success cases', () => {
     assert.equal(response.body.summary.updated, 0);
     assert.equal(response.body.summary.rejected, 0);
     assert.equal(response.body.summary.totalStoredRecords, 30);
+    assert.equal(response.body.inputMode, 'SYNTHETIC_DATASET');
+    assert.equal(response.body.dateRange.to, '2026-12-12');
     assert.ok(response.body.dateRange.from < response.body.dateRange.to);
-    assert.match(response.body.disclaimer, /SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS/);
+    assert.match(response.body.disclaimer, /SYNTHETIC DATASET/);
 
     const rows = await database.pool.query(
       `SELECT TO_CHAR(reporting_date, 'YYYY-MM-DD') AS reporting_date,
@@ -224,8 +229,9 @@ describe('POST /api/refresh/website-sessions — failure cases', () => {
 
   it('returns 503 when PostgreSQL is unreachable and leaks no credentials', async () => {
     const closedPort = await getFreePort();
+    const unreachablePassword = `pw_${crypto.randomBytes(18).toString('hex')}`;
     const badPool = new Pool({
-      connectionString: `postgresql://postgres:super_secret_password@127.0.0.1:${closedPort}/missing_db`,
+      connectionString: `postgresql://postgres:${unreachablePassword}@127.0.0.1:${closedPort}/missing_db`,
       connectionTimeoutMillis: 400,
     });
     const badApp = makeApp(badPool);
@@ -240,10 +246,51 @@ describe('POST /api/refresh/website-sessions — failure cases', () => {
       assert.equal(response.body.dataMode, 'SYNTHETIC');
 
       const serialized = JSON.stringify(response.body);
-      assert.doesNotMatch(serialized, /super_secret_password/);
+      assert.equal(serialized.includes(unreachablePassword), false);
       assert.doesNotMatch(serialized, /postgresql:\/\//);
     } finally {
       await badPool.end();
+    }
+  });
+
+  it('loads refresh credentials from environment configuration without exposing them in responses', async () => {
+    const env = {
+      DATABASE_URL: database.connectionString,
+      PORT: '4000',
+      NODE_ENV: 'test',
+      SYNTHETIC_REFRESH_DAYS: '30',
+      PG_CONNECTION_TIMEOUT_MS: '3000',
+    };
+    const config = loadConfig(env);
+    const configuredPool = createPool(config);
+    const configuredApp = createApp({
+      pool: configuredPool,
+      config,
+      logger,
+      source: createSyntheticSource({
+        defaultDays: 30,
+        now: () => new Date('2026-12-13T00:00:00.000Z'),
+      }),
+    });
+
+    try {
+      const health = await request(configuredApp).get('/api/health');
+      assert.equal(health.status, 200);
+      assert.equal(health.body.database, 'up');
+
+      const refresh = await request(configuredApp)
+        .post('/api/refresh/website-sessions')
+        .send({ records: THREE_DAYS });
+      assert.equal(refresh.status, 200);
+      assert.equal(refresh.body.summary.inserted, 3);
+
+      const combined = `${JSON.stringify(health.body)}${JSON.stringify(refresh.body)}`;
+      const rawPassword = new URL(database.connectionString).password;
+      assert.equal(combined.includes(database.connectionString), false);
+      assert.equal(combined.includes(rawPassword), false);
+      assert.equal(combined.includes(decodeURIComponent(rawPassword)), false);
+    } finally {
+      await configuredPool.end();
     }
   });
 

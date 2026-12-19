@@ -3,9 +3,10 @@
 **Project:** Hexaverse — CWS Communications Analytics Dashboard
 **Task:** Milestone 2, Task 2 — Automatic Source Refresh
 **Metric:** GA4 Website Sessions, one row per calendar date
-**Status:** Working with a local synthetic source. GA4 live access is pending authorization.
+**Status:** Working with a team-selected local synthetic source. GA4 live access is pending authorization; formal approval of the test route is not documented.
 
-> **SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.**
+**Formal Subtask 3 report:** `docs/Hexaverse_Milestone_2_Task_2_Subtask_3.md` / `.docx`
+**Captured Subtask 3 evidence:** `docs/subtask-3-evidence.txt`, `docs/database-verification.txt`, `docs/handover-validation.txt`
 
 ---
 
@@ -36,7 +37,8 @@ refresh.controller.js
 refreshService.executeRefresh()
         |
         +--> syntheticGa4Source.resolveRecords()
-        |       - default: deterministic generated daily records
+        |       - default: latest N records from the bundled 60-day dataset
+        |       - fallback: deterministic generator when N exceeds the dataset
         |       - test/import path: caller-supplied records, still labelled synthetic
         |
         +--> sessionsValidator.validateSessionRecords()
@@ -72,7 +74,8 @@ If validation fails, the API returns 422 and a failed audit row is recorded when
 | `backend/src/config/db.js` | PostgreSQL pool, health check, DB-unavailable classification |
 | `backend/src/controllers/refresh.controller.js` | HTTP layer: refresh, stored sessions, run history, health |
 | `backend/src/routes/refresh.routes.js` | Route definitions |
-| `backend/src/services/syntheticGa4Source.js` | Deterministic daily session generator |
+| `backend/src/services/syntheticGa4Source.js` | Bundled dataset loader, deterministic generator fallback, source boundary |
+| `data/synthetic-ga4-website-sessions.json` | 60-day labelled fictional GA4-style dataset (2026-10-14 to 2026-12-12) |
 | `backend/src/services/refreshService.js` | Orchestration, validation, run status, summaries |
 | `backend/src/services/websiteSessionsRepository.js` | SQL, transaction, upsert, listing |
 | `backend/src/validators/sessionsValidator.js` | Date/number/duplicate validation |
@@ -85,7 +88,7 @@ If validation fails, the API returns 422 and a failed audit row is recorded when
 
 ## 4. Request contract
 
-### Generate synthetic records
+### Default synthetic refresh (dataset-backed)
 
 ```http
 POST /api/refresh/website-sessions
@@ -98,7 +101,9 @@ Optional body field:
 
 | Field | Type | Meaning |
 |---|---|---|
-| `days` | integer 1–366 | Number of generated days, ending yesterday. Defaults to `SYNTHETIC_REFRESH_DAYS` (30). |
+| `days` | integer 1–366 | Number of daily records to return. Defaults to `SYNTHETIC_REFRESH_DAYS` (30). Windows up to 60 days are served from the bundled dataset; longer windows use the deterministic generator. |
+
+With an empty body the source returns the latest 30 dataset records, ending 2026-12-12, and reports `inputMode: "SYNTHETIC_DATASET"`. Windows longer than the dataset report `inputMode: "SYNTHETIC_GENERATOR"`. Caller-supplied `records` report `inputMode: "INJECTED_TEST_PAYLOAD"`.
 
 ### Supply records (used by tests and failure simulations)
 
@@ -121,11 +126,11 @@ This path exists so validation and failure handling can be exercised repeatably.
   "sourceSystem": "GA4",
   "metric": "website_sessions",
   "dataMode": "SYNTHETIC",
-  "sourceLabel": "SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.",
+  "sourceLabel": "SYNTHETIC DATASET.",
   "liveIntegrationStatus": "PENDING_AUTHORIZATION",
   "refreshRunId": 1,
   "refreshTimestamp": "2026-12-13T14:46:31.231Z",
-  "inputMode": "SYNTHETIC_GENERATOR",
+  "inputMode": "SYNTHETIC_DATASET",
   "dateRange": { "from": "2026-11-13", "to": "2026-12-12" },
   "summary": {
     "received": 30,
@@ -142,9 +147,32 @@ The second identical refresh returned `inserted: 0`, `updated: 30`, `totalStored
 
 ---
 
-## 5. Synthetic generator
+## 5. Synthetic dataset and generator
 
-The generator is deterministic so the same date always produces the same session count:
+### 5.1 Bundled dataset
+
+`data/synthetic-ga4-website-sessions.json` is a generated, verified, clearly fictional dataset. It is not an imitation of a specific CWS property, and no real GA4 response was invented.
+
+| Property | Value |
+|---|---|
+| Records | 60 daily records |
+| Date range | 2026-10-14 to 2026-12-12 |
+| Sessions | Whole numbers, 358–674; weekday average 592, weekend average 429 |
+| Source label | `synthetic_ga4` |
+| `generatedAt` | `2026-12-13T00:00:00.000Z` |
+| Disclaimer | `SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.` |
+
+Each record has the form:
+
+```json
+{ "reportingDate": "2026-12-12", "sessions": 452, "source": "synthetic_ga4", "generatedAt": "2026-12-13T00:00:00.000Z" }
+```
+
+The dataset deliberately shows lower weekend volumes and occasional increases and decreases so charts and validation exercise realistic variation. A unit test verifies record count, unique ordered ISO dates, non-negative integer sessions, weekend/weekday variation, the `synthetic_ga4` source label, the `generatedAt` timestamp, and the exact disclaimer.
+
+### 5.2 Deterministic generator fallback
+
+Requests longer than the 60-day dataset fall back to a deterministic generator, so the same date always produces the same session count:
 
 ```text
 base       = 480 + (FNV-1a hash of YYYY-MM-DD mod 220)   -> 480..699
@@ -155,12 +183,12 @@ sessions   = max(120, round(base × weekend × wave))
 
 Properties:
 
-- No future dates: the window ends yesterday (UTC).
+- No future dates: generated windows end yesterday (UTC).
 - No database dependency: works without credentials.
 - Repeatable: unit and integration tests do not depend on random values.
 - Clearly synthetic: the rows carry `data_mode = 'SYNTHETIC'` and the mandatory label.
 
-This is not a model of CWS traffic. It is a test fixture.
+Neither path models CWS traffic. They are test fixtures for the refresh workflow.
 
 ---
 
@@ -288,6 +316,7 @@ curl http://localhost:4000/api/health
 - Manual trigger only; no scheduler or cron is included.
 - Single metric (`website_sessions`) and a single proposed source.
 - Synthetic data only; no GA4 API call exists.
+- The local synthetic test route is team-selected. Formal CWS or project-staff approval has not been documented.
 - No user authentication or rate limiting on the API; it is a local development backend.
 - No retry/backoff for transient database failures; the operator retries manually.
 - No concurrent-refresh lock. The unique constraint prevents duplicates, but a scheduler should add a lock later.

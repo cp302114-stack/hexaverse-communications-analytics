@@ -1,6 +1,7 @@
 'use strict';
 
 const { loadConfig } = require('./config/env');
+const { summarizeCredentials } = require('./config/credentials');
 const { createPool, checkDatabase } = require('./config/db');
 const { createLogger } = require('./utils/logger');
 const { createApp } = require('./app');
@@ -17,6 +18,10 @@ async function main() {
   }
 
   const logger = createLogger();
+  const credentialSummary = summarizeCredentials();
+  logger.info('Credential status', {
+    variables: credentialSummary.map((item) => `${item.name}=${item.status}`),
+  });
   const pool = createPool(config);
 
   try {
@@ -35,6 +40,7 @@ async function main() {
     console.log(` API:       http://localhost:${config.port}`);
     console.log(' Source:    GA4 website_sessions (daily)');
     console.log(' Data mode: SYNTHETIC');
+    console.log(' Secrets:   loaded from environment/.env (values never displayed)');
     console.log(` ${SOURCE_LABEL}`);
     console.log(` GA4 live integration: ${LIVE_INTEGRATION_STATUS}`);
     console.log('============================================================');

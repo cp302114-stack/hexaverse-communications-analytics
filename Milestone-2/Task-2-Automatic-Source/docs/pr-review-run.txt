@@ -1,0 +1,250 @@
+=== CWS ASIP — Milestone 2 Task 2 — Reviewable Refresh Run ===
+Command: npm run review:run
+Started: 2026-12-15T20:47:07.085Z
+Source label: SYNTHETIC DATASET.
+GA4 live integration: PENDING_AUTHORIZATION — NOT CONNECTED
+Database: temporary local PostgreSQL 18 cluster (ephemeral); no external database used
+Implementation exercised:
+  backend/src/services/syntheticGa4Source.js  -> createSyntheticSource().resolveRecords()
+  backend/src/validators/sessionsValidator.js -> validateSessionRecords()
+  backend/src/services/refreshService.js      -> executeRefresh()
+  backend/src/services/websiteSessionsRepository.js -> createRefreshRun(), upsertWebsiteSessions()
+  backend/src/controllers/refresh.controller.js -> POST handler + read handlers
+  backend/src/routes/refresh.routes.js        -> /api/refresh/website-sessions, /api/website-sessions, /api/refresh/runs
+  backend/src/app.js                          -> createApp()
+  database/schema.sql                         -> analytics.website_sessions, analytics.refresh_runs
+
+HTTP 200 POST /api/refresh/website-sessions (first refresh, body {})
+
+--- First refresh response ---
+{
+  "status": "SUCCESS",
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "refreshRunId": 1,
+  "refreshTimestamp": "2026-12-15T20:47:13.834Z",
+  "inputMode": "SYNTHETIC_DATASET",
+  "dateRange": {
+    "from": "2026-11-13",
+    "to": "2026-12-12"
+  },
+  "summary": {
+    "received": 30,
+    "inserted": 30,
+    "updated": 0,
+    "rejected": 0,
+    "totalStoredRecords": 30
+  },
+  "durationMs": 60
+}
+
+HTTP 200 POST /api/refresh/website-sessions (repeated refresh, body {})
+
+--- Repeated refresh response ---
+{
+  "status": "SUCCESS",
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "refreshRunId": 2,
+  "refreshTimestamp": "2026-12-15T20:47:13.933Z",
+  "inputMode": "SYNTHETIC_DATASET",
+  "dateRange": {
+    "from": "2026-11-13",
+    "to": "2026-12-12"
+  },
+  "summary": {
+    "received": 30,
+    "inserted": 0,
+    "updated": 30,
+    "rejected": 0,
+    "totalStoredRecords": 30
+  },
+  "durationMs": 35
+}
+
+HTTP 200 GET /api/website-sessions?limit=3
+
+--- Stored sessions returned by read API ---
+{
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "count": 3,
+  "records": [
+    {
+      "reportingDate": "2026-12-12",
+      "sessions": 452,
+      "sourceSystem": "GA4",
+      "dataMode": "SYNTHETIC",
+      "sourceLabel": "SYNTHETIC DATASET.",
+      "refreshedAt": "2026-12-15T20:47:13.933Z"
+    },
+    {
+      "reportingDate": "2026-12-11",
+      "sessions": 588,
+      "sourceSystem": "GA4",
+      "dataMode": "SYNTHETIC",
+      "sourceLabel": "SYNTHETIC DATASET.",
+      "refreshedAt": "2026-12-15T20:47:13.933Z"
+    },
+    {
+      "reportingDate": "2026-12-10",
+      "sessions": 614,
+      "sourceSystem": "GA4",
+      "dataMode": "SYNTHETIC",
+      "sourceLabel": "SYNTHETIC DATASET.",
+      "refreshedAt": "2026-12-15T20:47:13.933Z"
+    }
+  ]
+}
+
+HTTP 200 GET /api/refresh/runs?limit=5
+
+--- Refresh runs returned by audit API ---
+{
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "count": 2,
+  "runs": [
+    {
+      "refreshRunId": 2,
+      "sourceSystem": "GA4",
+      "dataMode": "SYNTHETIC",
+      "status": "SUCCESS",
+      "inputMode": "SYNTHETIC_DATASET",
+      "refreshTimestamp": "2026-12-15T20:47:13.933Z",
+      "completedAt": "2026-12-15T20:47:13.938Z",
+      "recordsReceived": 30,
+      "recordsInserted": 0,
+      "recordsUpdated": 30,
+      "recordsRejected": 0,
+      "errorCode": null,
+      "errorMessage": null
+    },
+    {
+      "refreshRunId": 1,
+      "sourceSystem": "GA4",
+      "dataMode": "SYNTHETIC",
+      "status": "SUCCESS",
+      "inputMode": "SYNTHETIC_DATASET",
+      "refreshTimestamp": "2026-12-15T20:47:13.834Z",
+      "completedAt": "2026-12-15T20:47:13.847Z",
+      "recordsReceived": 30,
+      "recordsInserted": 30,
+      "recordsUpdated": 0,
+      "recordsRejected": 0,
+      "errorCode": null,
+      "errorMessage": null
+    }
+  ]
+}
+
+--- Saved result summary (SQL analytics.website_sessions) ---
+{
+  "stored_rows": 30,
+  "distinct_dates": 30,
+  "synthetic_rows": 30,
+  "labelled_rows": 30,
+  "first_date": "2026-11-13",
+  "last_date": "2026-12-12",
+  "min_sessions": 379,
+  "max_sessions": 674,
+  "distinct_last_refresh_runs": 1
+}
+
+--- Saved rows (SQL analytics.website_sessions, latest 3) ---
+[
+  {
+    "reporting_date": "2026-12-12",
+    "sessions": 452,
+    "source_system": "GA4",
+    "data_mode": "SYNTHETIC",
+    "source_label": "SYNTHETIC DATASET.",
+    "refreshed_at": "2026-12-15T20:47:13.933Z",
+    "last_refresh_run_id": "2",
+    "created_at": "2026-12-15T20:47:13.847Z",
+    "updated_at": "2026-12-15T20:47:13.938Z"
+  },
+  {
+    "reporting_date": "2026-12-11",
+    "sessions": 588,
+    "source_system": "GA4",
+    "data_mode": "SYNTHETIC",
+    "source_label": "SYNTHETIC DATASET.",
+    "refreshed_at": "2026-12-15T20:47:13.933Z",
+    "last_refresh_run_id": "2",
+    "created_at": "2026-12-15T20:47:13.847Z",
+    "updated_at": "2026-12-15T20:47:13.938Z"
+  },
+  {
+    "reporting_date": "2026-12-10",
+    "sessions": 614,
+    "source_system": "GA4",
+    "data_mode": "SYNTHETIC",
+    "source_label": "SYNTHETIC DATASET.",
+    "refreshed_at": "2026-12-15T20:47:13.933Z",
+    "last_refresh_run_id": "2",
+    "created_at": "2026-12-15T20:47:13.847Z",
+    "updated_at": "2026-12-15T20:47:13.938Z"
+  }
+]
+
+--- Saved audit rows (SQL analytics.refresh_runs) ---
+[
+  {
+    "id": "1",
+    "status": "SUCCESS",
+    "input_mode": "SYNTHETIC_DATASET",
+    "records_received": 30,
+    "records_inserted": 30,
+    "records_updated": 0,
+    "records_rejected": 0,
+    "refresh_timestamp": "2026-12-15T20:47:13.834Z",
+    "completed_at": "2026-12-15T20:47:13.847Z"
+  },
+  {
+    "id": "2",
+    "status": "SUCCESS",
+    "input_mode": "SYNTHETIC_DATASET",
+    "records_received": 30,
+    "records_inserted": 0,
+    "records_updated": 30,
+    "records_rejected": 0,
+    "refresh_timestamp": "2026-12-15T20:47:13.933Z",
+    "completed_at": "2026-12-15T20:47:13.938Z"
+  }
+]
+
+--- Review checks ---
+PASS  first refresh inserted 30 rows
+PASS  repeated refresh updated 30 rows with no duplicates
+PASS  saved 30 rows for 30 distinct dates
+PASS  all saved rows carry SYNTHETIC label and GA4 source system
+PASS  all saved rows linked to repeated refresh run
+PASS  live integration remains pending authorization
+
+Result: 6/6 checks passed.
+Finished: 2026-12-15T20:47:13.998Z

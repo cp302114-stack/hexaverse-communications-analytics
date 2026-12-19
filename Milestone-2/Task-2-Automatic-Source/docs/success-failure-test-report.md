@@ -2,10 +2,9 @@
 
 **Project:** Hexaverse — CWS Communications Analytics Dashboard
 **Task:** Milestone 2, Task 2 — Automatic Source Refresh
-**Execution date:** 2026-12-13
-**Result:** 25 automated tests passed, 0 failed. Live smoke test passed. Screenshots captured from real execution.
+**Execution date:** 2026-12-16
+**Result:** 37 automated tests passed, 0 failed. Live smoke test passed. Screenshots recaptured from real execution.
 
-> **SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.**
 > No test used CWS data, a CWS GA4 property, or a Google API.
 
 ---
@@ -42,6 +41,8 @@ Raw outputs:
 - `docs/test-run-output.txt` — complete `npm test` output
 - `docs/handover-validation.txt` — complete live smoke-test output
 - `docs/database-verification.txt` — direct SQL verification of stored rows and runs
+- `docs/relevance-improvement-evidence.txt` — observed refresh, database, validation, and 37-test output
+- `docs/subtask-2-evidence.txt` — credential status, secret scan, git checks, and 37-test output
 - `screenshots/evidence-api-log.json` — captured API responses from the screenshot run
 
 ---
@@ -49,20 +50,25 @@ Raw outputs:
 ## 3. Automated test summary (actual)
 
 ```text
-ℹ tests 25
-ℹ suites 4
-ℹ pass 25
+ℹ tests 37
+ℹ suites 9
+ℹ pass 37
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 2353.4366
+ℹ duration_ms 10168.9491
 ```
 
-### Unit tests — 15 passed
+### Unit tests — 26 passed
 
 | Area | Cases |
 |---|---|
+| Bundled synthetic dataset | 4 tests: at least 30 unique ordered ISO dates; non-negative integer sessions with variation; weekend average lower than weekday; synthetic source identity and label |
+| Credential status summary | Configured status without values; missing and placeholder database credentials |
+| Configuration loading | Required credentials validation and configured connection string |
+| Secret redaction | Connection strings, passwords, bearer tokens; logger metadata and errors |
+| Secret hygiene scanner | Credential-shaped values vs env placeholders; project files, gitignore, `.env.example` |
 | ISO date parsing | Real dates, leap day, impossible dates, malformed dates |
 | Valid payload | Two valid daily records accepted unchanged |
 | Invalid date | `2026-02-30` rejected |
@@ -77,11 +83,11 @@ Raw outputs:
 | Non-object record | Rejected |
 | Too many records | 367 rejected |
 
-### Integration tests — 10 passed
+### Integration tests — 11 passed
 
 | # | Case | Expected | Actual |
 |---|---|---|---|
-| 1 | Valid synthetic refresh | 30 inserted, summary returned | 200, 30 inserted |
+| 1 | Valid synthetic refresh | 30 inserted, summary returned | 200, `SYNTHETIC_DATASET`, 30 inserted |
 | 2 | Repeat refresh | 0 inserted, 30 updated, 30 total | Pass |
 | 3 | Read stored records and runs | 200, labelled records | Pass |
 | 4 | Health with database up | 200, `database: up` | Pass |
@@ -91,6 +97,7 @@ Raw outputs:
 | 8 | Rejected payload does not overwrite stored date | Stored value unchanged | Pass |
 | 9 | Database unreachable | 503, no credentials leaked | Pass |
 | 10 | Save operation failure | 500, run marked `FAILED` | Pass |
+| 11 | Loads credentials from environment configuration | Refresh runs; connection string and password absent from responses | Pass |
 
 ---
 
@@ -109,7 +116,8 @@ Actual result:
 - 0 rejected
 - 30 total stored records
 - `dataMode: SYNTHETIC`
-- `sourceLabel: SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.`
+- `inputMode: SYNTHETIC_DATASET`
+- `sourceLabel: SYNTHETIC DATASET.`
 - Date range: `2026-11-13` to `2026-12-12`
 
 Screenshot: `screenshots/02-refresh-success-inserted.png`
@@ -136,7 +144,7 @@ last_date: 2026-12-12
 distinct_labels: 1
 ```
 
-All 30 rows have `source_label = SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.` and `data_mode = SYNTHETIC`.
+All 30 rows have `source_label = SYNTHETIC DATASET.` and `data_mode = SYNTHETIC`.
 
 Screenshot: `screenshots/04-stored-website-sessions.png`
 
@@ -152,7 +160,7 @@ Screenshot: `screenshots/08-refresh-runs-history.png`
 
 ### 4.4 Live handover smoke test
 
-`npm run smoke` against `npm start` on port 4000:
+`npm run smoke` against the local API:
 
 | Call | Status |
 |---|---|
@@ -264,11 +272,13 @@ Retry sequence after a database outage:
 ## 7. Limitations of this test report
 
 - Tests ran against PostgreSQL 18.4 locally, not CWS-managed infrastructure.
+- The local synthetic test route is team-selected; formal CWS or project-staff approval is not documented (AR-01 pending).
+- No permission response from the CWS account owner or project staff has been recorded (PV-01 pending).
 - No live GA4 request was made; GA4 failure modes (quota, auth expiry, property permissions) are untested.
 - No load, concurrency, or long-running scheduler tests.
 - The API is unauthenticated by design for local development.
 - Screenshots cover success, validation failures, and database-down; the operation-failure path is covered by an automated test only.
-- Durations vary by machine; quoted values are from the saved run on 2026-12-13.
+- Durations vary by machine; quoted values are from the saved run on 2026-12-16.
 
 ---
 

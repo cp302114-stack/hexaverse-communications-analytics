@@ -3,20 +3,37 @@
 /**
  * Only log safe, caller-provided fields. Keys that could carry connection
  * strings, passwords, tokens, or authorization headers are redacted even if a
- * caller accidentally passes them.
+ * caller accidentally passes them. Values registered as secrets and common
+ * credential shapes are also scrubbed from free-text messages.
  */
-const SENSITIVE_KEYS = ['password', 'databaseurl', 'database_url', 'token', 'secret', 'authorization', 'connectionstring'];
+const { redactText } = require('./redaction');
+
+const SENSITIVE_KEYS = [
+  'password',
+  'databaseurl',
+  'database_url',
+  'token',
+  'secret',
+  'authorization',
+  'connectionstring',
+  'clientsecret',
+  'refresh_token',
+  'apikey',
+];
 
 function sanitize(value) {
   if (Array.isArray(value)) return value.map(sanitize);
-  if (!value || typeof value !== 'object') return value;
+  if (!value || typeof value !== 'object') {
+    return typeof value === 'string' ? redactText(value) : value;
+  }
 
   const clean = {};
   for (const [key, item] of Object.entries(value)) {
-    if (SENSITIVE_KEYS.includes(key.toLowerCase())) {
+    const normalized = key.toLowerCase().replace(/[-\s]/g, '');
+    if (SENSITIVE_KEYS.includes(normalized)) {
       clean[key] = '[redacted]';
     } else if (item instanceof Error) {
-      clean[key] = { name: item.name, code: item.code, message: item.message };
+      clean[key] = { name: item.name, code: item.code, message: redactText(item.message) };
     } else {
       clean[key] = sanitize(item);
     }
@@ -29,7 +46,7 @@ function createLogger({ silent = false } = {}) {
     if (silent) return;
     const timestamp = new Date().toISOString();
     const suffix = meta ? ` ${JSON.stringify(sanitize(meta))}` : '';
-    const line = `[${timestamp}] ${level.toUpperCase()} ${message}${suffix}`;
+    const line = `[${timestamp}] ${level.toUpperCase()} ${redactText(message)}${suffix}`;
     if (level === 'error') console.error(line);
     else console.log(line);
   }

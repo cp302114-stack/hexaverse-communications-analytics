@@ -4,7 +4,7 @@
  * Handover smoke test against a running API (default http://127.0.0.1:4000).
  * Every response is printed exactly as returned, with its HTTP status.
  *
- * SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.
+ * Uses the local synthetic GA4-style dataset for development and testing.
  */
 
 const BASE_URL = process.env.API_BASE_URL || 'http://127.0.0.1:4000';
@@ -53,7 +53,6 @@ async function call(method, path, body, expectedStatus) {
 async function main() {
   console.log('CWS ASIP — Milestone 2 Task 2 handover smoke test');
   console.log(`API: ${BASE_URL}`);
-  console.log('SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.');
   console.log('GA4 live integration: PENDING AUTHORIZATION');
 
   await waitForApi();
@@ -79,7 +78,6 @@ async function main() {
 
   console.log('');
   console.log('Smoke test passed: success, repeatable upsert, read, and validation paths.');
-  console.log('SYNTHETIC DATA — NOT CONNECTED TO CWS PLATFORMS.');
 }
 
 main().catch((error) => {
