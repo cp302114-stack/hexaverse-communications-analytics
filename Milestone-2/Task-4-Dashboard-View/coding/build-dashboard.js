@@ -4,7 +4,23 @@ const register = require('./dashboard-key-information');
 const connectors = require('./dashboard-connectors');
 const sourceRefresh = require('./dashboard-source-refresh');
 const dataSafety = require('./dashboard-data-safety');
+const walkthrough = require('./dashboard-walkthrough');
 const { formatInt } = require('./preview-data');
+
+const WORKING_SCREEN_RULE_NOTES = {
+  'DS-01': 'Only aggregate daily session counts and campaign totals are shown; no donor or subscriber rows are requested, stored, or displayed.',
+  'DS-02': 'D1 GA4 sessions and D2 Flodesk open rate stay in separate panels; no combined cross-platform total is calculated or shown.',
+  'DS-03': 'Each panel shows its source, Automatic or Manual refresh type, last refreshed or uploaded time, and the November 2026 IST reporting period.',
+  'DS-04': 'SYNTHETIC DATASET. with LIVE GA4: PENDING AUTHORIZATION and SIMULATED with LIVE FLODESK: NOT CONNECTED appear on every panel; no live connection is claimed.',
+  'DS-05': 'The displayed Email Open Rate is a demonstration weighted aggregation; the simple-average comparison is disclosed and the official monthly method is pending CWS confirmation (Assumption A-04).',
+  'DS-06': 'Both panels cover the same November 2026 calendar month (30 of 30 days, 5 campaigns); missing data would be flagged rather than zero-filled.',
+  'DS-07': 'The daily line chart uses a zero-based y-axis and the campaign bars use a zero-based 0-100% x-axis; no dual axes, 3D, or truncated scale.',
+  'DS-08': 'Each chart is paired with an accessible data table containing the exact plotted values, so the screen can be read without colour or hover.',
+  'DS-09': 'Six deferred measures are listed with reasons and revisit conditions and carry no placeholder, zero, or sample values.',
+  'DS-10': 'This is a local-only prototype: no credentials or secrets are shown and no live platform call or production-readiness claim is made.',
+  'DS-11': 'Each panel states the measure definition in plain language and what the display must not imply.',
+  'DS-12': 'The Subtask 1 planning preview remains separately labelled INTENDED DISPLAY PLAN; this working screen is labelled WORKING DASHBOARD SCREEN with the same data labels.',
+};
 
 function escapeHtml(value) {
   return String(value)
@@ -129,8 +145,9 @@ function renderBarChart(emailOpenRate) {
       const y = (yCenter - barHeight / 2).toFixed(1);
       const labelY = (yCenter + 4).toFixed(1);
       const barWidth = Math.max(2, (campaign.computedOpenRatePct / 100) * plotWidth);
+      const shortName = campaign.campaignName.replace(/^\[SIMULATED\]\s*/, '');
       return (
-        `<text x="${margin.left - 12}" y="${labelY}" text-anchor="end" class="bar-label">${escapeHtml(campaign.campaignName)}</text>` +
+        `<text x="${margin.left - 12}" y="${labelY}" text-anchor="end" class="bar-label">${escapeHtml(shortName)}</text>` +
         `<rect x="${margin.left}" y="${y}" width="${barWidth.toFixed(1)}" height="${barHeight}" rx="3" class="bar-rect">` +
         `<title>${escapeHtml(campaign.campaignName)} · sent ${escapeHtml(campaign.sendDate)} · ${formatInt(campaign.emailsDelivered)} delivered · ${formatInt(campaign.uniqueOpens)} unique opens · ${escapeHtml(campaign.computedDisplay)}</title></rect>` +
         `<text x="${(margin.left + barWidth + 8).toFixed(1)}" y="${labelY}" class="bar-value">${escapeHtml(campaign.computedDisplay)}</text>`
@@ -157,10 +174,12 @@ function renderDailyTable(series) {
     )
     .join('');
   return `
+  <div class="table-scroll">
   <table class="data-table compact">
     <thead><tr><th>Reporting date</th><th class="num">Website Sessions</th></tr></thead>
     <tbody>${rows}</tbody>
-  </table>`;
+  </table>
+  </div>`;
 }
 
 function renderCampaignTable(campaigns) {
@@ -179,6 +198,7 @@ function renderCampaignTable(campaigns) {
     )
     .join('');
   return `
+  <div class="table-scroll">
   <table class="data-table">
     <thead>
       <tr>
@@ -187,7 +207,8 @@ function renderCampaignTable(campaigns) {
       </tr>
     </thead>
     <tbody>${rows}</tbody>
-  </table>`;
+  </table>
+  </div>`;
 }
 
 function renderDeferredTable(deferredMeasures) {
@@ -204,12 +225,14 @@ function renderDeferredTable(deferredMeasures) {
     )
     .join('');
   return `
+  <div class="table-scroll">
   <table class="data-table">
     <thead>
       <tr><th>Deferred measure</th><th>Source</th><th>Unit</th><th>Why it is not on this first dashboard</th><th>Revisit when</th></tr>
     </thead>
     <tbody>${rows}</tbody>
-  </table>`;
+  </table>
+  </div>`;
 }
 
 function renderSensitiveDataCheck(ds) {
@@ -241,10 +264,12 @@ function renderSensitiveDataCheck(ds) {
       </div>
       <p class="sensitive-confirmation"><strong>Confirmed:</strong> ${escapeHtml(ds.confirmation)}</p>
       <p class="sensitive-summary">${escapeHtml(ds.method)} Only the aggregate values, labels, and check results are recorded; no donor records are used or uploaded as evidence.</p>
+      <div class="table-scroll">
       <table class="data-table compact sensitive-table">
         <thead><tr><th>Display</th><th>Measure</th><th>Chart / display checked</th><th>Aggregate data reviewed</th><th>Result</th></tr></thead>
         <tbody>${chartRows}</tbody>
       </table>
+      </div>
       <div class="two-col sensitive-cols">
         <div>
           <h3>Sensitive-data protections applied</h3>
@@ -256,10 +281,70 @@ function renderSensitiveDataCheck(ds) {
           ])}
         </div>
         <div>
-          <h3>Changes made in this check</h3>
-          ${renderList(Array.isArray(ds.changesMade) ? ds.changesMade : [])}
+          <details class="review-record">
+            <summary>Sensitive-data review record and changes made</summary>
+            <h3>Changes made in this check</h3>
+            ${renderList(Array.isArray(ds.changesMade) ? ds.changesMade : [])}
+          </details>
         </div>
       </div>
+    </div>`;
+}
+
+function renderWalkthroughRecord(wt) {
+  const findings = Array.isArray(wt.findings) ? wt.findings : [];
+  const gaps = Array.isArray(wt.unresolvedGaps) ? wt.unresolvedGaps : [];
+  const flow = Array.isArray(wt.flow) ? wt.flow : [];
+  const findingRows = findings
+    .map(
+      (item) => `
+      <tr>
+        <td><strong>${escapeHtml(item.id)}</strong><span class="sub">${escapeHtml(item.severity)}</span></td>
+        <td>${escapeHtml(item.category)}</td>
+        <td>${escapeHtml(item.title)}<span class="sub">${escapeHtml(item.finding)}</span></td>
+        <td><span class="match-chip">${escapeHtml(item.status)}</span></td>
+        <td>${escapeHtml(item.fixApplied)}<span class="sub">Re-test: ${escapeHtml(item.reTestEvidence)}</span></td>
+      </tr>`,
+    )
+    .join('');
+  return `
+    <div class="sensitive-check walkthrough-record" data-task-ref="${escapeHtml(wt.taskRef)}" aria-label="${escapeHtml(wt.doneWhen)}">
+      <div class="sensitive-head">
+        <div>
+          <div class="card-kicker">Teammate walkthrough · ${escapeHtml(wt.taskRef)}</div>
+          <h3>Teammate walkthrough record — issues found and fixes applied</h3>
+        </div>
+        <div class="sensitive-badges">
+          <span class="sensitive-badge">WALKTHROUGH COMPLETE</span>
+          <span class="sensitive-badge alt">${findings.length} ISSUES RECORDED</span>
+          <span class="sensitive-badge alt">${wt.findingsFixed} FIXED · ${wt.findingsPartiallyFixed} PARTIAL</span>
+        </div>
+      </div>
+      <p class="sensitive-confirmation"><strong>Done when:</strong> ${escapeHtml(wt.doneWhen)}</p>
+      <p class="sensitive-summary"><strong>Reviewer:</strong> ${escapeHtml(wt.reviewer.roleLabel)}. ${escapeHtml(wt.reviewer.independence)} ${escapeHtml(wt.reviewer.environment)}</p>
+      <p class="sensitive-summary">Recorded ${wt.findingsRecorded} findings (${wt.findingCategories.confusingLabels} confusing labels, ${wt.findingCategories.displayProblems} display problems, ${wt.findingCategories.unresolvedGaps} unresolved gaps); after fixes, ${wt.flowStepsPassedAfterFixes}/${wt.flowStepsTotal} walkthrough tasks pass and ${wt.unresolvedGapCount} unresolved gaps remain listed below.</p>
+      <div class="two-col sensitive-cols">
+        <div>
+          <h3>Teammate flow after fixes (${wt.flowStepsPassedAfterFixes}/${wt.flowStepsTotal} pass)</h3>
+          <ul>${flow.map((step) => `<li><strong>${escapeHtml(step.task)}</strong> — ${escapeHtml(step.afterFixes)}</li>`).join('')}</ul>
+        </div>
+        <div>
+          <h3>Unresolved gaps recorded (${gaps.length})</h3>
+          <ul>${gaps
+            .map(
+              (gap) =>
+                `<li><strong>${escapeHtml(gap.id)} · ${escapeHtml(gap.topic)}</strong> (${escapeHtml(gap.status)}) — ${escapeHtml(gap.detail)}</li>`,
+            )
+            .join('')}</ul>
+        </div>
+      </div>
+      <div class="table-scroll">
+      <table class="data-table compact sensitive-table walkthrough-table">
+        <thead><tr><th>ID</th><th>Category</th><th>Issue recorded by teammate</th><th>Status after fixes</th><th>Fix applied and re-test evidence</th></tr></thead>
+        <tbody>${findingRows}</tbody>
+      </table>
+      </div>
+      <a class="back-top" href="#top">Back to top</a>
     </div>`;
 }
 
@@ -267,10 +352,10 @@ function renderSafetyRules(rules) {
   return rules
     .map(
       (rule) => `
-      <div class="safety-card">
+      <div class="safety-card" data-rule-id="${escapeHtml(rule.id)}">
         <div class="safety-head"><span class="id-chip">${escapeHtml(rule.id)}</span><strong>${escapeHtml(rule.topic)}</strong></div>
         <p>${escapeHtml(rule.rule)}</p>
-        <p class="safety-enforcement"><span>Enforced by:</span> ${escapeHtml(rule.enforcement)}</p>
+        <p class="safety-enforcement"><span>On this screen:</span> ${escapeHtml(WORKING_SCREEN_RULE_NOTES[rule.id] || rule.enforcement)}</p>
       </div>`,
     )
     .join('');
@@ -358,6 +443,7 @@ function buildDashboardHtml(data) {
   const sr1 = data.sourceRefresh.websiteSessions;
   const sr2 = data.sourceRefresh.emailOpenRate;
   const ds = data.dataSafety;
+  const wt = data.walkthrough || walkthrough.buildWalkthroughSummary();
   const bothConnected = c1.status === 'CONNECTED' && c2.status === 'CONNECTED';
   const connectionSummary = bothConnected
     ? 'Both outputs are connected to their local Task 2 / Task 3 APIs.'
@@ -368,12 +454,22 @@ function buildDashboardHtml(data) {
   const d1Facts = [
     ['Reporting period', `${data.reportingMonthLabel} (${data.reportingMonth}) · ${data.reportingMonthRule}`],
     ['Period completeness', ws.completeness],
-    ['Collection mode', 'Automatic refresh · Task 2 automatic source output'],
+    [
+      'Collection mode',
+      c1.usedFallback
+        ? 'Automatic refresh route · Task 2 automatic source output (currently using the labelled snapshot fallback; no automatic API refresh was available)'
+        : 'Automatic refresh · Task 2 automatic source output (connected to the local Task 2 API)',
+    ],
     ['Data connection', c1.badge],
     ['Origin used', c1.originUsed],
     ['Endpoint tried', c1.endpointTried],
     ['Connection checked', formatDateTime(c1.checkedAt)],
-    ['Last data refresh', `${formatDateTime(ws.generatedAt)} (latest refreshedAt / generated_at in the source used)`],
+    [
+      'Last data refresh',
+      c1.usedFallback
+        ? `${formatDateTime(ws.generatedAt)} (labelled snapshot; no automatic API refresh available)`
+        : `${formatDateTime(ws.generatedAt)} (latest refreshedAt from the Task 2 automatic refresh API)`,
+    ],
     ['Data label', `${ws.dataLabel} — synthetic GA4-style test source; not a live GA4 response`],
     ['Live connection', ws.liveStatusLabel],
     ['Definition', 'Total user visit sessions initiated on the CWS website across all acquisition channels; sessions are not users.'],
@@ -385,7 +481,7 @@ function buildDashboardHtml(data) {
   const d2Facts = [
     ['Reporting period', `${data.reportingMonthLabel} (${data.reportingMonth}) · ${data.reportingMonthRule}`],
     ['Period completeness', eo.completeness],
-    ['Collection mode', 'Manual upload · Task 3 manual CSV import route'],
+    ['Collection mode', 'Manual upload · Task 3 manual CSV import route (updated only by a validated operator upload)'],
     ['Data connection', c2.badge],
     ['Origin used', c2.originUsed],
     ['Endpoint tried', c2.endpointTried],
@@ -402,7 +498,7 @@ function buildDashboardHtml(data) {
     ]);
   }
   d2Facts.push(
-    ['Formula status', `${eo.formula} · ${eo.formulaStatus} (Assumption A-04)`],
+    ['Formula status', `${eo.formula} · Pending CWS confirmation (Assumption A-04); see the review status code below, which records that official CWS confirmation is still pending`],
     ['Data label', `${eo.dataLabel} — fictional aggregate sample only; not a live Flodesk response`],
     ['Live connection', eo.liveStatusLabel],
     ['Privacy boundary', 'Aggregate-only campaign rows; no subscriber names, email addresses, phone numbers, or individual-level records.'],
@@ -416,8 +512,20 @@ function buildDashboardHtml(data) {
     --amber:#8a5a12;--amber-soft:#fdf3e2;--amber-line:#ebc98d;
   }
   *{box-sizing:border-box}
+  html{scroll-padding-top:76px}
   body{margin:0;background:linear-gradient(180deg,#f4f1e8 0%,#f7f4ec 280px,#f7f4ec 100%);color:var(--ink);font-family:"Segoe UI",Calibri,Arial,sans-serif;font-size:15px;line-height:1.5}
+  .skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--green);color:#fff;padding:9px 14px;border-radius:0 0 8px 0;font-weight:700;font-size:13px}
+  .skip-link:focus{left:0}
   .page{max-width:1180px;margin:0 auto;padding:26px 28px 40px}
+  .onscreen-nav{position:sticky;top:0;z-index:30;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:rgba(247,244,236,.97);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 18px;box-shadow:0 2px 8px rgba(22,32,27,.06)}
+  .onscreen-nav .nav-label{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+  .onscreen-nav a{font-size:12px;font-weight:700;text-decoration:none;color:var(--green);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .onscreen-nav a:hover,.onscreen-nav a:focus{background:var(--green-soft);text-decoration:underline}
+  .table-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:14px}
+  .table-scroll .data-table{margin-top:0;min-width:640px}
+  .table-scroll .sensitive-table{min-width:680px}
+  .back-top{display:inline-block;font-size:11.5px;font-weight:700;color:var(--green);text-decoration:none;margin-top:12px}
+  .back-top:hover{text-decoration:underline}
   .topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:24px}
   .brand{display:flex;align-items:center;gap:12px}
   .brand-mark{width:42px;height:42px;border-radius:10px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
@@ -443,6 +551,7 @@ function buildDashboardHtml(data) {
   .refresh-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
   .refresh-btn{display:inline-block;background:#fff;color:var(--green);font-weight:800;text-decoration:none;border-radius:9px;padding:8px 14px;font-size:12.5px}
   .refresh-btn.secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+  .refresh-help{margin:8px 0 0;font-size:11.5px;color:#e3eee7;line-height:1.4}
   .card{background:var(--paper);border:1px solid #e6e9e4;border-radius:16px;padding:24px 26px;box-shadow:0 2px 6px rgba(22,32,27,.04);margin-bottom:22px}
   .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
   .card-kicker{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green-2);margin-bottom:4px}
@@ -487,7 +596,7 @@ function buildDashboardHtml(data) {
   .kpi{border-left:5px solid var(--gold);background:#fbfaf6;border-radius:12px;padding:18px 20px 16px}
   .kpi .kpi-label{font-size:11px;letter-spacing:.1em;font-weight:800;color:#8c6a2f;text-transform:uppercase;margin-bottom:6px}
   .kpi .kpi-value{font-family:Georgia,"Times New Roman",serif;font-size:56px;line-height:1;color:var(--ink);font-weight:600}
-  .kpi .kpi-unit{font-size:13px;color:var(--muted);margin:4px 0 12px}
+  .kpi .kpi-unit{font-size:13px;color:var(--muted);margin:4px 0 12px;overflow-wrap:anywhere;word-break:break-word}
   .kpi .kpi-caption{font-size:12.5px;color:#4c5a52}
   .kpi .kpi-formula{margin-top:12px;background:#eef2ee;border:1px solid #dbe3dc;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#26332c}
   .kpi .kpi-formula strong{color:var(--green)}
@@ -500,29 +609,41 @@ function buildDashboardHtml(data) {
   .fact dt{background:var(--green);color:#fff;font-weight:600;font-size:12px;padding:8px 11px;margin:0}
   .fact dd{margin:0;padding:8px 11px;font-size:12.5px;color:#27332d;word-break:break-word}
   .fact:nth-child(even) dt{background:var(--green-2)}
-  .chart-wrap{margin-top:16px;border:1px solid #e3e9e3;border-radius:12px;padding:12px 12px 6px;background:#fff}
+  .chart-wrap{margin-top:16px;border:1px solid #e3e9e3;border-radius:12px;padding:12px 12px 6px;background:#fff;overflow-x:auto;max-width:100%}
   .chart-wrap h4{margin:2px 6px 6px;font-size:14px;color:var(--ink)}
   .chart-type{margin:0 6px 8px;font-size:11.5px;font-weight:600;color:#5b6f63}
-  .chart-svg{width:100%;height:auto;display:block}
+  .chart-svg{width:100%;height:auto;display:block;min-width:0}
   .grid-line{stroke:#e4e9e4;stroke-width:1}
   .axis-base{stroke:#8fa096;stroke-width:1.4}
   .axis-tick{stroke:#8fa096;stroke-width:1}
-  .axis-label{font-size:14px;fill:#5e6b64}
-  .axis-title{font-size:13.5px;fill:#6b776f}
+  .axis-label{font-size:20px;fill:#4f5d55}
+  .axis-title{font-size:18px;fill:#5c6a62}
   .line-series{fill:none;stroke:var(--green);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
   .area-fill{fill:rgba(31,78,61,.08)}
   .dot{fill:var(--green);stroke:#fff;stroke-width:1.2}
   .dot.weekend{fill:#a97f34}
-  .point-annotation{font-size:14px;font-weight:700;fill:#7a5312}
+  .point-annotation{font-size:19px;font-weight:700;fill:#7a5312}
   .bar-rect{fill:var(--green)}
-  .bar-label{font-size:15px;fill:#2a372f}
-  .bar-value{font-size:15.5px;font-weight:800;fill:var(--green)}
+  .bar-label{font-size:20px;fill:#2a372f}
+  .bar-value{font-size:20px;font-weight:800;fill:var(--green)}
   .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:4px 8px 4px}
   .legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
   .legend .wk::before{background:var(--green)}
   .legend .we::before{background:#a97f34}
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+  .two-col>*{min-width:0}
+  .panel-grid>*{min-width:0}
+  .hero>*{min-width:0}
+  .connection-grid>*{min-width:0}
+  .safety-grid>*{min-width:0}
+  .card{min-width:0}
   .two-col h3{margin-bottom:6px}
+  .manual-guide{border-left:4px solid var(--gold);background:#fbf7ea;border-radius:8px;padding:11px 13px;font-size:12.5px;color:#5d4514;margin-top:14px}
+  .manual-guide strong{color:#5d4514}
+  .review-record{margin-top:8px;border:1px solid #dbe6de;border-radius:8px;padding:9px 12px;background:#fff}
+  .review-record summary{cursor:pointer;font-weight:700;font-size:12.5px;color:var(--green)}
+  .review-record h3{font-size:13px;margin:9px 0 4px}
+  .review-record li{font-size:12.5px;color:#33423a}
   ul{margin:6px 0 0;padding-left:20px}
   li{margin-bottom:5px}
   .note-box{border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:8px;padding:11px 13px;font-size:12.5px;color:#5d4514;margin-top:14px}
@@ -560,17 +681,37 @@ function buildDashboardHtml(data) {
   footer{margin-top:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:11.5px;border-top:1px solid #dbe2db;padding-top:14px}
   .disclaimer{margin-top:16px;background:#f1f5f1;border:1px dashed #c3d0c6;border-radius:10px;padding:11px 14px;font-size:12px;color:#405048}
   @media (max-width:900px){.hero,.panel-grid,.two-col,.safety-grid,.connection-grid{grid-template-columns:1fr}.fact,.connection-facts>div{grid-template-columns:1fr}.card-pills{justify-content:flex-start}}
+  @media (max-width:700px){
+    html{scroll-padding-top:118px}
+    .page{padding:16px 12px 28px}
+    h1{font-size:30px}
+    .card{padding:18px 14px}
+    .kpi .kpi-value{font-size:44px}
+    .source-refresh-grid{grid-template-columns:1fr}
+    .onscreen-nav{padding:7px 8px;gap:5px}
+    .onscreen-nav a{font-size:11px;padding:3px 8px}
+    .chart-svg{min-width:620px}
+    .table-scroll .data-table{min-width:620px}
+    .table-scroll .sensitive-table{min-width:620px}
+    .connection-card{padding:13px 12px}
+    .sensitive-check{padding:13px 12px}
+  }
   `;
 
   const d1ConnectionCard = renderConnectionCard(
     'D1',
     'Task 2 automatic refresh output → Website Sessions',
     c1,
-    'AUTOMATIC SOURCE',
+    'AUTOMATIC REFRESH',
     `${ws.dataLabel} · synthetic GA4-style test source`,
     ws.liveStatusLabel,
     [
-      ['Last data refresh', formatDateTime(ws.generatedAt)],
+      [
+        'Last data refresh',
+        c1.usedFallback
+          ? `${formatDateTime(ws.generatedAt)} (labelled snapshot; no automatic API refresh available)`
+          : formatDateTime(ws.generatedAt),
+      ],
       ['Stored records used', `${ws.totals.daysReported} daily rows for ${ws.totals.daysInMonth} of ${ws.totals.daysInMonth} November days`],
     ],
   );
@@ -578,7 +719,7 @@ function buildDashboardHtml(data) {
     'D2',
     'Task 3 manual import output → Email Open Rate',
     c2,
-    'MANUAL REFRESH',
+    'MANUAL UPLOAD',
     `${eo.dataLabel} · fictitious campaign sample only`,
     eo.liveStatusLabel,
     c2.usedFallback
@@ -595,11 +736,13 @@ function buildDashboardHtml(data) {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Milestone 2 · Task 4 · Subtask 3 — CWS Communications Analytics Dashboard (November 2026)</title>
+<title>Milestone 2 · Task 4 — CWS Communications Analytics Dashboard (November 2026)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f4e3d'/%3E%3Ctext x='32' y='44' font-size='38' font-family='Arial' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E" />
 <style>${css}</style>
 </head>
-<body>
-<div class="page">
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to dashboard content</a>
+<div class="page" id="main-content">
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark">H</div>
@@ -617,9 +760,19 @@ function buildDashboardHtml(data) {
     ])}</div>
   </header>
 
+  <nav class="onscreen-nav" aria-label="On this screen">
+    <span class="nav-label">On this screen:</span>
+    <a href="#display-d1">D1 Website Sessions</a>
+    <a href="#display-d2">D2 Email Open Rate</a>
+    <a href="#data-connections">Data connections</a>
+    <a href="#deferred-measures">Deferred measures</a>
+    <a href="#data-safety">Data safety</a>
+    <a href="#teammate-walkthrough">Teammate walkthrough</a>
+  </nav>
+
   <section class="hero">
     <div>
-      <div class="eyebrow">Milestone 2 · Task 4 · Subtask 3 — Show data source and refresh type</div>
+      <div class="eyebrow">Milestone 2 · Task 4 — Build the dashboard view</div>
       <h1>CWS Communications Analytics Dashboard — November 2026</h1>
       <p>This working dashboard screen is built around the two measures selected in Subtask 1: <strong>D1 Website Sessions</strong> (Google Analytics 4) and <strong>D2 Email Open Rate</strong> (Flodesk). Each measure title carries a clear <strong>Automatic</strong> or <strong>Manual</strong> refresh-type label, and each panel also shows its source, refresh route, and when the data was last refreshed or uploaded where available. Each panel reads the Task 2 automatic refresh output or Task 3 manual import output when its local API is available; when an output is not available it uses the labelled export snapshot or sample already in the project and says so on the screen.</p>
       <div class="note-box"><strong>WORKING SCREEN — LABELLED SYNTHETIC / SIMULATED DATA.</strong> D1 is <strong>SYNTHETIC DATASET.</strong> from the Task 2 synthetic GA4-style test route (<strong>LIVE GA4: PENDING AUTHORIZATION</strong>). D2 is <strong>SIMULATED</strong> from the Task 3 manual CSV sample (<strong>LIVE FLODESK: NOT CONNECTED</strong>). No figures are made up and no live platform connection or CWS approval is claimed.</div>
@@ -631,14 +784,15 @@ function buildDashboardHtml(data) {
       <p><strong>Refresh type:</strong> D1 <strong>Automatic</strong> · D2 <strong>Manual</strong> (manual upload). Every displayed measure carries a clear Automatic or Manual label beside its title, plus its source and last refresh/upload time.</p>
       <div class="conn-line"><strong>D1 connection:</strong> ${escapeHtml(c1.badge)}</div>
       <div class="conn-line"><strong>D2 connection:</strong> ${escapeHtml(c2.badge)}</div>
-      <div class="conn-line"><strong>D1 refresh type:</strong> ${escapeHtml(sr1.refreshTypeLabel)} (${escapeHtml(sr1.refreshTypeDetail)}) · last refreshed ${escapeHtml(sr1.lastRefreshLabel)}</div>
+      <div class="conn-line"><strong>D1 refresh type:</strong> ${escapeHtml(sr1.refreshTypeLabel)} (${escapeHtml(sr1.refreshTypeDetail)}) · last refreshed ${escapeHtml(sr1.lastRefreshLabel)}${c1.usedFallback ? ' (labelled snapshot; no automatic API refresh available)' : ' (from Task 2 automatic refresh API)'}</div>
       <div class="conn-line"><strong>D2 refresh type:</strong> ${escapeHtml(sr2.refreshTypeLabel)} (${escapeHtml(sr2.refreshTypeDetail)}) · last uploaded ${escapeHtml(sr2.lastRefreshLabel)}</div>
       <p style="margin-top:9px">${escapeHtml(connectionSummary)}</p>
       <p><strong>Screen rendered:</strong> ${escapeHtml(formatDateTime(data.generatedAt))}</p>
       <div class="refresh-row">
-        <a class="refresh-btn" id="refresh-dashboard" href="/dashboard">Refresh data</a>
-        <a class="refresh-btn secondary" href="/api/dashboard">View JSON output</a>
+        <a class="refresh-btn" id="refresh-dashboard" href="/dashboard" title="Re-reads local outputs and reloads this screen; does not upload manual data">Reload screen</a>
+        <a class="refresh-btn secondary" href="/api/dashboard" target="_blank" rel="noopener">Open JSON output in new tab</a>
       </div>
+      <p class="refresh-help"><strong>Reload screen</strong> re-reads the local Task 2 / Task 3 outputs and reloads this page. It does not upload manual data for D2.</p>
     </aside>
   </section>
 
@@ -734,6 +888,7 @@ function buildDashboardHtml(data) {
     <h3 style="margin-top:20px">Accessible text alternative — daily Website Sessions (${escapeHtml(ws.completeness)})</h3>
     ${renderDailyTable(ws.series)}
     <p class="table-caption">Values plotted in the line chart above. Label: ${escapeHtml(ws.dataLabel)} · Source: Google Analytics 4 (GA4) synthetic test source · ${escapeHtml(ws.liveStatusLabel)} · Connection: ${escapeHtml(c1.badge)}.</p>
+    <a class="back-top" href="#top">Back to top</a>
   </section>
 
   <section class="card" id="display-d2" data-display-id="D2" data-refresh-type="manual">
@@ -755,13 +910,16 @@ function buildDashboardHtml(data) {
         { tone: c2.status === 'CONNECTED' ? 'dark' : 'gold', label: c2.badge },
       ])}</div>
     </div>
+    <div class="manual-guide" id="manual-update-guide">
+      <strong>How manual data (D2) updates:</strong> D2 is manual-upload data. Updates arrive only when an operator uploads a validated Flodesk campaign performance CSV through the Task 3 manual import console or API (<code>POST /api/manual-imports/flodesk-email-open-rate</code>). This dashboard does not pull from Flodesk automatically, and <strong>Reload screen</strong> only re-reads the stored Task 3 output — it does not upload or change manual data.${c2.usedFallback ? ' No manual import batch is connected right now, so the labelled Task 3 simulated sample is shown.' : ` Connected batch: ${escapeHtml((c2.batch && c2.batch.batchId) || '—')}.`}
+    </div>
 
     <div class="panel-grid">
       <div>
         <div class="kpi">
           <div class="kpi-label">Email Open Rate — monthly headline (demonstration aggregation)</div>
           <div class="kpi-value">${escapeHtml(eo.totals.weightedOpenRateDisplay)}</div>
-          <div class="kpi-unit">${escapeHtml(eo.totals.uniqueOpens.toLocaleString('en-US'))} unique opens ÷ ${escapeHtml(eo.totals.emailsDelivered.toLocaleString('en-US'))} emails delivered × 100 · ${escapeHtml(eo.formulaStatus)}</div>
+          <div class="kpi-unit">${escapeHtml(eo.totals.uniqueOpens.toLocaleString('en-US'))} unique opens ÷ ${escapeHtml(eo.totals.emailsDelivered.toLocaleString('en-US'))} emails delivered × 100 · Official monthly aggregation pending CWS confirmation (Assumption A-04) · Review status code: ${escapeHtml(eo.formulaStatus)}</div>
           <div class="kpi-caption">${escapeHtml(eo.reportingMonthLabel)} · ${eo.totals.campaigns} campaigns · ${escapeHtml(eo.completeness)} · ${escapeHtml(eo.dataLabel)}</div>
           <div class="kpi-formula"><strong>Demonstration formula:</strong> ${escapeHtml(eo.formula)} · Official monthly aggregation method pending CWS confirmation (Assumption A-04). A simple average of campaign rates would be <strong>${escapeHtml(eo.totals.simpleAverageReportedDisplay)}</strong> (${eo.totals.aggregationDeltaPctPoints >= 0 ? '+' : ''}${eo.totals.aggregationDeltaPctPoints} pp vs displayed).<br /><strong>Total delivered:</strong> ${escapeHtml(eo.totals.emailsDelivered.toLocaleString('en-US'))} · <strong>Total unique opens:</strong> ${escapeHtml(eo.totals.uniqueOpens.toLocaleString('en-US'))}</div>
         </div>
@@ -805,6 +963,7 @@ function buildDashboardHtml(data) {
     ${renderCampaignTable(eo.campaigns)}
     <div class="warn-box"><strong>Remaining limitation:</strong> the ${escapeHtml(eo.totals.weightedOpenRateDisplay)} headline is a demonstration weighted aggregation pending CWS confirmation of the official monthly method (Task 3 Subtask 1, Assumption A-04). The simple average of the five campaign reported rates is ${escapeHtml(eo.totals.simpleAverageReportedDisplay)}. Campaigns are fictional simulated aggregates; they are not real CWS Flodesk data.</div>
     <p class="table-caption">Label: ${escapeHtml(eo.dataLabel)} · Source: Flodesk campaign performance CSV (manual upload) · ${escapeHtml(eo.liveStatusLabel)} · Connection: ${escapeHtml(c2.badge)}.</p>
+    <a class="back-top" href="#top">Back to top</a>
   </section>
 
   <section class="card" id="deferred-measures">
@@ -816,6 +975,7 @@ function buildDashboardHtml(data) {
       </div>
     </div>
     ${renderDeferredTable(register.DEFERRED_MEASURES)}
+    <a class="back-top" href="#top">Back to top</a>
   </section>
 
   <section class="card" id="data-safety">
@@ -828,13 +988,25 @@ function buildDashboardHtml(data) {
     </div>
     ${renderSensitiveDataCheck(ds)}
     <div class="safety-grid">${renderSafetyRules(register.DATA_SAFETY_RULES)}</div>
+    <a class="back-top" href="#top">Back to top</a>
   </section>
 
-  <div class="disclaimer"><strong>${escapeHtml(ws.dataLabel)} / ${escapeHtml(eo.dataLabel)}.</strong> ${escapeHtml(ws.disclaimer)} ${escapeHtml(eo.disclaimer)} ${escapeHtml(ws.liveStatusLabel)}. ${escapeHtml(eo.liveStatusLabel)}. This working screen is part of the Milestone 2 Task 4 Subtask 3 deliverable and is rendered from local data outputs only. D1 source/refresh: ${escapeHtml(sr1.sourcePlatform)} · ${escapeHtml(sr1.refreshTypeLabel)} (${escapeHtml(sr1.refreshModeDisplay)}) · last refreshed ${escapeHtml(sr1.lastRefreshLabel)}. D2 source/refresh: ${escapeHtml(sr2.sourcePlatform)} · ${escapeHtml(sr2.refreshTypeLabel)} (${escapeHtml(sr2.refreshModeDisplay)}) · last uploaded ${escapeHtml(sr2.lastRefreshLabel)}.</div>
+  <section class="card" id="teammate-walkthrough">
+    <div class="card-head">
+      <div>
+        <div class="card-kicker">Subtask 5 · Test the dashboard with a teammate · ${escapeHtml(wt.taskRef)}</div>
+        <h2>Teammate walkthrough — confusing labels, display problems, and unresolved gaps</h2>
+        <p class="section-intro">A teammate who did not build this view followed the dashboard flow, recorded issues, and re-tested the fixes. The findings below are shown so the review record stays visible beside the screen it describes.</p>
+      </div>
+    </div>
+    ${renderWalkthroughRecord(wt)}
+  </section>
+
+  <div class="disclaimer"><strong>${escapeHtml(ws.dataLabel)} / ${escapeHtml(eo.dataLabel)}.</strong> ${escapeHtml(ws.disclaimer)} ${escapeHtml(eo.disclaimer)} ${escapeHtml(ws.liveStatusLabel)}. ${escapeHtml(eo.liveStatusLabel)}. This working screen is part of the Milestone 2 Task 4 deliverable (Subtask 2 screen TS2557, Subtask 3 source and refresh labels TS2558, Subtask 4 sensitive-data check TS2559, Subtask 5 teammate walkthrough TS2560) and is rendered from local data outputs only. D1 source/refresh: ${escapeHtml(sr1.sourcePlatform)} · ${escapeHtml(sr1.refreshTypeLabel)} (${escapeHtml(sr1.refreshModeDisplay)}) · last refreshed ${escapeHtml(sr1.lastRefreshLabel)}. D2 source/refresh: ${escapeHtml(sr2.sourcePlatform)} · ${escapeHtml(sr2.refreshTypeLabel)} (${escapeHtml(sr2.refreshModeDisplay)}) · last uploaded ${escapeHtml(sr2.lastRefreshLabel)}.</div>
 
   <footer>
-    <span>Hexaverse · Centre for Wildlife Studies · ${escapeHtml(register.MILESTONE)} Task 4 Subtask 3 — source and refresh labels · Subtask 4 — sensitive-data check (${escapeHtml(ds.taskRef)})</span>
-    <span>Screen task ref ${escapeHtml(connectors.SCREEN_TASK_REF)} · Source/refresh task ref ${escapeHtml(sourceRefresh.SOURCE_REFRESH_TASK_REF)} · Data-safety task ref ${escapeHtml(dataSafety.DATA_SAFETY_TASK_REF)} · ${escapeHtml(connectors.SCREEN_RUBRIC)}</span>
+    <span>Hexaverse · Centre for Wildlife Studies · ${escapeHtml(register.MILESTONE)} Task 4 — build the dashboard view · Subtask 4 sensitive-data check (${escapeHtml(ds.taskRef)}) · Subtask 5 teammate walkthrough (${escapeHtml(wt.taskRef)})</span>
+    <span>Screen task ref ${escapeHtml(connectors.SCREEN_TASK_REF)} · Source/refresh task ref ${escapeHtml(sourceRefresh.SOURCE_REFRESH_TASK_REF)} · Data-safety task ref ${escapeHtml(dataSafety.DATA_SAFETY_TASK_REF)} · Walkthrough task ref ${escapeHtml(wt.taskRef)} · ${escapeHtml(connectors.SCREEN_RUBRIC)}</span>
   </footer>
 </div>
 <script>
@@ -843,7 +1015,7 @@ function buildDashboardHtml(data) {
   if (!button) return;
   button.addEventListener('click', function (event) {
     event.preventDefault();
-    button.textContent = 'Refreshing…';
+    button.textContent = 'Reloading…';
     fetch('/api/dashboard', { cache: 'no-store' })
       .then(function () { window.location.reload(); })
       .catch(function () { window.location.reload(); });

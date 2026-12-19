@@ -2,7 +2,7 @@ CWS ASIP — Milestone 2 Task 4 Subtask 4 — Sensitive Data Check Evidence
 Task reference: TS2559 — Subtask 4: Check and protect sensitive data
 Rubric: Dashboard and data safety (20)
 Reporting month: 2026-11 (November 2026, IST)
-Reviewed at: 2026-12-19T19:10:19.793Z
+Reviewed at: 2026-12-19T19:34:08.317Z
 Done when: The team has checked every chart and confirmed that donor personal data is not displayed.
 
 Labels preserved: SYNTHETIC DATASET. / SIMULATED / LIVE GA4: PENDING AUTHORIZATION / LIVE FLODESK: NOT CONNECTED
@@ -18,8 +18,8 @@ Aggregate CSV input review:
 - emailOpenRate: flodesk-email-open-rate-2026-11-SIMULATED.csv | rows 5 | exact aggregate contract true | forbidden personal-data fields 0 | email-like hits 0 | phone-like hits 0
 
 Saved output review:
-- HTML: public/dashboard.html | bytes 67867 | chart SVGs 2 | daily table rows 30 | campaign ids 5 | email-like hits 0 | phone-like hits 0 | confirmation visible true
-- JSON: public/dashboard-data.json | bytes 11428 | D1 series rows 30 | D2 campaigns 5 | forbidden fields 0 | email-like hits 0 | phone-like hits 0
+- HTML: public/dashboard.html | bytes 87786 | chart SVGs 2 | daily table rows 30 | campaign ids 5 | email-like hits 0 | phone-like hits 0 | confirmation visible true
+- JSON: public/dashboard-data.json | bytes 31126 | D1 series rows 30 | D2 campaigns 5 | forbidden fields 0 | email-like hits 0 | phone-like hits 0
 
 In-memory negative controls:
 - Forbidden header probe rejected: true (2 of 2) | email-shaped probe detected: true | phone-shaped probe detected: true | persisted: false
@@ -37,9 +37,9 @@ PASS  DS-AUDIT-04  All chart values are aggregate measures only: daily session t
 PASS  DS-AUDIT-05  CSV chart inputs contain no email-like or phone-like personal-data patterns
       Detail: D1 pattern hits 0 · D2 pattern hits 0
 PASS  DS-AUDIT-06  Rendered dashboard HTML contains no email-like or phone-like personal-data patterns
-      Detail: 67867 bytes · chart SVGs 2 · daily table rows 30 · campaign ids 5
+      Detail: 87786 bytes · chart SVGs 2 · daily table rows 30 · campaign ids 5
 PASS  DS-AUDIT-07  Dashboard JSON output contains no email-like, phone-like, or donor/subscriber personal-data fields or values
-      Detail: 11428 bytes · forbidden fields 0 · pattern hits 0
+      Detail: 31126 bytes · forbidden fields 0 · pattern hits 0
 PASS  DS-AUDIT-08  Dashboard JSON exposes only aggregate D1 series fields and D2 campaign fields for chart values
       Detail: D1 series keys: date, day, sessions, isWeekend · D2 campaign keys: campaignId, campaignName, sendDate, reportingMonth, emailsDelivered, uniqueOpens, reportedOpenRatePct, reportedDisplay, computedOpenRatePct, computedDisplay, differencePctPoints, matchesInput, dataLabel
 PASS  DS-AUDIT-09  Dashboard screen visibly confirms donor personal data is not displayed and all chart values are aggregate measures

@@ -4,6 +4,7 @@ const register = require('./dashboard-key-information');
 const previewData = require('./preview-data');
 const sourceRefresh = require('./dashboard-source-refresh');
 const dataSafety = require('./dashboard-data-safety');
+const walkthrough = require('./dashboard-walkthrough');
 
 const SCREEN_TASK_REF = 'TS2557';
 const SCREEN_SUBTASK_NAME = 'Subtask 2: Build the dashboard screen';
@@ -415,12 +416,15 @@ async function buildDashboardData(options = {}) {
     view: 'FIRST_DASHBOARD_VIEW',
     viewTitle: register.DASHBOARD_VIEW_TITLE,
     taskRef: SCREEN_TASK_REF,
+    taskName: register.TASK_NAME,
     sourceRefreshTaskRef: sourceRefresh.SOURCE_REFRESH_TASK_REF,
     dataSafetyTaskRef: dataSafety.DATA_SAFETY_TASK_REF,
+    walkthroughTaskRef: walkthrough.WALKTHROUGH_TASK_REF,
     rubric: SCREEN_RUBRIC,
     subtaskName: SCREEN_SUBTASK_NAME,
     sourceRefreshSubtaskName: sourceRefresh.SOURCE_REFRESH_SUBTASK_NAME,
     dataSafetySubtaskName: dataSafety.DATA_SAFETY_SUBTASK_NAME,
+    walkthroughSubtaskName: walkthrough.WALKTHROUGH_SUBTASK_NAME,
     reportingMonth,
     reportingMonthLabel: REPORTING_MONTH_LABEL,
     reportingMonthRule: REPORTING_MONTH_RULE,
@@ -443,6 +447,20 @@ async function buildDashboardData(options = {}) {
       websiteSessions: d1.model,
       emailOpenRate: d2.model,
     }),
+    walkthrough: walkthrough.buildWalkthroughSummary(),
+    deferredMeasures: register.DEFERRED_MEASURES.map((measure) => ({
+      measureName: measure.measureName,
+      sourcePlatform: measure.sourcePlatform,
+      unit: measure.unit,
+      supportingOnly: Boolean(measure.supportingOnly),
+      reasonDeferred: measure.reasonDeferred,
+      revisitWhen: measure.revisitWhen,
+    })),
+    dataSafetyRules: register.DATA_SAFETY_RULES.map((rule) => ({
+      id: rule.id,
+      topic: rule.topic,
+      rule: rule.rule,
+    })),
   };
 }
 

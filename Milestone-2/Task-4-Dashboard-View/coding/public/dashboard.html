@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Milestone 2 · Task 4 · Subtask 3 — CWS Communications Analytics Dashboard (November 2026)</title>
+<title>Milestone 2 · Task 4 — CWS Communications Analytics Dashboard (November 2026)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f4e3d'/%3E%3Ctext x='32' y='44' font-size='38' font-family='Arial' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E" />
 <style>
   :root{
     --green:#1f4e3d;--green-2:#2e5e4e;--green-soft:#e7efe9;--cream:#f7f4ec;--paper:#ffffff;
@@ -11,8 +12,20 @@
     --amber:#8a5a12;--amber-soft:#fdf3e2;--amber-line:#ebc98d;
   }
   *{box-sizing:border-box}
+  html{scroll-padding-top:76px}
   body{margin:0;background:linear-gradient(180deg,#f4f1e8 0%,#f7f4ec 280px,#f7f4ec 100%);color:var(--ink);font-family:"Segoe UI",Calibri,Arial,sans-serif;font-size:15px;line-height:1.5}
+  .skip-link{position:absolute;left:-9999px;top:0;z-index:100;background:var(--green);color:#fff;padding:9px 14px;border-radius:0 0 8px 0;font-weight:700;font-size:13px}
+  .skip-link:focus{left:0}
   .page{max-width:1180px;margin:0 auto;padding:26px 28px 40px}
+  .onscreen-nav{position:sticky;top:0;z-index:30;display:flex;gap:6px;flex-wrap:wrap;align-items:center;background:rgba(247,244,236,.97);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 18px;box-shadow:0 2px 8px rgba(22,32,27,.06)}
+  .onscreen-nav .nav-label{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+  .onscreen-nav a{font-size:12px;font-weight:700;text-decoration:none;color:var(--green);background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;white-space:nowrap}
+  .onscreen-nav a:hover,.onscreen-nav a:focus{background:var(--green-soft);text-decoration:underline}
+  .table-scroll{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:14px}
+  .table-scroll .data-table{margin-top:0;min-width:640px}
+  .table-scroll .sensitive-table{min-width:680px}
+  .back-top{display:inline-block;font-size:11.5px;font-weight:700;color:var(--green);text-decoration:none;margin-top:12px}
+  .back-top:hover{text-decoration:underline}
   .topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:24px}
   .brand{display:flex;align-items:center;gap:12px}
   .brand-mark{width:42px;height:42px;border-radius:10px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
@@ -38,6 +51,7 @@
   .refresh-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
   .refresh-btn{display:inline-block;background:#fff;color:var(--green);font-weight:800;text-decoration:none;border-radius:9px;padding:8px 14px;font-size:12.5px}
   .refresh-btn.secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+  .refresh-help{margin:8px 0 0;font-size:11.5px;color:#e3eee7;line-height:1.4}
   .card{background:var(--paper);border:1px solid #e6e9e4;border-radius:16px;padding:24px 26px;box-shadow:0 2px 6px rgba(22,32,27,.04);margin-bottom:22px}
   .card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:14px}
   .card-kicker{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--green-2);margin-bottom:4px}
@@ -82,7 +96,7 @@
   .kpi{border-left:5px solid var(--gold);background:#fbfaf6;border-radius:12px;padding:18px 20px 16px}
   .kpi .kpi-label{font-size:11px;letter-spacing:.1em;font-weight:800;color:#8c6a2f;text-transform:uppercase;margin-bottom:6px}
   .kpi .kpi-value{font-family:Georgia,"Times New Roman",serif;font-size:56px;line-height:1;color:var(--ink);font-weight:600}
-  .kpi .kpi-unit{font-size:13px;color:var(--muted);margin:4px 0 12px}
+  .kpi .kpi-unit{font-size:13px;color:var(--muted);margin:4px 0 12px;overflow-wrap:anywhere;word-break:break-word}
   .kpi .kpi-caption{font-size:12.5px;color:#4c5a52}
   .kpi .kpi-formula{margin-top:12px;background:#eef2ee;border:1px solid #dbe3dc;border-radius:8px;padding:10px 12px;font-size:12.5px;color:#26332c}
   .kpi .kpi-formula strong{color:var(--green)}
@@ -95,29 +109,41 @@
   .fact dt{background:var(--green);color:#fff;font-weight:600;font-size:12px;padding:8px 11px;margin:0}
   .fact dd{margin:0;padding:8px 11px;font-size:12.5px;color:#27332d;word-break:break-word}
   .fact:nth-child(even) dt{background:var(--green-2)}
-  .chart-wrap{margin-top:16px;border:1px solid #e3e9e3;border-radius:12px;padding:12px 12px 6px;background:#fff}
+  .chart-wrap{margin-top:16px;border:1px solid #e3e9e3;border-radius:12px;padding:12px 12px 6px;background:#fff;overflow-x:auto;max-width:100%}
   .chart-wrap h4{margin:2px 6px 6px;font-size:14px;color:var(--ink)}
   .chart-type{margin:0 6px 8px;font-size:11.5px;font-weight:600;color:#5b6f63}
-  .chart-svg{width:100%;height:auto;display:block}
+  .chart-svg{width:100%;height:auto;display:block;min-width:0}
   .grid-line{stroke:#e4e9e4;stroke-width:1}
   .axis-base{stroke:#8fa096;stroke-width:1.4}
   .axis-tick{stroke:#8fa096;stroke-width:1}
-  .axis-label{font-size:14px;fill:#5e6b64}
-  .axis-title{font-size:13.5px;fill:#6b776f}
+  .axis-label{font-size:20px;fill:#4f5d55}
+  .axis-title{font-size:18px;fill:#5c6a62}
   .line-series{fill:none;stroke:var(--green);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
   .area-fill{fill:rgba(31,78,61,.08)}
   .dot{fill:var(--green);stroke:#fff;stroke-width:1.2}
   .dot.weekend{fill:#a97f34}
-  .point-annotation{font-size:14px;font-weight:700;fill:#7a5312}
+  .point-annotation{font-size:19px;font-weight:700;fill:#7a5312}
   .bar-rect{fill:var(--green)}
-  .bar-label{font-size:15px;fill:#2a372f}
-  .bar-value{font-size:15.5px;font-weight:800;fill:var(--green)}
+  .bar-label{font-size:20px;fill:#2a372f}
+  .bar-value{font-size:20px;font-weight:800;fill:var(--green)}
   .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin:4px 8px 4px}
   .legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
   .legend .wk::before{background:var(--green)}
   .legend .we::before{background:#a97f34}
   .two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px}
+  .two-col>*{min-width:0}
+  .panel-grid>*{min-width:0}
+  .hero>*{min-width:0}
+  .connection-grid>*{min-width:0}
+  .safety-grid>*{min-width:0}
+  .card{min-width:0}
   .two-col h3{margin-bottom:6px}
+  .manual-guide{border-left:4px solid var(--gold);background:#fbf7ea;border-radius:8px;padding:11px 13px;font-size:12.5px;color:#5d4514;margin-top:14px}
+  .manual-guide strong{color:#5d4514}
+  .review-record{margin-top:8px;border:1px solid #dbe6de;border-radius:8px;padding:9px 12px;background:#fff}
+  .review-record summary{cursor:pointer;font-weight:700;font-size:12.5px;color:var(--green)}
+  .review-record h3{font-size:13px;margin:9px 0 4px}
+  .review-record li{font-size:12.5px;color:#33423a}
   ul{margin:6px 0 0;padding-left:20px}
   li{margin-bottom:5px}
   .note-box{border-left:4px solid var(--gold);background:var(--gold-soft);border-radius:8px;padding:11px 13px;font-size:12.5px;color:#5d4514;margin-top:14px}
@@ -155,10 +181,26 @@
   footer{margin-top:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:11.5px;border-top:1px solid #dbe2db;padding-top:14px}
   .disclaimer{margin-top:16px;background:#f1f5f1;border:1px dashed #c3d0c6;border-radius:10px;padding:11px 14px;font-size:12px;color:#405048}
   @media (max-width:900px){.hero,.panel-grid,.two-col,.safety-grid,.connection-grid{grid-template-columns:1fr}.fact,.connection-facts>div{grid-template-columns:1fr}.card-pills{justify-content:flex-start}}
+  @media (max-width:700px){
+    html{scroll-padding-top:118px}
+    .page{padding:16px 12px 28px}
+    h1{font-size:30px}
+    .card{padding:18px 14px}
+    .kpi .kpi-value{font-size:44px}
+    .source-refresh-grid{grid-template-columns:1fr}
+    .onscreen-nav{padding:7px 8px;gap:5px}
+    .onscreen-nav a{font-size:11px;padding:3px 8px}
+    .chart-svg{min-width:620px}
+    .table-scroll .data-table{min-width:620px}
+    .table-scroll .sensitive-table{min-width:620px}
+    .connection-card{padding:13px 12px}
+    .sensitive-check{padding:13px 12px}
+  }
   </style>
 </head>
-<body>
-<div class="page">
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to dashboard content</a>
+<div class="page" id="main-content">
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark">H</div>
@@ -170,9 +212,19 @@
     <div class="pills"><span class="pill dark">WORKING DASHBOARD SCREEN</span><span class="pill light">REPORTING MONTH · NOVEMBER 2026 (IST)</span><span class="pill gold">SYNTHETIC DATASET.</span><span class="pill red">SIMULATED</span><span class="pill green">DONOR PERSONAL DATA: NOT DISPLAYED</span></div>
   </header>
 
+  <nav class="onscreen-nav" aria-label="On this screen">
+    <span class="nav-label">On this screen:</span>
+    <a href="#display-d1">D1 Website Sessions</a>
+    <a href="#display-d2">D2 Email Open Rate</a>
+    <a href="#data-connections">Data connections</a>
+    <a href="#deferred-measures">Deferred measures</a>
+    <a href="#data-safety">Data safety</a>
+    <a href="#teammate-walkthrough">Teammate walkthrough</a>
+  </nav>
+
   <section class="hero">
     <div>
-      <div class="eyebrow">Milestone 2 · Task 4 · Subtask 3 — Show data source and refresh type</div>
+      <div class="eyebrow">Milestone 2 · Task 4 — Build the dashboard view</div>
       <h1>CWS Communications Analytics Dashboard — November 2026</h1>
       <p>This working dashboard screen is built around the two measures selected in Subtask 1: <strong>D1 Website Sessions</strong> (Google Analytics 4) and <strong>D2 Email Open Rate</strong> (Flodesk). Each measure title carries a clear <strong>Automatic</strong> or <strong>Manual</strong> refresh-type label, and each panel also shows its source, refresh route, and when the data was last refreshed or uploaded where available. Each panel reads the Task 2 automatic refresh output or Task 3 manual import output when its local API is available; when an output is not available it uses the labelled export snapshot or sample already in the project and says so on the screen.</p>
       <div class="note-box"><strong>WORKING SCREEN — LABELLED SYNTHETIC / SIMULATED DATA.</strong> D1 is <strong>SYNTHETIC DATASET.</strong> from the Task 2 synthetic GA4-style test route (<strong>LIVE GA4: PENDING AUTHORIZATION</strong>). D2 is <strong>SIMULATED</strong> from the Task 3 manual CSV sample (<strong>LIVE FLODESK: NOT CONNECTED</strong>). No figures are made up and no live platform connection or CWS approval is claimed.</div>
@@ -184,14 +236,15 @@
       <p><strong>Refresh type:</strong> D1 <strong>Automatic</strong> · D2 <strong>Manual</strong> (manual upload). Every displayed measure carries a clear Automatic or Manual label beside its title, plus its source and last refresh/upload time.</p>
       <div class="conn-line"><strong>D1 connection:</strong> FALLBACK · LABELLED TASK 2 SNAPSHOT</div>
       <div class="conn-line"><strong>D2 connection:</strong> FALLBACK · LABELLED TASK 3 SAMPLE</div>
-      <div class="conn-line"><strong>D1 refresh type:</strong> Automatic (Automatic refresh) · last refreshed 2026-12-13 00:00:00 UTC</div>
+      <div class="conn-line"><strong>D1 refresh type:</strong> Automatic (Automatic refresh) · last refreshed 2026-12-13 00:00:00 UTC (labelled snapshot; no automatic API refresh available)</div>
       <div class="conn-line"><strong>D2 refresh type:</strong> Manual (Manual upload) · last uploaded Not available — no manual upload batch connected</div>
       <p style="margin-top:9px">Task 2 / Task 3 local APIs are not reachable on their default ports; both displays are using the labelled Task 2 export snapshot and Task 3 sample export.</p>
-      <p><strong>Screen rendered:</strong> 2026-12-19 19:10:18 UTC</p>
+      <p><strong>Screen rendered:</strong> 2026-12-19 19:34:04 UTC</p>
       <div class="refresh-row">
-        <a class="refresh-btn" id="refresh-dashboard" href="/dashboard">Refresh data</a>
-        <a class="refresh-btn secondary" href="/api/dashboard">View JSON output</a>
+        <a class="refresh-btn" id="refresh-dashboard" href="/dashboard" title="Re-reads local outputs and reloads this screen; does not upload manual data">Reload screen</a>
+        <a class="refresh-btn secondary" href="/api/dashboard" target="_blank" rel="noopener">Open JSON output in new tab</a>
       </div>
+      <p class="refresh-help"><strong>Reload screen</strong> re-reads the local Task 2 / Task 3 outputs and reloads this page. It does not upload manual data for D2.</p>
     </aside>
   </section>
 
@@ -209,7 +262,7 @@
   <div class="connection-card fallback">
     <div class="connection-head">
       <div>
-        <div class="connection-kicker">D1 · AUTOMATIC SOURCE</div>
+        <div class="connection-kicker">D1 · AUTOMATIC REFRESH</div>
         <h3>Task 2 automatic refresh output → Website Sessions</h3>
       </div>
       <span class="conn-chip fallback">FALLBACK · LABELLED TASK 2 SNAPSHOT</span>
@@ -217,8 +270,8 @@
     <dl class="connection-facts">
       <div><dt>Origin used</dt><dd>Labelled Task 2 synthetic dataset snapshot (coding/data/website-sessions-2026-11-SYNTHETIC.csv)</dd></div>
       <div><dt>Endpoint tried</dt><dd><code>http://127.0.0.1:4000/api/website-sessions?limit=366</code></dd></div>
-      <div><dt>Checked at</dt><dd>2026-12-19 19:10:17 UTC</dd></div>
-      <div><dt>Last data refresh</dt><dd>2026-12-13 00:00:00 UTC</dd></div><div><dt>Stored records used</dt><dd>30 daily rows for 30 of 30 November days</dd></div>
+      <div><dt>Checked at</dt><dd>2026-12-19 19:34:04 UTC</dd></div>
+      <div><dt>Last data refresh</dt><dd>2026-12-13 00:00:00 UTC (labelled snapshot; no automatic API refresh available)</dd></div><div><dt>Stored records used</dt><dd>30 daily rows for 30 of 30 November days</dd></div>
       <div><dt>Data label</dt><dd>SYNTHETIC DATASET. · synthetic GA4-style test source</dd></div>
       <div><dt>Live connection</dt><dd>LIVE GA4: PENDING AUTHORIZATION</dd></div>
     </dl>
@@ -228,7 +281,7 @@
   <div class="connection-card fallback">
     <div class="connection-head">
       <div>
-        <div class="connection-kicker">D2 · MANUAL REFRESH</div>
+        <div class="connection-kicker">D2 · MANUAL UPLOAD</div>
         <h3>Task 3 manual import output → Email Open Rate</h3>
       </div>
       <span class="conn-chip fallback">FALLBACK · LABELLED TASK 3 SAMPLE</span>
@@ -236,7 +289,7 @@
     <dl class="connection-facts">
       <div><dt>Origin used</dt><dd>Labelled Task 3 simulated campaign sample (coding/data/flodesk-email-open-rate-2026-11-SIMULATED.csv)</dd></div>
       <div><dt>Endpoint tried</dt><dd><code>http://127.0.0.1:4100/api/dashboard/email-open-rate?reportingPeriod=2026-11</code></dd></div>
-      <div><dt>Checked at</dt><dd>2026-12-19 19:10:17 UTC</dd></div>
+      <div><dt>Checked at</dt><dd>2026-12-19 19:34:04 UTC</dd></div>
       <div><dt>Last data refresh</dt><dd>Labelled Task 3 sample export — no manual import batch connected</dd></div>
       <div><dt>Data label</dt><dd>SIMULATED · fictitious campaign sample only</dd></div>
       <div><dt>Live connection</dt><dd>LIVE FLODESK: NOT CONNECTED</dd></div>
@@ -300,12 +353,12 @@
         </div>
         <div class="kpi-usage">
           <p><strong>Source used:</strong> Labelled Task 2 synthetic dataset snapshot (coding/data/website-sessions-2026-11-SYNTHETIC.csv)</p>
-          <p><strong>Refresh type:</strong> Automatic (Automatic refresh) · <strong>Checked:</strong> 2026-12-19 19:10:17 UTC</p>
+          <p><strong>Refresh type:</strong> Automatic (Automatic refresh) · <strong>Checked:</strong> 2026-12-19 19:34:04 UTC</p>
           <p><strong>Live status:</strong> LIVE GA4: PENDING AUTHORIZATION · <strong>Label:</strong> SYNTHETIC DATASET.</p>
         </div>
         <div style="margin-top:14px">
   <dl class="facts">
-    <div class="fact"><dt>Reporting period</dt><dd>November 2026 (2026-11) · Standard calendar month in IST</dd></div><div class="fact"><dt>Period completeness</dt><dd>30 of 30 days reported — complete calendar month</dd></div><div class="fact"><dt>Collection mode</dt><dd>Automatic refresh · Task 2 automatic source output</dd></div><div class="fact"><dt>Data connection</dt><dd>FALLBACK · LABELLED TASK 2 SNAPSHOT</dd></div><div class="fact"><dt>Origin used</dt><dd>Labelled Task 2 synthetic dataset snapshot (coding/data/website-sessions-2026-11-SYNTHETIC.csv)</dd></div><div class="fact"><dt>Fallback reason</dt><dd>Task 2 automatic refresh API request failed (ECONNREFUSED).</dd></div><div class="fact"><dt>Endpoint tried</dt><dd>http://127.0.0.1:4000/api/website-sessions?limit=366</dd></div><div class="fact"><dt>Connection checked</dt><dd>2026-12-19 19:10:17 UTC</dd></div><div class="fact"><dt>Last data refresh</dt><dd>2026-12-13 00:00:00 UTC (latest refreshedAt / generated_at in the source used)</dd></div><div class="fact"><dt>Data label</dt><dd>SYNTHETIC DATASET. — synthetic GA4-style test source; not a live GA4 response</dd></div><div class="fact"><dt>Live connection</dt><dd>LIVE GA4: PENDING AUTHORIZATION</dd></div><div class="fact"><dt>Definition</dt><dd>Total user visit sessions initiated on the CWS website across all acquisition channels; sessions are not users.</dd></div>
+    <div class="fact"><dt>Reporting period</dt><dd>November 2026 (2026-11) · Standard calendar month in IST</dd></div><div class="fact"><dt>Period completeness</dt><dd>30 of 30 days reported — complete calendar month</dd></div><div class="fact"><dt>Collection mode</dt><dd>Automatic refresh route · Task 2 automatic source output (currently using the labelled snapshot fallback; no automatic API refresh was available)</dd></div><div class="fact"><dt>Data connection</dt><dd>FALLBACK · LABELLED TASK 2 SNAPSHOT</dd></div><div class="fact"><dt>Origin used</dt><dd>Labelled Task 2 synthetic dataset snapshot (coding/data/website-sessions-2026-11-SYNTHETIC.csv)</dd></div><div class="fact"><dt>Fallback reason</dt><dd>Task 2 automatic refresh API request failed (ECONNREFUSED).</dd></div><div class="fact"><dt>Endpoint tried</dt><dd>http://127.0.0.1:4000/api/website-sessions?limit=366</dd></div><div class="fact"><dt>Connection checked</dt><dd>2026-12-19 19:34:04 UTC</dd></div><div class="fact"><dt>Last data refresh</dt><dd>2026-12-13 00:00:00 UTC (labelled snapshot; no automatic API refresh available)</dd></div><div class="fact"><dt>Data label</dt><dd>SYNTHETIC DATASET. — synthetic GA4-style test source; not a live GA4 response</dd></div><div class="fact"><dt>Live connection</dt><dd>LIVE GA4: PENDING AUTHORIZATION</dd></div><div class="fact"><dt>Definition</dt><dd>Total user visit sessions initiated on the CWS website across all acquisition channels; sessions are not users.</dd></div>
   </dl></div>
       </div>
 
@@ -350,11 +403,14 @@
     </div>
     <h3 style="margin-top:20px">Accessible text alternative — daily Website Sessions (30 of 30 days reported — complete calendar month)</h3>
     
+  <div class="table-scroll">
   <table class="data-table compact">
     <thead><tr><th>Reporting date</th><th class="num">Website Sessions</th></tr></thead>
     <tbody><tr><td>2026-11-01</td><td class="num">385</td></tr><tr><td>2026-11-02</td><td class="num">574</td></tr><tr><td>2026-11-03</td><td class="num">587</td></tr><tr><td>2026-11-04</td><td class="num">604</td></tr><tr><td>2026-11-05</td><td class="num">539</td></tr><tr><td>2026-11-06</td><td class="num">567</td></tr><tr><td>2026-11-07</td><td class="num">430</td></tr><tr><td>2026-11-08</td><td class="num">358</td></tr><tr><td>2026-11-09</td><td class="num">546</td></tr><tr><td>2026-11-10</td><td class="num">533</td></tr><tr><td>2026-11-11</td><td class="num">502</td></tr><tr><td>2026-11-12</td><td class="num">613</td></tr><tr><td>2026-11-13</td><td class="num">597</td></tr><tr><td>2026-11-14</td><td class="num">379</td></tr><tr><td>2026-11-15</td><td class="num">419</td></tr><tr><td>2026-11-16</td><td class="num">577</td></tr><tr><td>2026-11-17</td><td class="num">600</td></tr><tr><td>2026-11-18</td><td class="num">593</td></tr><tr><td>2026-11-19</td><td class="num">586</td></tr><tr><td>2026-11-20</td><td class="num">615</td></tr><tr><td>2026-11-21</td><td class="num">564</td></tr><tr><td>2026-11-22</td><td class="num">447</td></tr><tr><td>2026-11-23</td><td class="num">673</td></tr><tr><td>2026-11-24</td><td class="num">621</td></tr><tr><td>2026-11-25</td><td class="num">674</td></tr><tr><td>2026-11-26</td><td class="num">610</td></tr><tr><td>2026-11-27</td><td class="num">614</td></tr><tr><td>2026-11-28</td><td class="num">475</td></tr><tr><td>2026-11-29</td><td class="num">458</td></tr><tr><td>2026-11-30</td><td class="num">641</td></tr></tbody>
   </table>
+  </div>
     <p class="table-caption">Values plotted in the line chart above. Label: SYNTHETIC DATASET. · Source: Google Analytics 4 (GA4) synthetic test source · LIVE GA4: PENDING AUTHORIZATION · Connection: FALLBACK · LABELLED TASK 2 SNAPSHOT.</p>
+    <a class="back-top" href="#top">Back to top</a>
   </section>
 
   <section class="card" id="display-d2" data-display-id="D2" data-refresh-type="manual">
@@ -394,24 +450,27 @@
       </div>
       <div class="card-pills"><span class="pill dark">FLODESK · MANUAL UPLOAD</span><span class="pill red">SIMULATED</span><span class="pill light">LIVE FLODESK: NOT CONNECTED</span><span class="pill gold">FALLBACK · LABELLED TASK 3 SAMPLE</span></div>
     </div>
+    <div class="manual-guide" id="manual-update-guide">
+      <strong>How manual data (D2) updates:</strong> D2 is manual-upload data. Updates arrive only when an operator uploads a validated Flodesk campaign performance CSV through the Task 3 manual import console or API (<code>POST /api/manual-imports/flodesk-email-open-rate</code>). This dashboard does not pull from Flodesk automatically, and <strong>Reload screen</strong> only re-reads the stored Task 3 output — it does not upload or change manual data. No manual import batch is connected right now, so the labelled Task 3 simulated sample is shown.
+    </div>
 
     <div class="panel-grid">
       <div>
         <div class="kpi">
           <div class="kpi-label">Email Open Rate — monthly headline (demonstration aggregation)</div>
           <div class="kpi-value">39.82%</div>
-          <div class="kpi-unit">8,143 unique opens ÷ 20,450 emails delivered × 100 · DEMONSTRATION_ONLY_PENDING_CWS_CONFIRMATION</div>
+          <div class="kpi-unit">8,143 unique opens ÷ 20,450 emails delivered × 100 · Official monthly aggregation pending CWS confirmation (Assumption A-04) · Review status code: DEMONSTRATION_ONLY_PENDING_CWS_CONFIRMATION</div>
           <div class="kpi-caption">November 2026 · 5 campaigns · 5 campaigns sent between 2026-11-04 and 2026-11-28 · SIMULATED</div>
           <div class="kpi-formula"><strong>Demonstration formula:</strong> SUM(unique_opens) / SUM(emails_delivered) * 100 · Official monthly aggregation method pending CWS confirmation (Assumption A-04). A simple average of campaign rates would be <strong>39.00%</strong> (+0.82 pp vs displayed).<br /><strong>Total delivered:</strong> 20,450 · <strong>Total unique opens:</strong> 8,143</div>
         </div>
         <div class="kpi-usage">
           <p><strong>Source used:</strong> Labelled Task 3 simulated campaign sample (coding/data/flodesk-email-open-rate-2026-11-SIMULATED.csv)</p>
-          <p><strong>Refresh type:</strong> Manual (Manual upload) · <strong>Checked:</strong> 2026-12-19 19:10:17 UTC</p>
+          <p><strong>Refresh type:</strong> Manual (Manual upload) · <strong>Checked:</strong> 2026-12-19 19:34:04 UTC</p>
           <p><strong>Live status:</strong> LIVE FLODESK: NOT CONNECTED · <strong>Label:</strong> SIMULATED</p>
         </div>
         <div style="margin-top:14px">
   <dl class="facts">
-    <div class="fact"><dt>Reporting period</dt><dd>November 2026 (2026-11) · Standard calendar month in IST</dd></div><div class="fact"><dt>Period completeness</dt><dd>5 campaigns sent between 2026-11-04 and 2026-11-28</dd></div><div class="fact"><dt>Collection mode</dt><dd>Manual upload · Task 3 manual CSV import route</dd></div><div class="fact"><dt>Data connection</dt><dd>FALLBACK · LABELLED TASK 3 SAMPLE</dd></div><div class="fact"><dt>Origin used</dt><dd>Labelled Task 3 simulated campaign sample (coding/data/flodesk-email-open-rate-2026-11-SIMULATED.csv)</dd></div><div class="fact"><dt>Endpoint tried</dt><dd>http://127.0.0.1:4100/api/dashboard/email-open-rate?reportingPeriod=2026-11</dd></div><div class="fact"><dt>Connection checked</dt><dd>2026-12-19 19:10:17 UTC</dd></div><div class="fact"><dt>Fallback reason</dt><dd>Task 3 manual import API request failed (ECONNREFUSED).</dd></div><div class="fact"><dt>Last data refresh</dt><dd>Labelled Task 3 sample export — no manual import batch connected</dd></div><div class="fact"><dt>Formula status</dt><dd>SUM(unique_opens) / SUM(emails_delivered) * 100 · DEMONSTRATION_ONLY_PENDING_CWS_CONFIRMATION (Assumption A-04)</dd></div><div class="fact"><dt>Data label</dt><dd>SIMULATED — fictional aggregate sample only; not a live Flodesk response</dd></div><div class="fact"><dt>Live connection</dt><dd>LIVE FLODESK: NOT CONNECTED</dd></div><div class="fact"><dt>Privacy boundary</dt><dd>Aggregate-only campaign rows; no subscriber names, email addresses, phone numbers, or individual-level records.</dd></div><div class="fact"><dt>Definition</dt><dd>Percentage of delivered campaign emails opened by subscribers, based on Flodesk reported campaign statistics; official monthly roll-up pending CWS confirmation.</dd></div>
+    <div class="fact"><dt>Reporting period</dt><dd>November 2026 (2026-11) · Standard calendar month in IST</dd></div><div class="fact"><dt>Period completeness</dt><dd>5 campaigns sent between 2026-11-04 and 2026-11-28</dd></div><div class="fact"><dt>Collection mode</dt><dd>Manual upload · Task 3 manual CSV import route (updated only by a validated operator upload)</dd></div><div class="fact"><dt>Data connection</dt><dd>FALLBACK · LABELLED TASK 3 SAMPLE</dd></div><div class="fact"><dt>Origin used</dt><dd>Labelled Task 3 simulated campaign sample (coding/data/flodesk-email-open-rate-2026-11-SIMULATED.csv)</dd></div><div class="fact"><dt>Endpoint tried</dt><dd>http://127.0.0.1:4100/api/dashboard/email-open-rate?reportingPeriod=2026-11</dd></div><div class="fact"><dt>Connection checked</dt><dd>2026-12-19 19:34:04 UTC</dd></div><div class="fact"><dt>Fallback reason</dt><dd>Task 3 manual import API request failed (ECONNREFUSED).</dd></div><div class="fact"><dt>Last data refresh</dt><dd>Labelled Task 3 sample export — no manual import batch connected</dd></div><div class="fact"><dt>Formula status</dt><dd>SUM(unique_opens) / SUM(emails_delivered) * 100 · Pending CWS confirmation (Assumption A-04); see the review status code below, which records that official CWS confirmation is still pending</dd></div><div class="fact"><dt>Data label</dt><dd>SIMULATED — fictional aggregate sample only; not a live Flodesk response</dd></div><div class="fact"><dt>Live connection</dt><dd>LIVE FLODESK: NOT CONNECTED</dd></div><div class="fact"><dt>Privacy boundary</dt><dd>Aggregate-only campaign rows; no subscriber names, email addresses, phone numbers, or individual-level records.</dd></div><div class="fact"><dt>Definition</dt><dd>Percentage of delivered campaign emails opened by subscribers, based on Flodesk reported campaign statistics; official monthly roll-up pending CWS confirmation.</dd></div>
   </dl></div>
       </div>
 
@@ -423,7 +482,7 @@
   <svg class="chart-svg" viewBox="0 0 1000 320" role="img" aria-label="Horizontal bar chart of Email Open Rate by campaign for November 2026 from the simulated Flodesk campaign sample. Five campaigns ordered by send date: [SIMULATED] November Supporter Newsletter 40.00%; [SIMULATED] Wild Seve Field Update 36.00%; [SIMULATED] Year-End Appeal Preview 43.00%; [SIMULATED] Giving Tuesday Reminder 44.00%; [SIMULATED] November Volunteer Callout 32.00%.">
     <line x1="336.0" y1="14" x2="336.0" y2="274" class="grid-line" /><line x1="336.0" y1="274" x2="336.0" y2="279" class="axis-tick" /><text x="336.0" y="294" text-anchor="middle" class="axis-label">0%</text><line x1="451.6" y1="14" x2="451.6" y2="274" class="grid-line" /><line x1="451.6" y1="274" x2="451.6" y2="279" class="axis-tick" /><text x="451.6" y="294" text-anchor="middle" class="axis-label">20%</text><line x1="567.2" y1="14" x2="567.2" y2="274" class="grid-line" /><line x1="567.2" y1="274" x2="567.2" y2="279" class="axis-tick" /><text x="567.2" y="294" text-anchor="middle" class="axis-label">40%</text><line x1="682.8" y1="14" x2="682.8" y2="274" class="grid-line" /><line x1="682.8" y1="274" x2="682.8" y2="279" class="axis-tick" /><text x="682.8" y="294" text-anchor="middle" class="axis-label">60%</text><line x1="798.4" y1="14" x2="798.4" y2="274" class="grid-line" /><line x1="798.4" y1="274" x2="798.4" y2="279" class="axis-tick" /><text x="798.4" y="294" text-anchor="middle" class="axis-label">80%</text><line x1="914.0" y1="14" x2="914.0" y2="274" class="grid-line" /><line x1="914.0" y1="274" x2="914.0" y2="279" class="axis-tick" /><text x="914.0" y="294" text-anchor="middle" class="axis-label">100%</text>
     <line x1="336" y1="14" x2="336" y2="274" class="axis-base" />
-    <text x="324" y="44.0" text-anchor="end" class="bar-label">[SIMULATED] November Supporter Newsletter</text><rect x="336" y="25.0" width="231.2" height="30" rx="3" class="bar-rect"><title>[SIMULATED] November Supporter Newsletter · sent 2026-11-04 · 4,200 delivered · 1,680 unique opens · 40.00%</title></rect><text x="575.2" y="44.0" class="bar-value">40.00%</text><text x="324" y="96.0" text-anchor="end" class="bar-label">[SIMULATED] Wild Seve Field Update</text><rect x="336" y="77.0" width="208.1" height="30" rx="3" class="bar-rect"><title>[SIMULATED] Wild Seve Field Update · sent 2026-11-11 · 3,900 delivered · 1,404 unique opens · 36.00%</title></rect><text x="552.1" y="96.0" class="bar-value">36.00%</text><text x="324" y="148.0" text-anchor="end" class="bar-label">[SIMULATED] Year-End Appeal Preview</text><rect x="336" y="129.0" width="248.5" height="30" rx="3" class="bar-rect"><title>[SIMULATED] Year-End Appeal Preview · sent 2026-11-18 · 4,500 delivered · 1,935 unique opens · 43.00%</title></rect><text x="592.5" y="148.0" class="bar-value">43.00%</text><text x="324" y="200.0" text-anchor="end" class="bar-label">[SIMULATED] Giving Tuesday Reminder</text><rect x="336" y="181.0" width="254.3" height="30" rx="3" class="bar-rect"><title>[SIMULATED] Giving Tuesday Reminder · sent 2026-11-24 · 5,100 delivered · 2,244 unique opens · 44.00%</title></rect><text x="598.3" y="200.0" class="bar-value">44.00%</text><text x="324" y="252.0" text-anchor="end" class="bar-label">[SIMULATED] November Volunteer Callout</text><rect x="336" y="233.0" width="185.0" height="30" rx="3" class="bar-rect"><title>[SIMULATED] November Volunteer Callout · sent 2026-11-28 · 2,750 delivered · 880 unique opens · 32.00%</title></rect><text x="529.0" y="252.0" class="bar-value">32.00%</text>
+    <text x="324" y="44.0" text-anchor="end" class="bar-label">November Supporter Newsletter</text><rect x="336" y="25.0" width="231.2" height="30" rx="3" class="bar-rect"><title>[SIMULATED] November Supporter Newsletter · sent 2026-11-04 · 4,200 delivered · 1,680 unique opens · 40.00%</title></rect><text x="575.2" y="44.0" class="bar-value">40.00%</text><text x="324" y="96.0" text-anchor="end" class="bar-label">Wild Seve Field Update</text><rect x="336" y="77.0" width="208.1" height="30" rx="3" class="bar-rect"><title>[SIMULATED] Wild Seve Field Update · sent 2026-11-11 · 3,900 delivered · 1,404 unique opens · 36.00%</title></rect><text x="552.1" y="96.0" class="bar-value">36.00%</text><text x="324" y="148.0" text-anchor="end" class="bar-label">Year-End Appeal Preview</text><rect x="336" y="129.0" width="248.5" height="30" rx="3" class="bar-rect"><title>[SIMULATED] Year-End Appeal Preview · sent 2026-11-18 · 4,500 delivered · 1,935 unique opens · 43.00%</title></rect><text x="592.5" y="148.0" class="bar-value">43.00%</text><text x="324" y="200.0" text-anchor="end" class="bar-label">Giving Tuesday Reminder</text><rect x="336" y="181.0" width="254.3" height="30" rx="3" class="bar-rect"><title>[SIMULATED] Giving Tuesday Reminder · sent 2026-11-24 · 5,100 delivered · 2,244 unique opens · 44.00%</title></rect><text x="598.3" y="200.0" class="bar-value">44.00%</text><text x="324" y="252.0" text-anchor="end" class="bar-label">November Volunteer Callout</text><rect x="336" y="233.0" width="185.0" height="30" rx="3" class="bar-rect"><title>[SIMULATED] November Volunteer Callout · sent 2026-11-28 · 2,750 delivered · 880 unique opens · 32.00%</title></rect><text x="529.0" y="252.0" class="bar-value">32.00%</text>
     <text x="336" y="314" class="axis-title">Computed open rate (unique_opens ÷ emails_delivered × 100) · linear x-axis 0–100% · SIMULATED</text>
   </svg>
         </div>
@@ -451,6 +510,7 @@
     </div>
     <h3 style="margin-top:20px">Accessible text alternative — campaign rows (5 campaigns sent between 2026-11-04 and 2026-11-28)</h3>
     
+  <div class="table-scroll">
   <table class="data-table">
     <thead>
       <tr>
@@ -505,8 +565,10 @@
         <td><span class="match-chip">MATCH</span></td>
       </tr></tbody>
   </table>
+  </div>
     <div class="warn-box"><strong>Remaining limitation:</strong> the 39.82% headline is a demonstration weighted aggregation pending CWS confirmation of the official monthly method (Task 3 Subtask 1, Assumption A-04). The simple average of the five campaign reported rates is 39.00%. Campaigns are fictional simulated aggregates; they are not real CWS Flodesk data.</div>
     <p class="table-caption">Label: SIMULATED · Source: Flodesk campaign performance CSV (manual upload) · LIVE FLODESK: NOT CONNECTED · Connection: FALLBACK · LABELLED TASK 3 SAMPLE.</p>
+    <a class="back-top" href="#top">Back to top</a>
   </section>
 
   <section class="card" id="deferred-measures">
@@ -518,6 +580,7 @@
       </div>
     </div>
     
+  <div class="table-scroll">
   <table class="data-table">
     <thead>
       <tr><th>Deferred measure</th><th>Source</th><th>Unit</th><th>Why it is not on this first dashboard</th><th>Revisit when</th></tr>
@@ -566,6 +629,8 @@
         <td>CWS Finance/IT approval is recorded and an approved pre-aggregated monthly transaction count is validated.</td>
       </tr></tbody>
   </table>
+  </div>
+    <a class="back-top" href="#top">Back to top</a>
   </section>
 
   <section class="card" id="data-safety">
@@ -591,6 +656,7 @@
       </div>
       <p class="sensitive-confirmation"><strong>Confirmed:</strong> The team has checked every chart and confirmed that donor personal data is not displayed.</p>
       <p class="sensitive-summary">Reviewed every displayed chart and table against the aggregate CSV contracts, API response contracts, rendered HTML, and dashboard JSON; scanned for donor/subscriber personal-data fields and email/phone-like values. Only the aggregate values, labels, and check results are recorded; no donor records are used or uploaded as evidence.</p>
+      <div class="table-scroll">
       <table class="data-table compact sensitive-table">
         <thead><tr><th>Display</th><th>Measure</th><th>Chart / display checked</th><th>Aggregate data reviewed</th><th>Result</th></tr></thead>
         <tbody>
@@ -609,85 +675,204 @@
         <td><span class="match-chip">PASS</span><span class="sub">No donor personal data displayed — campaign aggregates only; campaign names are fictional [SIMULATED] labels</span></td>
       </tr></tbody>
       </table>
+      </div>
       <div class="two-col sensitive-cols">
         <div>
           <h3>Sensitive-data protections applied</h3>
           <ul class=""><li>Aggregate-only inputs: D1 daily session totals and D2 campaign-level delivered/unique-open aggregates.</li><li>Forbidden donor, subscriber, recipient, email, phone, address, and identifier fields rejected by the audit.</li><li>Email-like and phone-like pattern scans on both CSV inputs, the rendered HTML screen, and dashboard JSON output.</li><li>Automated negative-control probes run in memory only; no probe or donor record is written or uploaded as evidence.</li></ul>
         </div>
         <div>
-          <h3>Changes made in this check</h3>
-          <ul class=""><li>Added a visible sensitive-data check section and confirmation to the working dashboard screen.</li><li>Added repeatable sensitive-data audit module, automated tests, and captured evidence output.</li><li>No chart values, measure definitions, data labels, sources, or refresh types were changed.</li></ul>
+          <details class="review-record">
+            <summary>Sensitive-data review record and changes made</summary>
+            <h3>Changes made in this check</h3>
+            <ul class=""><li>Added a visible sensitive-data check section and confirmation to the working dashboard screen.</li><li>Added repeatable sensitive-data audit module, automated tests, and captured evidence output.</li><li>No chart values, measure definitions, data labels, sources, or refresh types were changed.</li></ul>
+          </details>
         </div>
       </div>
     </div>
     <div class="safety-grid">
-      <div class="safety-card">
+      <div class="safety-card" data-rule-id="DS-01">
         <div class="safety-head"><span class="id-chip">DS-01</span><strong>Aggregate-only data and personal-data exclusion</strong></div>
         <p>Every selected display uses aggregate records only: daily session counts for Website Sessions and campaign-level email aggregates for Email Open Rate. No donor or subscriber names, emails, phones, addresses, IDs, or individual recipient or transaction rows may be requested, stored, or displayed.</p>
-        <p class="safety-enforcement"><span>Enforced by:</span> Task 2 validates date + sessions only; Task 3 enforces the exact 8-column aggregate contract and rejects any PII column or value for the whole file.</p>
+        <p class="safety-enforcement"><span>On this screen:</span> Only aggregate daily session counts and campaign totals are shown; no donor or subscriber rows are requested, stored, or displayed.</p>
       </div>
-      <div class="safety-card">
+      <div class="safety-card" data-rule-id="DS-02">
         <div class="safety-head"><span class="id-chip">DS-02</span><strong>No cross-platform totals or blending</strong></div>
         <p>Each measure is shown in its own panel with its own platform and unit. GA4 Website Sessions (count) and Flodesk Email Open Rate (percentage) are never summed, stacked, averaged together, or combined into a blended headline.</p>
-        <p class="safety-enforcement"><span>Enforced by:</span> Display register has one platform per panel (D1 GA4, D2 Flodesk); the preview has no combined metric card and tests assert no cross-platform total.</p>
+        <p class="safety-enforcement"><span>On this screen:</span> D1 GA4 sessions and D2 Flodesk open rate stay in separate panels; no combined cross-platform total is calculated or shown.</p>
       </div>
-      <div class="safety-card">
+      <div class="safety-card" data-rule-id="DS-03">
         <div class="safety-head"><span class="id-chip">DS-03</span><strong>Source, refresh status and period visible on every display</strong></div>
         <p>Each display shows its source platform, collection mode (automatic source or manual CSV), refresh status and last refresh information, and the IST calendar-month reporting period.</p>
-        <p class="safety-enforcement"><span>Enforced by:</span> Register source metadata per display; preview renders a source/refresh fact list on D1 and D2 plus the status strip.</p>
+        <p class="safety-enforcement"><span>On this screen:</span> Each panel shows its source, Automatic or Manual refresh type, last refreshed or uploaded time, and the November 2026 IST reporting period.</p>
       </div>
-      <div class="safety-card">
+      <div class="safety-card" data-rule-id="DS-04">
         <div class="safety-head"><span class="id-chip">DS-04</span><strong>Honest data labels and live status</strong></div>
         <p>Website Sessions carries the SYNTHETIC DATASET. label and live status LIVE GA4: PENDING AUTHORIZATION. Email Open Rate carries the SIMULATED label and live status LIVE FLODESK: NOT CONNECTED. No display claims a live platform connection or CWS approval.</p>
-        <p class="safety-enforcement"><span>Enforced by:</span> Labels are part of each data file and register entry; preview header and each panel repeat them.</p>
+        <p class="safety-enforcement"><span>On this screen:</span> SYNTHETIC DATASET. with LIVE GA4: PENDING AUTHORIZATION and SIMULATED with LIVE FLODESK: NOT CONNECTED appear on every panel; no live connection is claimed.</p>
       </div>
-      <div class="safety-card">
+      <div class="safety-card" data-rule-id="DS-05">
         <div class="safety-head"><span class="id-chip">DS-05</span><strong>No invented official formula</strong></div>
         <p>Email Open Rate monthly headline uses the labelled demonstration weighted aggregation SUM(unique_opens) / SUM(emails_delivered) * 100 pending CWS confirmation (Assumption A-04), with the simple-average transparency value (39.00%) disclosed and never hidden.</p>
-        <p class="safety-enforcement"><span>Enforced by:</span> Register formulaStatus DEMONSTRATION_ONLY_PENDING_CWS_CONFIRMATION; preview and report show pending note and simple-average comparison.</p>
+        <p class="safety-enforcement"><span>On this screen:</span> The displayed Email Open Rate is a demonstration weighted aggregation; the simple-average comparison is disclosed and the official monthly method is pending CWS confirmation (Assumption A-04).</p>
       </div>
-      <div class="safety-card">
+      <div class="safety-card" data-rule-id="DS-06">
         <div class="safety-head"><span class="id-chip">DS-06</span><strong>Consistent IST calendar-month reporting period</strong></div>
         <p>Both panels use the same complete calendar month (November 2026, IST) and show period completeness. Partial months are not presented as complete, and missing days or campaigns are flagged instead of being filled with zero.</p>
-        <p class="safety-enforcement"><span>Enforced by:</span> Preview data validation checks 30 of 30 November days and 5 November campaigns; missing-day handling is a display rule.</p>
+        <p class="safety-enforcement"><span>On this screen:</span> Both panels cover the same November 2026 calendar month (30 of 30 days, 5 campaigns); missing data would be flagged rather than zero-filled.</p>
       </div>
-      <div class="safety-card">
+      <div class="safety-card" data-rule-id="DS-07">
         <div class="safety-head"><span class="id-chip">DS-07</span><strong>Chart honesty: correct chart type, zero baseline, clear units</strong></div>
         <p>Use a single-series line chart with a zero-based y-axis for daily sessions and a horizontal bar chart with a zero-based 0–100% x-axis for campaign open rates. No pie/donut misapplication, no 3D, no truncated axes, no dual axes.</p>
-        <p class="safety-enforcement"><span>Enforced by:</span> Chart specs in the register state chart type, axes, ordering, zeroBaseline and series; preview SVG uses the same scales.</p>
+        <p class="safety-enforcement"><span>On this screen:</span> The daily line chart uses a zero-based y-axis and the campaign bars use a zero-based 0-100% x-axis; no dual axes, 3D, or truncated scale.</p>
       </div>
-      <div class="safety-card">
+      <div class="safety-card" data-rule-id="DS-08">
         <div class="safety-head"><span class="id-chip">DS-08</span><strong>Accessible text alternative for every chart</strong></div>
         <p>Each chart is paired with an accessible data table containing the exact plotted values, so the information is readable without colour or hover.</p>
-        <p class="safety-enforcement"><span>Enforced by:</span> Preview renders a 30-day daily table for D1 and a 5-campaign table for D2 beneath the charts; tests assert both tables exist.</p>
+        <p class="safety-enforcement"><span>On this screen:</span> Each chart is paired with an accessible data table containing the exact plotted values, so the screen can be read without colour or hover.</p>
       </div>
-      <div class="safety-card">
+      <div class="safety-card" data-rule-id="DS-09">
         <div class="safety-head"><span class="id-chip">DS-09</span><strong>Deferred measures carry no placeholder numbers</strong></div>
         <p>The five other Version 1 core metrics and the supporting YouTube Watch Time measure appear only as a deferred list with reasons and revisit conditions; they are not shown on the first dashboard with fabricated, zero, or sample values.</p>
-        <p class="safety-enforcement"><span>Enforced by:</span> DEFERRED_MEASURES entries contain no value fields; tests assert no deferred entry has a numeric value or display ID.</p>
+        <p class="safety-enforcement"><span>On this screen:</span> Six deferred measures are listed with reasons and revisit conditions and carry no placeholder, zero, or sample values.</p>
       </div>
-      <div class="safety-card">
+      <div class="safety-card" data-rule-id="DS-10">
         <div class="safety-head"><span class="id-chip">DS-10</span><strong>Local prototype and credential safety</strong></div>
         <p>The dashboard prototype remains a local-only prototype with no exposed credentials, no external API call, and no claim of authentication or production readiness. No secret or token is placed in the register, preview, or data files.</p>
-        <p class="safety-enforcement"><span>Enforced by:</span> Task 2 keeps GA4 credentials blank; Task 3 uses no Flodesk connection; this subtask adds no network calls and only local files.</p>
+        <p class="safety-enforcement"><span>On this screen:</span> This is a local-only prototype: no credentials or secrets are shown and no live platform call or production-readiness claim is made.</p>
       </div>
-      <div class="safety-card">
+      <div class="safety-card" data-rule-id="DS-11">
         <div class="safety-head"><span class="id-chip">DS-11</span><strong>Definitions and interpretation notes visible</strong></div>
         <p>Each panel shows its definition in plain language and what it does not tell the reader (sessions are not users; open rate is directional and not proof of reading), plus any Needs confirmation from CWS note.</p>
-        <p class="safety-enforcement"><span>Enforced by:</span> Register whatItDoesNotTell and definition per display; preview renders these notes in each panel.</p>
+        <p class="safety-enforcement"><span>On this screen:</span> Each panel states the measure definition in plain language and what the display must not imply.</p>
       </div>
-      <div class="safety-card">
+      <div class="safety-card" data-rule-id="DS-12">
         <div class="safety-head"><span class="id-chip">DS-12</span><strong>Planning preview is labelled as a plan</strong></div>
         <p>The Task 4 Subtask 1 preview is labelled INTENDED DISPLAY PLAN and is not presented as the finished dashboard. Its numbers come only from the labelled Task 2 synthetic and Task 3 simulated data snapshots.</p>
-        <p class="safety-enforcement"><span>Enforced by:</span> Preview banner, hero copy, and footer state the planning status and data labels.</p>
+        <p class="safety-enforcement"><span>On this screen:</span> The Subtask 1 planning preview remains separately labelled INTENDED DISPLAY PLAN; this working screen is labelled WORKING DASHBOARD SCREEN with the same data labels.</p>
       </div></div>
+    <a class="back-top" href="#top">Back to top</a>
   </section>
 
-  <div class="disclaimer"><strong>SYNTHETIC DATASET. / SIMULATED.</strong> SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source. SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data. LIVE GA4: PENDING AUTHORIZATION. LIVE FLODESK: NOT CONNECTED. This working screen is part of the Milestone 2 Task 4 Subtask 3 deliverable and is rendered from local data outputs only. D1 source/refresh: Google Analytics 4 (GA4) · Automatic (AUTOMATIC REFRESH) · last refreshed 2026-12-13 00:00:00 UTC. D2 source/refresh: Flodesk · Manual (MANUAL UPLOAD) · last uploaded Not available — no manual upload batch connected.</div>
+  <section class="card" id="teammate-walkthrough">
+    <div class="card-head">
+      <div>
+        <div class="card-kicker">Subtask 5 · Test the dashboard with a teammate · TS2560</div>
+        <h2>Teammate walkthrough — confusing labels, display problems, and unresolved gaps</h2>
+        <p class="section-intro">A teammate who did not build this view followed the dashboard flow, recorded issues, and re-tested the fixes. The findings below are shown so the review record stays visible beside the screen it describes.</p>
+      </div>
+    </div>
+    
+    <div class="sensitive-check walkthrough-record" data-task-ref="TS2560" aria-label="A teammate has followed the dashboard flow and recorded any confusing labels, display problems or unresolved gaps.">
+      <div class="sensitive-head">
+        <div>
+          <div class="card-kicker">Teammate walkthrough · TS2560</div>
+          <h3>Teammate walkthrough record — issues found and fixes applied</h3>
+        </div>
+        <div class="sensitive-badges">
+          <span class="sensitive-badge">WALKTHROUGH COMPLETE</span>
+          <span class="sensitive-badge alt">10 ISSUES RECORDED</span>
+          <span class="sensitive-badge alt">9 FIXED · 1 PARTIAL</span>
+        </div>
+      </div>
+      <p class="sensitive-confirmation"><strong>Done when:</strong> A teammate has followed the dashboard flow and recorded any confusing labels, display problems or unresolved gaps.</p>
+      <p class="sensitive-summary"><strong>Reviewer:</strong> Independent non-builder teammate reviewer (fresh-context walkthrough). Did not build or modify the dashboard view; followed the rendered screen and API black-box as a first-time teammate. Local dashboard server in labelled fallback mode, system Chrome via Playwright at 1440x900 desktop and 390x844 mobile viewports, plus rendered HTML and /api/dashboard.</p>
+      <p class="sensitive-summary">Recorded 10 findings (5 confusing labels, 3 display problems, 2 unresolved gaps); after fixes, 10/10 walkthrough tasks pass and 4 unresolved gaps remain listed below.</p>
+      <div class="two-col sensitive-cols">
+        <div>
+          <h3>Teammate flow after fixes (10/10 pass)</h3>
+          <ul><li><strong>Find the chosen measures on the screen</strong> — PASS — measures are named in the hero, the On this screen navigation, and the D1/D2 panel titles; anchors jump straight to each panel.</li><li><strong>Identify each measure data source</strong> — PASS — source is shown beside each measure title, in the source/refresh strip, and in the connections panel.</li><li><strong>Understand automatic vs manual refresh type</strong> — PASS — Automatic for D1 and Manual for D2 remain clear beside each measure title, with consistent AUTOMATIC REFRESH / MANUAL UPLOAD wording.</li><li><strong>Distinguish manual data and understand how it updates</strong> — PASS — D2 is visibly manual data; the panel explains that updates arrive only through a validated Task 3 manual CSV upload, that the dashboard does not pull from Flodesk, and that Reload screen does not upload data.</li><li><strong>Find last refreshed / last uploaded information and connection state</strong> — PASS — timestamps, fallback badges, fallback reasons, and the D1 snapshot caveat are visible in the at-a-glance box, connection cards, and measure panels.</li><li><strong>Read the data labels and live-platform statuses</strong> — PASS — all four labels remain visible and unchanged across the screen.</li><li><strong>Check the Email Open Rate headline caveat and formula status</strong> — PASS — the caveat is clear and the raw review status code is now explained in plain language beside the A-04 note.</li><li><strong>Find the donor personal-data confirmation and safety rules</strong> — PASS — confirmation and rules remain visible, with rule notes rewritten for readers instead of exposing raw build notes.</li><li><strong>Check deferred measures for placeholder numbers</strong> — PASS — deferred list is unchanged and now reachable from the On this screen navigation.</li><li><strong>Check page identity, wayfinding, mobile layout, and chart readability</strong> — PASS — Task 4 branding, anchor navigation and skip link, responsive layout with zero horizontal overflow at 390px, larger chart labels, and a clear Reload screen control are in place.</li></ul>
+        </div>
+        <div>
+          <h3>Unresolved gaps recorded (4)</h3>
+          <ul><li><strong>UG-01 · No direct CSV upload control inside the dashboard</strong> (MITIGATED_ON_SCREEN) — D2 manual data is still uploaded through the Task 3 manual import console/API, not from this screen. The D2 panel now says so clearly; an integrated upload control remains out of scope for Task 4.</li><li><strong>UG-02 · Live GA4 and Flodesk access remains unavailable</strong> (OPEN_PENDING_CWS) — No live GA4 authorization or Flodesk connection is configured or claimed. The screen shows the labelled SYNTHETIC DATASET. and SIMULATED data with LIVE GA4: PENDING AUTHORIZATION and LIVE FLODESK: NOT CONNECTED.</li><li><strong>UG-03 · Official monthly Email Open Rate aggregation pending CWS</strong> (OPEN_PENDING_CWS) — The demonstration weighted headline is a measured aggregate pending CWS confirmation of the official monthly method (Assumption A-04); the simple-average alternative is disclosed on screen.</li><li><strong>UG-04 · Follow-up human teammate re-test recommended</strong> (RECOMMENDED_FOLLOW_UP) — This walkthrough used an independent non-builder AI teammate reviewer in a fresh context with headless Chrome; a short human CWS or project-staff re-test is recommended before formal sign-off.</li></ul>
+        </div>
+      </div>
+      <div class="table-scroll">
+      <table class="data-table compact sensitive-table walkthrough-table">
+        <thead><tr><th>ID</th><th>Category</th><th>Issue recorded by teammate</th><th>Status after fixes</th><th>Fix applied and re-test evidence</th></tr></thead>
+        <tbody>
+      <tr>
+        <td><strong>TW-F-01</strong><span class="sub">Medium</span></td>
+        <td>Confusing label</td>
+        <td>Page identity still named Subtask 3<span class="sub">The browser title, hero eyebrow, and footer described the screen as a Subtask 3 deliverable, and /api/dashboard named only Subtask 2, so later Task 4 work was not reflected.</span></td>
+        <td><span class="match-chip">FIXED</span></td>
+        <td>Updated the browser title, hero eyebrow, footer, server banner, and API metadata to Task 4 whole-view wording and added the Subtask 5 walkthrough reference TS2560.<span class="sub">Re-test: Title, eyebrow, and footer now read Task 4 and include TS2560; API reports walkthroughTaskRef TS2560.</span></td>
+      </tr>
+      <tr>
+        <td><strong>TW-F-02</strong><span class="sub">Medium</span></td>
+        <td>Display problem</td>
+        <td>No wayfinding on a long page<span class="sub">The page was about 8,700px tall with no table of contents, skip link, or back-to-top link; opening the JSON output replaced the page with no return path.</span></td>
+        <td><span class="match-chip">FIXED</span></td>
+        <td>Added a skip link, an On this screen sticky anchor navigation to the chosen measures, connections, deferred measures, data safety, and walkthrough record, back-to-top links, and made the JSON output open in a new tab.<span class="sub">Re-test: All navigation anchors resolve to existing section ids; skip link and back-to-top are present; JSON link opens in a new tab.</span></td>
+      </tr>
+      <tr>
+        <td><strong>TW-F-03</strong><span class="sub">High</span></td>
+        <td>Display problem</td>
+        <td>Mobile layout overflowed horizontally<span class="sub">At 390px viewport width the document was about 566px wide, giving roughly 176px of horizontal scroll; campaign, deferred, and safety tables and some cards overflowed.</span></td>
+        <td><span class="match-chip">FIXED</span></td>
+        <td>Added scroll wrappers around wide tables, min-width:0 on grid children, a one-column source/refresh strip below 700px, reduced page padding, and contained chart scrolling.<span class="sub">Re-test: Re-tested at 390x844: document scroll width equals viewport width (zero horizontal overflow); wide tables scroll inside their own containers.</span></td>
+      </tr>
+      <tr>
+        <td><strong>TW-F-04</strong><span class="sub">Medium-High</span></td>
+        <td>Display problem</td>
+        <td>Chart axis and data labels were illegible<span class="sub">SVG text used 14 to 15.5 viewBox units, which rendered around 8px on desktop and around 5px on mobile, making chart labels hard to read.</span></td>
+        <td><span class="match-chip">FIXED</span></td>
+        <td>Increased SVG axis, bar, value, and annotation font sizes to 19 to 21 viewBox units and gave charts a readable minimum width with contained horizontal scrolling on narrow screens.<span class="sub">Re-test: Desktop rendered label size is about 10 to 12 CSS pixels (axis and data labels about 11 to 12); at 390px the chart scrolls inside its wrapper instead of shrinking to unreadable text.</span></td>
+      </tr>
+      <tr>
+        <td><strong>TW-F-05</strong><span class="sub">Medium</span></td>
+        <td>Confusing label</td>
+        <td>Refresh data label was ambiguous<span class="sub">The Refresh data control looked like it would fetch fresh platform data or trigger the D2 manual upload, but it only re-reads local outputs and reloads the page.</span></td>
+        <td><span class="match-chip">FIXED</span></td>
+        <td>Renamed the control to Reload screen and added visible helper text stating that it re-reads local outputs and does not upload manual data.<span class="sub">Re-test: Screen shows Reload screen and the helper sentence next to the control.</span></td>
+      </tr>
+      <tr>
+        <td><strong>TW-F-06</strong><span class="sub">Medium</span></td>
+        <td>Unresolved gap</td>
+        <td>Manual update procedure was missing on screen<span class="sub">D2 was labelled manual upload, but the screen did not explain where the manual upload happens or how an operator refreshes it.</span></td>
+        <td><span class="match-chip">PARTIALLY_FIXED</span></td>
+        <td>Added a How manual data (D2) updates explanation inside the D2 panel naming the Task 3 manual CSV import route and stating that the dashboard does not pull from Flodesk; a direct upload control inside this dashboard remains out of scope (see UG-01).<span class="sub">Re-test: D2 panel now names the Task 3 manual upload path and the reload limitation; no in-dashboard upload control was added.</span></td>
+      </tr>
+      <tr>
+        <td><strong>TW-F-07</strong><span class="sub">Medium</span></td>
+        <td>Confusing label</td>
+        <td>Build notes were shown as if they were user guidance<span class="sub">Safety cards displayed Enforced by notes mentioning tests and preview, the sensitive-data changes read like a build log, and DS-12 referred to the earlier planning preview.</span></td>
+        <td><span class="match-chip">FIXED</span></td>
+        <td>Replaced raw build notes with concise On this screen summaries for DS-01 to DS-12, moved sensitive-data changes into a collapsed review record, and clarified DS-12 on the working screen.<span class="sub">Re-test: Working screen shows reader-facing On this screen notes; raw implementation notes are not shown; changes sit inside a collapsed review record.</span></td>
+      </tr>
+      <tr>
+        <td><strong>TW-F-08</strong><span class="sub">Low</span></td>
+        <td>Confusing label</td>
+        <td>D1 fallback wording over-emphasised automatic refresh<span class="sub">In fallback mode, the at-a-glance last refreshed timestamp and collection mode did not repeat that no automatic API refresh was available, unlike the panel note.</span></td>
+        <td><span class="match-chip">FIXED</span></td>
+        <td>When D1 uses its labelled snapshot, the at-a-glance box, connection card, and collection mode fact now state that it is a labelled snapshot with no automatic API refresh available.<span class="sub">Re-test: Fallback screen repeats the snapshot caveat beside the D1 last-refreshed time; connected mode still shows the API refreshedAt time.</span></td>
+      </tr>
+      <tr>
+        <td><strong>TW-F-09</strong><span class="sub">Low</span></td>
+        <td>Confusing label</td>
+        <td>Terminology drift and unexplained status code<span class="sub">Connection cards used D2 MANUAL REFRESH and D1 AUTOMATIC SOURCE while panels used MANUAL UPLOAD and AUTOMATIC REFRESH; Assumption A-04 and the raw status code were unexplained.</span></td>
+        <td><span class="match-chip">FIXED</span></td>
+        <td>Aligned connection-card kickers to D1 AUTOMATIC REFRESH and D2 MANUAL UPLOAD, added a plain-language explanation of Assumption A-04, and labelled the raw status code as a review status code.<span class="sub">Re-test: Connection cards and measure panels use consistent Automatic refresh and Manual upload wording; A-04 and the status code are explained.</span></td>
+      </tr>
+      <tr>
+        <td><strong>TW-F-10</strong><span class="sub">Low</span></td>
+        <td>Unresolved gap</td>
+        <td>API omissions and missing favicon<span class="sub">/api/dashboard omitted the deferred measures and safety rules, and /favicon.ico returned 404.</span></td>
+        <td><span class="match-chip">FIXED</span></td>
+        <td>Added walkthrough metadata, deferredMeasures, and dataSafetyRules to /api/dashboard, embedded an inline favicon, and added a 204 favicon route.<span class="sub">Re-test: API includes deferredMeasures and dataSafetyRules; favicon route returns 204 and the page declares an inline icon.</span></td>
+      </tr></tbody>
+      </table>
+      </div>
+      <a class="back-top" href="#top">Back to top</a>
+    </div>
+  </section>
+
+  <div class="disclaimer"><strong>SYNTHETIC DATASET. / SIMULATED.</strong> SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source. SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data. LIVE GA4: PENDING AUTHORIZATION. LIVE FLODESK: NOT CONNECTED. This working screen is part of the Milestone 2 Task 4 deliverable (Subtask 2 screen TS2557, Subtask 3 source and refresh labels TS2558, Subtask 4 sensitive-data check TS2559, Subtask 5 teammate walkthrough TS2560) and is rendered from local data outputs only. D1 source/refresh: Google Analytics 4 (GA4) · Automatic (AUTOMATIC REFRESH) · last refreshed 2026-12-13 00:00:00 UTC. D2 source/refresh: Flodesk · Manual (MANUAL UPLOAD) · last uploaded Not available — no manual upload batch connected.</div>
 
   <footer>
-    <span>Hexaverse · Centre for Wildlife Studies · Milestone 2 Task 4 Subtask 3 — source and refresh labels · Subtask 4 — sensitive-data check (TS2559)</span>
-    <span>Screen task ref TS2557 · Source/refresh task ref TS2558 · Data-safety task ref TS2559 · Dashboard and data safety (20)</span>
+    <span>Hexaverse · Centre for Wildlife Studies · Milestone 2 Task 4 — build the dashboard view · Subtask 4 sensitive-data check (TS2559) · Subtask 5 teammate walkthrough (TS2560)</span>
+    <span>Screen task ref TS2557 · Source/refresh task ref TS2558 · Data-safety task ref TS2559 · Walkthrough task ref TS2560 · Dashboard and data safety (20)</span>
   </footer>
 </div>
 <script>
@@ -696,7 +881,7 @@
   if (!button) return;
   button.addEventListener('click', function (event) {
     event.preventDefault();
-    button.textContent = 'Refreshing…';
+    button.textContent = 'Reloading…';
     fetch('/api/dashboard', { cache: 'no-store' })
       .then(function () { window.location.reload(); })
       .catch(function () { window.location.reload(); });

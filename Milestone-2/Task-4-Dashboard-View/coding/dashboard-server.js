@@ -6,6 +6,7 @@ const register = require('./dashboard-key-information');
 const connectors = require('./dashboard-connectors');
 const sourceRefresh = require('./dashboard-source-refresh');
 const dataSafety = require('./dashboard-data-safety');
+const walkthrough = require('./dashboard-walkthrough');
 const { buildDashboardHtml } = require('./build-dashboard');
 
 const DEFAULT_HOST = connectors.DEFAULT_HOST;
@@ -54,8 +55,25 @@ function createDashboardRequestHandler(options = {}) {
     res.setHeader('X-ASIP-Task', connectors.SCREEN_TASK_REF);
     res.setHeader('X-ASIP-Source-Refresh-Task', sourceRefresh.SOURCE_REFRESH_TASK_REF);
     res.setHeader('X-ASIP-Data-Safety-Task', dataSafety.DATA_SAFETY_TASK_REF);
+    res.setHeader('X-ASIP-Walkthrough-Task', walkthrough.WALKTHROUGH_TASK_REF);
     res.setHeader('X-ASIP-Dashboard-Mode', 'WORKING_DASHBOARD_SCREEN');
     res.setHeader('X-ASIP-Data-Labels', 'SYNTHETIC DATASET. / SIMULATED');
+
+    if (pathname === '/favicon.ico') {
+      if (req.method !== 'GET') {
+        sendJson(res, 405, {
+          status: 'FAILED',
+          error: { code: 'METHOD_NOT_ALLOWED', message: 'This route only accepts GET.' },
+        }, { Allow: 'GET' });
+        return;
+      }
+      res.writeHead(204, {
+        'Cache-Control': 'public, max-age=86400',
+        'X-Content-Type-Options': 'nosniff',
+      });
+      res.end();
+      return;
+    }
 
     if (pathname === '/api/health') {
       if (req.method !== 'GET') {
@@ -67,11 +85,13 @@ function createDashboardRequestHandler(options = {}) {
       }
       sendJson(res, 200, {
         status: 'ok',
-        service: 'cws-asip-m2-task4-subtask3-dashboard-source-refresh',
+        service: 'cws-asip-m2-task4-dashboard-view',
         view: 'FIRST_DASHBOARD_VIEW',
         taskRef: connectors.SCREEN_TASK_REF,
+        taskName: register.TASK_NAME,
         sourceRefreshTaskRef: sourceRefresh.SOURCE_REFRESH_TASK_REF,
         dataSafetyTaskRef: dataSafety.DATA_SAFETY_TASK_REF,
+        walkthroughTaskRef: walkthrough.WALKTHROUGH_TASK_REF,
         reportingMonth: register.REPORTING_MONTH,
         dataLabels: {
           d1: register.DATA_LABELS.WEBSITE_SESSIONS,
@@ -98,15 +118,20 @@ function createDashboardRequestHandler(options = {}) {
         return;
       }
       sendJson(res, 200, {
-        name: 'CWS ASIP — Milestone 2 Task 4 Dashboard Screen, Source/Refresh Labels, and Sensitive-Data Check',
+        name: 'CWS ASIP — Milestone 2 Task 4 Dashboard View, Source/Refresh Labels, Sensitive-Data Check, and Teammate Walkthrough',
         status: 'READY',
         taskRef: connectors.SCREEN_TASK_REF,
+        taskName: register.TASK_NAME,
         sourceRefreshTaskRef: sourceRefresh.SOURCE_REFRESH_TASK_REF,
         dataSafetyTaskRef: dataSafety.DATA_SAFETY_TASK_REF,
+        walkthroughTaskRef: walkthrough.WALKTHROUGH_TASK_REF,
         sourceRefreshSubtaskName: sourceRefresh.SOURCE_REFRESH_SUBTASK_NAME,
         dataSafetySubtaskName: dataSafety.DATA_SAFETY_SUBTASK_NAME,
+        walkthroughSubtaskName: walkthrough.WALKTHROUGH_SUBTASK_NAME,
         doneWhen: sourceRefresh.DONE_WHEN,
         dataSafetyDoneWhen: dataSafety.DATA_SAFETY_DONE_WHEN,
+        walkthroughDoneWhen: walkthrough.WALKTHROUGH_DONE_WHEN,
+        walkthrough: walkthrough.buildWalkthroughSummary(),
         dataSafety: {
           donorPersonalDataDisplayed: false,
           aggregateMeasuresOnly: true,
@@ -119,6 +144,7 @@ function createDashboardRequestHandler(options = {}) {
           dashboardScreen: 'GET /dashboard',
           dashboardData: 'GET /api/dashboard',
           health: 'GET /api/health',
+          favicon: 'GET /favicon.ico',
         },
         connections: {
           d1: 'Task 2 automatic refresh API GET /api/website-sessions?limit=366, with labelled Task 2 snapshot fallback',
@@ -220,8 +246,8 @@ function startDashboardServer(options = {}) {
 
 function printBanner(url, connectorOptions = {}) {
   console.log('Hexaverse — CWS Communications Analytics Dashboard');
-  console.log('Milestone 2 · Task 4 · Subtask 3 — Show data source and refresh type');
-  console.log(`Base screen task ${connectors.SCREEN_TASK_REF} · Source/refresh task ${sourceRefresh.SOURCE_REFRESH_TASK_REF}`);
+  console.log('Milestone 2 · Task 4 — Build the dashboard view (Subtask 5: Test the dashboard with a teammate)');
+  console.log(`Base screen task ${connectors.SCREEN_TASK_REF} · Source/refresh task ${sourceRefresh.SOURCE_REFRESH_TASK_REF} · Data-safety task ${dataSafety.DATA_SAFETY_TASK_REF} · Walkthrough task ${walkthrough.WALKTHROUGH_TASK_REF}`);
   console.log('Selected measures: D1 Website Sessions (GA4, AUTOMATIC REFRESH) · D2 Email Open Rate (Flodesk, MANUAL UPLOAD)');
   console.log(`Dashboard screen: ${url}/dashboard`);
   console.log(`Dashboard JSON:   ${url}/api/dashboard`);

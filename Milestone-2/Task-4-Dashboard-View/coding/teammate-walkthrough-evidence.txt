@@ -1,0 +1,138 @@
+CWS ASIP — Milestone 2 Task 4 Subtask 5 — Teammate Walkthrough Evidence
+Task reference: TS2560 — Subtask 5: Test the dashboard with a teammate
+Rubric: Dashboard and data safety (20)
+Reporting month: 2026-11 (November 2026, IST)
+Walkthrough date: 2026-12-20
+Done when: A teammate has followed the dashboard flow and recorded any confusing labels, display problems or unresolved gaps.
+
+Reviewer: Independent non-builder teammate reviewer (fresh-context walkthrough)
+Independence: Did not build or modify the dashboard view; followed the rendered screen and API black-box as a first-time teammate.
+Environment: Local dashboard server in labelled fallback mode, system Chrome via Playwright at 1440x900 desktop and 390x844 mobile viewports, plus rendered HTML and /api/dashboard.
+Build reviewed: Task 4 dashboard after Subtask 4 (commit 54b4b72); re-tested after TS2560 fixes.
+Note: the walkthrough partner was an independent non-builder AI teammate reviewer in a fresh context using real system Chrome; UG-04 recommends a short human teammate re-test before formal sign-off.
+
+Labels preserved: SYNTHETIC DATASET. / SIMULATED / LIVE GA4: PENDING AUTHORIZATION / LIVE FLODESK: NOT CONNECTED
+No live platform connection or CWS approval is claimed. No donor records are included, referenced, written, or uploaded as evidence.
+
+Teammate flow tasks:
+- TW-FLOW-01 [PASS] Find the chosen measures on the screen
+    First pass: Found D1 Website Sessions and D2 Email Open Rate in the hero summary and in dedicated labelled panels.
+    After fixes: PASS — measures are named in the hero, the On this screen navigation, and the D1/D2 panel titles; anchors jump straight to each panel.
+- TW-FLOW-02 [PASS] Identify each measure data source
+    First pass: Found Google Analytics 4 (GA4) for D1 and Flodesk for D2 in the source/refresh strips and connection cards.
+    After fixes: PASS — source is shown beside each measure title, in the source/refresh strip, and in the connections panel.
+- TW-FLOW-03 [PASS] Understand automatic vs manual refresh type
+    First pass: Found Refresh type: Automatic for D1 and Refresh type: Manual for D2 beside each title, plus AUTOMATIC REFRESH / MANUAL UPLOAD badges.
+    After fixes: PASS — Automatic for D1 and Manual for D2 remain clear beside each measure title, with consistent AUTOMATIC REFRESH / MANUAL UPLOAD wording.
+- TW-FLOW-04 [PASS] Distinguish manual data and understand how it updates
+    First pass: D2 was marked SIMULATED and MANUAL UPLOAD, but the screen did not say how a manual upload happens or that Refresh data only reloads.
+    After fixes: PASS — D2 is visibly manual data; the panel explains that updates arrive only through a validated Task 3 manual CSV upload, that the dashboard does not pull from Flodesk, and that Reload screen does not upload data.
+- TW-FLOW-05 [PASS] Find last refreshed / last uploaded information and connection state
+    First pass: Found D1 last refreshed 2026-12-13 00:00:00 UTC and D2 last uploaded Not available — no manual upload batch connected in the fallback review pass, plus fallback badges and ECONNREFUSED reasons.
+    After fixes: PASS — timestamps, fallback badges, fallback reasons, and the D1 snapshot caveat are visible in the at-a-glance box, connection cards, and measure panels.
+- TW-FLOW-06 [PASS] Read the data labels and live-platform statuses
+    First pass: Found SYNTHETIC DATASET., SIMULATED, LIVE GA4: PENDING AUTHORIZATION, and LIVE FLODESK: NOT CONNECTED in the header, each panel, and the footer.
+    After fixes: PASS — all four labels remain visible and unchanged across the screen.
+- TW-FLOW-07 [PASS] Check the Email Open Rate headline caveat and formula status
+    First pass: Found the demonstration weighted headline, the pending CWS confirmation of the official monthly method (Assumption A-04), and the simple-average comparison.
+    After fixes: PASS — the caveat is clear and the raw review status code is now explained in plain language beside the A-04 note.
+- TW-FLOW-08 [PASS] Find the donor personal-data confirmation and safety rules
+    First pass: Found the DONOR PERSONAL DATA: NOT DISPLAYED pill and the TS2559 confirmation panel with DS-01 to DS-12.
+    After fixes: PASS — confirmation and rules remain visible, with rule notes rewritten for readers instead of exposing raw build notes.
+- TW-FLOW-09 [PASS] Check deferred measures for placeholder numbers
+    First pass: Found six deferred measures with reasons and revisit conditions and no placeholder numbers.
+    After fixes: PASS — deferred list is unchanged and now reachable from the On this screen navigation.
+- TW-FLOW-10 [PASS] Check page identity, wayfinding, mobile layout, and chart readability
+    First pass: Found stale Subtask 3 page branding, no in-page navigation on an ~8,700px page, horizontal overflow at 390px, tiny chart labels, and ambiguous reload wording.
+    After fixes: PASS — Task 4 branding, anchor navigation and skip link, responsive layout with zero horizontal overflow at 390px, larger chart labels, and a clear Reload screen control are in place.
+
+Recorded findings, fixes, and re-test evidence:
+- TW-F-01 [FIXED] Confusing label · Medium — Page identity still named Subtask 3
+    Finding: The browser title, hero eyebrow, and footer described the screen as a Subtask 3 deliverable, and /api/dashboard named only Subtask 2, so later Task 4 work was not reflected.
+    Fix applied: Updated the browser title, hero eyebrow, footer, server banner, and API metadata to Task 4 whole-view wording and added the Subtask 5 walkthrough reference TS2560.
+    Re-test evidence: Title, eyebrow, and footer now read Task 4 and include TS2560; API reports walkthroughTaskRef TS2560.
+- TW-F-02 [FIXED] Display problem · Medium — No wayfinding on a long page
+    Finding: The page was about 8,700px tall with no table of contents, skip link, or back-to-top link; opening the JSON output replaced the page with no return path.
+    Fix applied: Added a skip link, an On this screen sticky anchor navigation to the chosen measures, connections, deferred measures, data safety, and walkthrough record, back-to-top links, and made the JSON output open in a new tab.
+    Re-test evidence: All navigation anchors resolve to existing section ids; skip link and back-to-top are present; JSON link opens in a new tab.
+- TW-F-03 [FIXED] Display problem · High — Mobile layout overflowed horizontally
+    Finding: At 390px viewport width the document was about 566px wide, giving roughly 176px of horizontal scroll; campaign, deferred, and safety tables and some cards overflowed.
+    Fix applied: Added scroll wrappers around wide tables, min-width:0 on grid children, a one-column source/refresh strip below 700px, reduced page padding, and contained chart scrolling.
+    Re-test evidence: Re-tested at 390x844: document scroll width equals viewport width (zero horizontal overflow); wide tables scroll inside their own containers.
+- TW-F-04 [FIXED] Display problem · Medium-High — Chart axis and data labels were illegible
+    Finding: SVG text used 14 to 15.5 viewBox units, which rendered around 8px on desktop and around 5px on mobile, making chart labels hard to read.
+    Fix applied: Increased SVG axis, bar, value, and annotation font sizes to 19 to 21 viewBox units and gave charts a readable minimum width with contained horizontal scrolling on narrow screens.
+    Re-test evidence: Desktop rendered label size is about 10 to 12 CSS pixels (axis and data labels about 11 to 12); at 390px the chart scrolls inside its wrapper instead of shrinking to unreadable text.
+- TW-F-05 [FIXED] Confusing label · Medium — Refresh data label was ambiguous
+    Finding: The Refresh data control looked like it would fetch fresh platform data or trigger the D2 manual upload, but it only re-reads local outputs and reloads the page.
+    Fix applied: Renamed the control to Reload screen and added visible helper text stating that it re-reads local outputs and does not upload manual data.
+    Re-test evidence: Screen shows Reload screen and the helper sentence next to the control.
+- TW-F-06 [PARTIALLY_FIXED] Unresolved gap · Medium — Manual update procedure was missing on screen
+    Finding: D2 was labelled manual upload, but the screen did not explain where the manual upload happens or how an operator refreshes it.
+    Fix applied: Added a How manual data (D2) updates explanation inside the D2 panel naming the Task 3 manual CSV import route and stating that the dashboard does not pull from Flodesk; a direct upload control inside this dashboard remains out of scope (see UG-01).
+    Re-test evidence: D2 panel now names the Task 3 manual upload path and the reload limitation; no in-dashboard upload control was added.
+- TW-F-07 [FIXED] Confusing label · Medium — Build notes were shown as if they were user guidance
+    Finding: Safety cards displayed Enforced by notes mentioning tests and preview, the sensitive-data changes read like a build log, and DS-12 referred to the earlier planning preview.
+    Fix applied: Replaced raw build notes with concise On this screen summaries for DS-01 to DS-12, moved sensitive-data changes into a collapsed review record, and clarified DS-12 on the working screen.
+    Re-test evidence: Working screen shows reader-facing On this screen notes; raw implementation notes are not shown; changes sit inside a collapsed review record.
+- TW-F-08 [FIXED] Confusing label · Low — D1 fallback wording over-emphasised automatic refresh
+    Finding: In fallback mode, the at-a-glance last refreshed timestamp and collection mode did not repeat that no automatic API refresh was available, unlike the panel note.
+    Fix applied: When D1 uses its labelled snapshot, the at-a-glance box, connection card, and collection mode fact now state that it is a labelled snapshot with no automatic API refresh available.
+    Re-test evidence: Fallback screen repeats the snapshot caveat beside the D1 last-refreshed time; connected mode still shows the API refreshedAt time.
+- TW-F-09 [FIXED] Confusing label · Low — Terminology drift and unexplained status code
+    Finding: Connection cards used D2 MANUAL REFRESH and D1 AUTOMATIC SOURCE while panels used MANUAL UPLOAD and AUTOMATIC REFRESH; Assumption A-04 and the raw status code were unexplained.
+    Fix applied: Aligned connection-card kickers to D1 AUTOMATIC REFRESH and D2 MANUAL UPLOAD, added a plain-language explanation of Assumption A-04, and labelled the raw status code as a review status code.
+    Re-test evidence: Connection cards and measure panels use consistent Automatic refresh and Manual upload wording; A-04 and the status code are explained.
+- TW-F-10 [FIXED] Unresolved gap · Low — API omissions and missing favicon
+    Finding: /api/dashboard omitted the deferred measures and safety rules, and /favicon.ico returned 404.
+    Fix applied: Added walkthrough metadata, deferredMeasures, and dataSafetyRules to /api/dashboard, embedded an inline favicon, and added a 204 favicon route.
+    Re-test evidence: API includes deferredMeasures and dataSafetyRules; favicon route returns 204 and the page declares an inline icon.
+
+Unresolved gaps recorded:
+- UG-01 [MITIGATED_ON_SCREEN] No direct CSV upload control inside the dashboard — D2 manual data is still uploaded through the Task 3 manual import console/API, not from this screen. The D2 panel now says so clearly; an integrated upload control remains out of scope for Task 4.
+- UG-02 [OPEN_PENDING_CWS] Live GA4 and Flodesk access remains unavailable — No live GA4 authorization or Flodesk connection is configured or claimed. The screen shows the labelled SYNTHETIC DATASET. and SIMULATED data with LIVE GA4: PENDING AUTHORIZATION and LIVE FLODESK: NOT CONNECTED.
+- UG-03 [OPEN_PENDING_CWS] Official monthly Email Open Rate aggregation pending CWS — The demonstration weighted headline is a measured aggregate pending CWS confirmation of the official monthly method (Assumption A-04); the simple-average alternative is disclosed on screen.
+- UG-04 [RECOMMENDED_FOLLOW_UP] Follow-up human teammate re-test recommended — This walkthrough used an independent non-builder AI teammate reviewer in a fresh context with headless Chrome; a short human CWS or project-staff re-test is recommended before formal sign-off.
+
+Check results:
+PASS  TW-EV-01  Walkthrough metadata names TS2560, Subtask 5, done-when, rubric, and date
+      Detail: taskRef TS2560; subtask "Subtask 5: Test the dashboard with a teammate"; rubric "Dashboard and data safety (20)"; date 2026-12-20; done-when "A teammate has followed the dashboard flow and recorded any confusing labels, display problems or unresolved gaps."
+PASS  TW-EV-02  Independent non-builder reviewer profile and environment are recorded
+      Detail: Independent non-builder teammate reviewer (fresh-context walkthrough); Did not build or modify the dashboard view; followed the rendered screen and API black-box as a first-time teammate. Environment: Local dashboard server in labelled fallback mode, system Chrome via Playwright at 1440x900 desktop and 390x844 mobile viewports, plus rendered HTML and /api/dashboard.
+PASS  TW-EV-03  Teammate followed all 10 flow tasks and every task passes after fixes
+      Detail: 10/10 flow tasks passed after fixes
+PASS  TW-EV-04  10 findings recorded across confusing labels, display problems, and unresolved gaps
+      Detail: 10 findings: 5 confusing labels, 3 display problems, 2 unresolved gaps; severities high 1, medium 6, low 3
+PASS  TW-EV-05  Every finding records the fix applied and re-test evidence
+      Detail: TW-F-01:FIXED, TW-F-02:FIXED, TW-F-03:FIXED, TW-F-04:FIXED, TW-F-05:FIXED, TW-F-06:PARTIALLY_FIXED, TW-F-07:FIXED, TW-F-08:FIXED, TW-F-09:FIXED, TW-F-10:FIXED
+PASS  TW-EV-06  Fixes and unresolved gaps are separated honestly (9 fixed, 1 partial, 4 gaps listed)
+      Detail: findingsFixed 9; findingsPartiallyFixed 1; unresolvedGapCount 4; gaps UG-01(MITIGATED_ON_SCREEN), UG-02(OPEN_PENDING_CWS), UG-03(OPEN_PENDING_CWS), UG-04(RECOMMENDED_FOLLOW_UP)
+PASS  TW-EV-07  Confusing-label findings cover branding, refresh control, build notes, fallback wording, and A-04/status code
+      Detail: TW-F-01: Page identity still named Subtask 3 | TW-F-05: Refresh data label was ambiguous | TW-F-07: Build notes were shown as if they were user guidance | TW-F-08: D1 fallback wording over-emphasised automatic refresh | TW-F-09: Terminology drift and unexplained status code
+PASS  TW-EV-08  Display-problem findings cover wayfinding, mobile overflow, and chart label readability
+      Detail: TW-F-02: No wayfinding on a long page (Medium, FIXED) | TW-F-03: Mobile layout overflowed horizontally (High, FIXED) | TW-F-04: Chart axis and data labels were illegible (Medium-High, FIXED)
+PASS  TW-EV-09  Dashboard data model includes walkthrough metadata, deferred measures, and safety rules
+      Detail: walkthroughTaskRef TS2560; findingsRecorded 10; deferredMeasures 6; dataSafetyRules 12
+PASS  TW-EV-10  Rendered screen adds skip link, sticky On this screen nav, back-to-top links, and new-tab JSON link
+      Detail: anchor links 12; broken anchors 0; back-to-top links 5; nav targets 6/6
+PASS  TW-EV-11  Visible wording fixes are present on the rendered screen
+      Detail: Task 4 title/eyebrow; Reload screen + helper; D2 manual update guide; A-04 plain-language explanation and labelled review status code; D1 fallback snapshot caveat; AUTOMATIC REFRESH / MANUAL UPLOAD aligned
+PASS  TW-EV-12  Reader-facing safety notes replace raw build notes and changes sit in a collapsed review record
+      Detail: On-this-screen rule notes 12/12; raw "Enforced by:" false; collapsed review record true
+PASS  TW-EV-13  Teammate walkthrough record is visible on the screen and in saved HTML/JSON
+      Detail: walkthrough section present; findings TW-F-01 to TW-F-10 and gaps UG-01 to UG-04 rendered; footer walkthrough task ref TS2560
+PASS  TW-EV-14  Saved dashboard outputs include TS2560 metadata and the walkthrough record
+      Detail: public/dashboard.html bytes 87786; public/dashboard-data.json walkthroughTaskRef TS2560, findings 10, deferred 6, safety rules 12
+PASS  TW-EV-15  Required labels, figures, 30 daily rows, and 5 campaign rows remain intact with no placeholder values
+      Detail: labels intact; figures 16,381 / 39.82% / 39.00% intact; daily rows 30; campaign ids 5
+PASS  TW-EV-16  No email-like or phone-like patterns and no cross-platform totals in rendered or saved outputs
+      Detail: email-like false; phone-like false; cross-platform totals false
+PASS  TW-EV-17  Dashboard server serves the walkthrough screen, TS2560 headers, walkthrough API metadata, and a 204 favicon
+      Detail: page HTTP 200; headers TS2557/TS2558/TS2559/TS2560; favicon HTTP 204; health/api/dashboard walkthroughTaskRef TS2560/TS2560/TS2560
+
+Result: PASSED — 17/17 checks passed.
+Teammate followed dashboard flow: YES
+Confusing labels recorded: YES (5)
+Display problems recorded: YES (3)
+Unresolved gaps recorded: YES (4)
+Findings fixed after re-test: 9; partially fixed: 1; unresolved gaps remaining: 4

@@ -166,7 +166,7 @@ test('fallback mode uses labelled Task 2 snapshot and Task 3 sample with visible
   for (const required of [
     'WORKING DASHBOARD SCREEN',
     'CWS Communications Analytics Dashboard — November 2026',
-    'Task 4 Subtask 3',
+    'Task 4 — build the dashboard view',
     'D1 · SOURCE &amp; REFRESH',
     'D2 · SOURCE &amp; REFRESH',
     'Refresh type: Automatic',
