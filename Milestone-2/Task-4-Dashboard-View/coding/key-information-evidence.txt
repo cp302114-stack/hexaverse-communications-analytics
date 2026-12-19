@@ -1,5 +1,5 @@
 Task 4 Subtask 1 — dashboard key information evidence
-Captured at: 2026-12-19T15:36:54.997Z
+Captured at: 2026-12-19T18:42:37.388Z
 Node version: v24.16.0
 Task reference: TS2556 · Milestone 2 · Task 4: Build the dashboard view · Subtask 1: Choose the dashboard's key information
 Rubric: Dashboard and data safety (20)

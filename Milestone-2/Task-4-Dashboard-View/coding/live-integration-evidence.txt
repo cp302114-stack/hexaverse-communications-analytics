@@ -1,33 +1,33 @@
 Task 4 Subtask 3 — live integration evidence with real Task 2 and Task 3 services
-Captured at: 2026-12-19T15:36:55.532Z
+Captured at: 2026-12-19T18:42:40.805Z
 Node version: v24.16.0
 Base screen task: TS2557 · Source/refresh task: TS2558
 
 1. Real Task 2 automatic refresh API (Express + throwaway local PostgreSQL 18)
-   POST http://127.0.0.1:54883/api/refresh/website-sessions -> HTTP 200 · status SUCCESS
+   POST http://127.0.0.1:56392/api/refresh/website-sessions -> HTTP 200 · status SUCCESS
       inputMode: INJECTED_TEST_PAYLOAD · date range: 2026-11-01 to 2026-11-30
       inserted: 30 · updated: 0 · sourceLabel: SYNTHETIC DATASET.
-   GET http://127.0.0.1:54883/api/website-sessions?limit=366 -> HTTP 200 · count 30
+   GET http://127.0.0.1:56392/api/website-sessions?limit=366 -> HTTP 200 · count 30
 PASS  Real Task 2 API refreshed and returned 30 stored November 2026 synthetic daily rows
 
 2. Real Task 3 manual import server (in-memory store, real CSV upload route)
-   POST http://127.0.0.1:54886/api/manual-imports/flodesk-email-open-rate -> HTTP 200 · status SUCCESS
+   POST http://127.0.0.1:56395/api/manual-imports/flodesk-email-open-rate -> HTTP 200 · status SUCCESS
       importBatchId: MIMP-0001 · fileName: flodesk-email-open-rate-2026-11-SIMULATED.csv · reportingPeriod: 2026-11
       received: 5 · inserted: 5 · dataLabel: SIMULATED
-   GET http://127.0.0.1:54886/api/dashboard/email-open-rate?reportingPeriod=2026-11 -> HTTP 200 · status OK · campaigns 5
+   GET http://127.0.0.1:56395/api/dashboard/email-open-rate?reportingPeriod=2026-11 -> HTTP 200 · status OK · campaigns 5
 PASS  Real Task 3 manual upload route accepted the SIMULATED sample and served 5 campaigns from its dashboard API
 
 3. Dashboard screen connected to the real local Task 2 and Task 3 services
-   GET http://127.0.0.1:54889/api/dashboard -> HTTP 200
+   GET http://127.0.0.1:56398/api/dashboard -> HTTP 200
    D1: CONNECTED · TASK 2 AUTOMATIC REFRESH API · sessions 16381 · SYNTHETIC DATASET. · LIVE GA4: PENDING AUTHORIZATION
-      source/refresh: Google Analytics 4 (GA4) · AUTOMATIC REFRESH · last refreshed 2026-12-19 15:37:01 UTC
+      refresh type: Automatic (AUTOMATIC REFRESH) · source Google Analytics 4 (GA4) · last refreshed 2026-12-19 18:42:47 UTC
    D2: CONNECTED · TASK 3 MANUAL IMPORT API · headline 39.82% · batch MIMP-0001 · SIMULATED · LIVE FLODESK: NOT CONNECTED
-      source/refresh: Flodesk · MANUAL UPLOAD · last uploaded 2026-12-19 15:37:01 UTC
+      refresh type: Manual (MANUAL UPLOAD) · source Flodesk · last uploaded 2026-12-19 18:42:47 UTC
 PASS  Dashboard screen reads the real Task 2 API output: D1 CONNECTED, 16,381 sessions across 30 November days
 PASS  Dashboard screen reads the real Task 3 manual import API output: D2 CONNECTED, 39.82% and real import batch ID
 PASS  Rendered dashboard HTML shows both real connections, verified values, honest labels, and no fallback badges
 PASS  Live-connected rendered dashboard HTML contains no personal-data patterns or placeholder values
-PASS  Live-connected screen labels each measure with source and refresh type, showing real Task 2 refresh and Task 3 manual upload timestamps
+PASS  Live-connected screen labels each measure Automatic or Manual, with source, refresh type, and real refresh/upload timestamps
 
 4. Result
    Checks passed: 7/7

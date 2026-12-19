@@ -29,6 +29,8 @@ test('fallback source and refresh summary identifies D1 automatic and D2 manual 
   assert.equal(summary.websiteSessions.sourcePlatform, 'Google Analytics 4 (GA4)');
   assert.equal(summary.websiteSessions.refreshMode, 'AUTOMATIC');
   assert.equal(summary.websiteSessions.refreshModeDisplay, 'AUTOMATIC REFRESH');
+  assert.equal(summary.websiteSessions.refreshTypeLabel, 'Automatic');
+  assert.equal(summary.websiteSessions.refreshTypeDetail, 'Automatic refresh');
   assert.equal(summary.websiteSessions.isManual, false);
   assert.equal(summary.websiteSessions.lastRefreshAt, '2026-12-13T00:00:00.000Z');
   assert.equal(summary.websiteSessions.lastRefreshLabel, '2026-12-13 00:00:00 UTC');
@@ -37,6 +39,8 @@ test('fallback source and refresh summary identifies D1 automatic and D2 manual 
   assert.equal(summary.emailOpenRate.sourcePlatform, 'Flodesk');
   assert.equal(summary.emailOpenRate.refreshMode, 'MANUAL');
   assert.equal(summary.emailOpenRate.refreshModeDisplay, 'MANUAL UPLOAD');
+  assert.equal(summary.emailOpenRate.refreshTypeLabel, 'Manual');
+  assert.equal(summary.emailOpenRate.refreshTypeDetail, 'Manual upload');
   assert.equal(summary.emailOpenRate.isManual, true);
   assert.equal(summary.emailOpenRate.lastRefreshKind, 'UPLOADED');
   assert.equal(summary.emailOpenRate.lastRefreshAt, null);

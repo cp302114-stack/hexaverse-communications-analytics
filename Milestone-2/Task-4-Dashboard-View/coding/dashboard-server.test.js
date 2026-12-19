@@ -168,6 +168,10 @@ test('fallback mode uses labelled Task 2 snapshot and Task 3 sample with visible
     'Task 4 Subtask 3',
     'D1 · SOURCE &amp; REFRESH',
     'D2 · SOURCE &amp; REFRESH',
+    'Refresh type: Automatic',
+    'Refresh type: Manual',
+    'data-refresh-type="automatic"',
+    'data-refresh-type="manual"',
     'AUTOMATIC REFRESH',
     'MANUAL UPLOAD',
     'Last refreshed',
@@ -227,9 +231,11 @@ test('fallback mode uses labelled Task 2 snapshot and Task 3 sample with visible
   assert.equal(data.sourceRefreshTaskRef, 'TS2558');
   assert.equal(data.sourceRefresh.websiteSessions.refreshMode, 'AUTOMATIC');
   assert.equal(data.sourceRefresh.websiteSessions.refreshModeDisplay, 'AUTOMATIC REFRESH');
+  assert.equal(data.sourceRefresh.websiteSessions.refreshTypeLabel, 'Automatic');
   assert.equal(data.sourceRefresh.websiteSessions.lastRefreshLabel, '2026-12-13 00:00:00 UTC');
   assert.equal(data.sourceRefresh.emailOpenRate.refreshMode, 'MANUAL');
   assert.equal(data.sourceRefresh.emailOpenRate.refreshModeDisplay, 'MANUAL UPLOAD');
+  assert.equal(data.sourceRefresh.emailOpenRate.refreshTypeLabel, 'Manual');
   assert.match(data.sourceRefresh.emailOpenRate.lastRefreshLabel, /Not available — no manual upload batch connected/);
 });
 
@@ -336,6 +342,8 @@ test('both upstreams connected shows both live local outputs and connected summa
     '19,381',
     '42.26%',
     'MIMP-0007',
+    'Refresh type: Automatic',
+    'Refresh type: Manual',
     'AUTOMATIC REFRESH',
     'MANUAL UPLOAD',
     '2026-12-19 10:15:00 UTC',
@@ -518,6 +526,8 @@ test('saved working screen snapshot exists, is current in structure, and carries
     '39.82%',
     'D1 · SOURCE &amp; REFRESH',
     'D2 · SOURCE &amp; REFRESH',
+    'Refresh type: Automatic',
+    'Refresh type: Manual',
     'AUTOMATIC REFRESH',
     'MANUAL UPLOAD',
     'Last refreshed',
@@ -554,6 +564,8 @@ test('saved working screen snapshot exists, is current in structure, and carries
   assert.ok(['CONNECTED', 'FALLBACK'].includes(data.connections.emailOpenRate.status));
   assert.equal(data.sourceRefreshTaskRef, 'TS2558');
   assert.equal(data.sourceRefresh.websiteSessions.refreshModeDisplay, 'AUTOMATIC REFRESH');
+  assert.equal(data.sourceRefresh.websiteSessions.refreshTypeLabel, 'Automatic');
   assert.equal(data.sourceRefresh.emailOpenRate.refreshModeDisplay, 'MANUAL UPLOAD');
+  assert.equal(data.sourceRefresh.emailOpenRate.refreshTypeLabel, 'Manual');
   assert.equal(register.DATA_SAFETY_RULES.length, 12);
 });

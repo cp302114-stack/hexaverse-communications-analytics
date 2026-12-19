@@ -4,7 +4,7 @@ This folder contains the zero-dependency Node.js code, generated outputs, tests,
 
 - **Subtask 1 — Choose the dashboard's key information (TS2556):** key information register and intended display preview.
 - **Subtask 2 — Build the dashboard screen (TS2557):** working dashboard screen around D1 Website Sessions and D2 Email Open Rate, connected to the Task 2 automatic refresh output and Task 3 manual import output where available, with honest labelled fallbacks and visible reasons when an output is not ready.
-- **Subtask 3 — Show data source and refresh type (TS2558):** visible source/refresh strip beside each measure, explicit automatic vs manual refresh, last refreshed/uploaded timestamps where available, and the same provenance in the dashboard API and saved data output.
+- **Subtask 3 — Show data source and refresh type (TS2558):** clear `Refresh type: Automatic` / `Refresh type: Manual` badge beside each measure title, visible source/refresh strip inside each measure card, explicit automatic vs manual refresh, last refreshed/uploaded timestamps where available, and the same provenance in the dashboard API and saved data output.
 
 > **WORKING SCREEN WITH LABELLED SYNTHETIC / SIMULATED DATA.** `public/dashboard.html` (and the server at `/dashboard`) renders only the Task 2 synthetic GA4-style Website Sessions data (`SYNTHETIC DATASET.`, `LIVE GA4: PENDING AUTHORIZATION`) and the Task 3 simulated Flodesk campaign sample (`SIMULATED`, `LIVE FLODESK: NOT CONNECTED`). No live GA4 or Flodesk connection is claimed. No figure is invented; fallback reasons are shown on screen.
 
@@ -106,17 +106,18 @@ The screen loads upstream values fresh on each `/api/dashboard` or `/dashboard` 
 
 `dashboard-source-refresh.js` builds a summary with `taskRef: TS2558` and two display entries:
 
-| Display | Source | Refresh mode | Last refreshed / uploaded | Route |
-|---|---|---|---|---|
-| D1 Website Sessions | Google Analytics 4 (GA4), automatic synthetic GA4-style test route | `AUTOMATIC REFRESH` (`isManual: false`) | Latest Task 2 `refreshedAt` when connected; labelled snapshot `generated_at` (`2026-12-13 00:00:00 UTC`) in fallback; `Not available` if invalid | Task 2 automatic refresh API `GET /api/website-sessions?limit=366` |
-| D2 Email Open Rate | Flodesk, campaign performance CSV (manual upload) | `MANUAL UPLOAD` (`isManual: true`) | Task 3 batch `importedAt` plus batch ID and file name when connected; `Not available — no manual upload batch connected` in fallback | Task 3 manual CSV import API; the dashboard does not pull from Flodesk automatically |
+| Display | Title refresh-type label | Source | Refresh mode | Last refreshed / uploaded | Route |
+|---|---|---|---|---|---|
+| D1 Website Sessions | `Refresh type: Automatic` (`refreshTypeLabel: Automatic`) | Google Analytics 4 (GA4), automatic synthetic GA4-style test route | `Automatic` · `AUTOMATIC REFRESH` (`isManual: false`) | Latest Task 2 `refreshedAt` when connected; labelled snapshot `generated_at` (`2026-12-13 00:00:00 UTC`) in fallback; `Not available` if invalid | Task 2 automatic refresh API `GET /api/website-sessions?limit=366` |
+| D2 Email Open Rate | `Refresh type: Manual` (`refreshTypeLabel: Manual`) | Flodesk, campaign performance CSV (manual upload) | `Manual` · `MANUAL UPLOAD` (`isManual: true`) | Task 3 batch `importedAt` plus batch ID and file name when connected; `Not available — no manual upload batch connected` in fallback | Task 3 manual CSV import API; the dashboard does not pull from Flodesk automatically |
 
-`build-dashboard.js` renders both entries as visible `.source-refresh` strips inside the D1 and D2 cards. `GET /api/dashboard` and `public/dashboard-data.json` carry the same object under `sourceRefresh`.
+`build-dashboard.js` renders a prominent `.measure-refresh` badge beside each measure title (`aria-label="Refresh type: Automatic"` / `aria-label="Refresh type: Manual"`; cards carry `data-refresh-type="automatic"` / `"manual"`) and both entries as visible `.source-refresh` strips inside the D1 and D2 cards. `GET /api/dashboard` and `public/dashboard-data.json` carry the same object under `sourceRefresh`.
 
 ## What the working screen shows
 
 - **Data connections panel:** the two connection cards for D1 and D2 with connected/fallback badge, origin used, endpoint tried, checked time, last refresh info, data label, live connection status, and fallback reason when used.
-- **Source/refresh strips:** directly inside each measure card, D1 shows `Google Analytics 4 (GA4)` · `AUTOMATIC REFRESH` · last refreshed; D2 shows `Flodesk` · `MANUAL UPLOAD` · last uploaded/batch or an explicit no-upload note.
+- **Measure title labels:** directly beside the D1 title is a green `Refresh type: Automatic` badge; directly beside the D2 title is a gold `Refresh type: Manual` badge. Both cards also expose `data-refresh-type`.
+- **Source/refresh strips:** directly inside each measure card, D1 shows `Google Analytics 4 (GA4)` · `Refresh type: Automatic` · `AUTOMATIC REFRESH` · last refreshed; D2 shows `Flodesk` · `Refresh type: Manual` · `MANUAL UPLOAD` · last uploaded/batch or an explicit no-upload note.
 - **D1 Website Sessions panel:** KPI card (**16,381** sessions, 30/30 days, average 546.03/day, peak 674 on 2026-11-25, low 358 on 2026-11-08, weekday average 593.62, weekend average 435) + zero-based daily line chart + accessible 30-row daily table; who will use it, what it helps them understand, why this display, what it must not imply.
 - **D2 Email Open Rate panel:** featured **39.82%** demonstration weighted aggregation (`SUM(unique_opens) / SUM(emails_delivered) × 100`; simple average 39.00%; pending CWS confirmation, Assumption A-04) + campaign horizontal bar chart ordered by send date (0–100% x-axis) + accessible 5-campaign table with reported vs computed rates and MATCH chips; users, understanding, rationale, guardrails.
 - **Deferred measures:** the other 5 core metrics and supporting YouTube Watch Time with reasons and revisit conditions, no placeholder numbers.

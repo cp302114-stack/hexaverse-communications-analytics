@@ -106,19 +106,19 @@ Run the refresh successfully, then test a safe failure case, such as unavailable
 
 ### 2.3 Working dashboard screen showing the successful refresh output
 
-The working dashboard screen built in Task 4, Subtask 2 (`TS2557`) is included in this deliverable so the successful refresh output and its safe-failure behaviour are visible on screen. The screen displays the two chosen measures from Task 4, Subtask 1: **D1 Website Sessions** from the Task 2 automatic refresh API tested in this subtask, and **D2 Email Open Rate** from the Task 3 manual import API. A saved copy is `dashboard-screen/dashboard-screen.html`, with provenance in `dashboard-screen/README.md`.
+The working dashboard screen built in Task 4, Subtask 2 (`TS2557`) with the Task 4, Subtask 3 (`TS2558`) source and refresh labels is included in this deliverable so the successful refresh output and its safe-failure behaviour are visible on screen. The screen displays the two chosen measures from Task 4, Subtask 1: **D1 Website Sessions** from the Task 2 automatic refresh API tested in this subtask, labelled `Refresh type: Automatic`, and **D2 Email Open Rate** from the Task 3 manual import API, labelled `Refresh type: Manual`. Each title-level badge is accompanied by a visible source/refresh strip inside its card. A saved copy is `dashboard-screen/dashboard-screen.html`, with provenance in `dashboard-screen/README.md`.
 
 ![Working dashboard screen connected to the local Task 2 automatic refresh API and Task 3 manual import API](../screenshots/12-dashboard-screen-connected.png)
 
-*Figure 1. Working dashboard screen connected to the real local Task 2 API (throwaway PostgreSQL cluster after the successful 30-row refresh) and Task 3 manual upload server, displaying D1 Website Sessions (16,381) and D2 Email Open Rate (39.82%) with labels and live-platform statuses.*
+*Figure 1. Working dashboard screen connected to the real local Task 2 API (throwaway PostgreSQL cluster after the successful 30-row refresh) and Task 3 manual upload server, displaying D1 Website Sessions (16,381) with a `Refresh type: Automatic` badge and D2 Email Open Rate (39.82%) with a `Refresh type: Manual` badge, plus labels and live-platform statuses.*
 
 ![D1 Website Sessions panel](../screenshots/14-dashboard-screen-website-sessions.png)
 
-*Figure 2. D1 Website Sessions panel: 16,381 sessions across 30/30 November 2026 days, zero-based daily line chart, 30-row table, `SYNTHETIC DATASET.` label, and `LIVE GA4: PENDING AUTHORIZATION` status.*
+*Figure 2. D1 Website Sessions panel: `Refresh type: Automatic` badge beside the title, source/refresh strip with `Automatic` (`AUTOMATIC REFRESH`) and last refreshed time, 16,381 sessions across 30/30 November 2026 days, zero-based daily line chart, 30-row table, `SYNTHETIC DATASET.` label, and `LIVE GA4: PENDING AUTHORIZATION` status.*
 
 ![D2 Email Open Rate panel](../screenshots/15-dashboard-screen-email-open-rate.png)
 
-*Figure 3. D2 Email Open Rate panel: 39.82% demonstration weighted aggregation (8,143 / 20,450), simple average 39.00%, 0–100% campaign bar chart, 5-campaign table, `SIMULATED` label, `LIVE FLODESK: NOT CONNECTED` status, and Assumption A-04 caveat.*
+*Figure 3. D2 Email Open Rate panel: `Refresh type: Manual` badge beside the title, `MANUAL UPLOAD` source/refresh strip with batch, file, and upload time, 39.82% demonstration weighted aggregation (8,143 / 20,450), simple average 39.00%, 0–100% campaign bar chart, 5-campaign table, `SIMULATED` label, `LIVE FLODESK: NOT CONNECTED` status, and Assumption A-04 caveat.*
 
 | Screen view | What it demonstrates | Location |
 |---|---|---|

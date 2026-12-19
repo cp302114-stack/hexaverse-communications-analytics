@@ -177,9 +177,9 @@ async function main() {
     const html = await (await fetch(`${dashboard.url}/dashboard`)).text();
     info(`GET ${dashboard.url}/api/dashboard -> HTTP ${dashRes.status}`);
     info(`D1: ${dashBody.connections.websiteSessions.badge} · sessions ${dashBody.websiteSessions.totals.sessions} · ${dashBody.websiteSessions.dataLabel} · ${dashBody.websiteSessions.liveStatusLabel}`);
-    info(`   source/refresh: ${dashBody.sourceRefresh.websiteSessions.sourcePlatform} · ${dashBody.sourceRefresh.websiteSessions.refreshModeDisplay} · last refreshed ${dashBody.sourceRefresh.websiteSessions.lastRefreshLabel}`);
+    info(`   refresh type: ${dashBody.sourceRefresh.websiteSessions.refreshTypeLabel} (${dashBody.sourceRefresh.websiteSessions.refreshModeDisplay}) · source ${dashBody.sourceRefresh.websiteSessions.sourcePlatform} · last refreshed ${dashBody.sourceRefresh.websiteSessions.lastRefreshLabel}`);
     info(`D2: ${dashBody.connections.emailOpenRate.badge} · headline ${dashBody.emailOpenRate.totals.weightedOpenRateDisplay} · batch ${dashBody.connections.emailOpenRate.batch && dashBody.connections.emailOpenRate.batch.batchId} · ${dashBody.emailOpenRate.dataLabel} · ${dashBody.emailOpenRate.liveStatusLabel}`);
-    info(`   source/refresh: ${dashBody.sourceRefresh.emailOpenRate.sourcePlatform} · ${dashBody.sourceRefresh.emailOpenRate.refreshModeDisplay} · last uploaded ${dashBody.sourceRefresh.emailOpenRate.lastRefreshLabel}`);
+    info(`   refresh type: ${dashBody.sourceRefresh.emailOpenRate.refreshTypeLabel} (${dashBody.sourceRefresh.emailOpenRate.refreshModeDisplay}) · source ${dashBody.sourceRefresh.emailOpenRate.sourcePlatform} · last uploaded ${dashBody.sourceRefresh.emailOpenRate.lastRefreshLabel}`);
     check(
       dashBody.connections.websiteSessions.status === 'CONNECTED' &&
         dashBody.connections.websiteSessions.mode === 'AUTOMATIC_REFRESH_API' &&
@@ -216,13 +216,17 @@ async function main() {
     check(
       dashBody.sourceRefreshTaskRef === 'TS2558' &&
         dashBody.sourceRefresh.websiteSessions.refreshModeDisplay === 'AUTOMATIC REFRESH' &&
+        dashBody.sourceRefresh.websiteSessions.refreshTypeLabel === 'Automatic' &&
         dashBody.sourceRefresh.emailOpenRate.refreshModeDisplay === 'MANUAL UPLOAD' &&
+        dashBody.sourceRefresh.emailOpenRate.refreshTypeLabel === 'Manual' &&
         html.includes('D1 · SOURCE &amp; REFRESH') &&
         html.includes('D2 · SOURCE &amp; REFRESH') &&
+        html.includes('aria-label="Refresh type: Automatic"') &&
+        html.includes('aria-label="Refresh type: Manual"') &&
         html.includes('Last uploaded') &&
         html.includes(dashBody.sourceRefresh.emailOpenRate.lastRefreshLabel) &&
         /MIMP-\d{4}/.test(dashBody.sourceRefresh.emailOpenRate.lastRefreshNote),
-      'Live-connected screen labels each measure with source and refresh type, showing real Task 2 refresh and Task 3 manual upload timestamps',
+      'Live-connected screen labels each measure Automatic or Manual, with source, refresh type, and real refresh/upload timestamps',
     );
 
     lines.push('');

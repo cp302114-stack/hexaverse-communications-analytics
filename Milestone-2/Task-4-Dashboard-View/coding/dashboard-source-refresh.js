@@ -24,6 +24,8 @@ function buildWebsiteSessionsRefresh(model, connection) {
     sourceDetail: 'Automatic synthetic GA4-style test route',
     refreshMode: 'AUTOMATIC',
     refreshModeDisplay: 'AUTOMATIC REFRESH',
+    refreshTypeLabel: 'Automatic',
+    refreshTypeDetail: 'Automatic refresh',
     isManual: false,
     refreshRoute: connected
       ? 'Task 2 automatic refresh API (GET /api/website-sessions?limit=366)'
@@ -54,6 +56,8 @@ function buildEmailOpenRateRefresh(model, connection) {
     sourceDetail: 'Flodesk campaign performance CSV (manual upload)',
     refreshMode: 'MANUAL',
     refreshModeDisplay: 'MANUAL UPLOAD',
+    refreshTypeLabel: 'Manual',
+    refreshTypeDetail: 'Manual upload',
     isManual: true,
     refreshRoute: 'Task 3 manual CSV import API',
     refreshExplanation:

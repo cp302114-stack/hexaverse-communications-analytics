@@ -4,7 +4,7 @@ This folder contains the **Milestone 2, Task 4** deliverables for the Hexaverse 
 
 - **Subtask 1 — Choose the dashboard's key information (TS2556):** used the agreed metric definitions (Task 1 Subtask 3) and source map (Task 1 Subtask 4) to select the measures this first dashboard will show, chose a clear chart or display for each, and recorded who will use it and what it should help them understand.
 - **Subtask 2 — Build the dashboard screen (TS2557):** built the working dashboard screen around the two chosen measures, connected it to the Task 2 automatic refresh output and the Task 3 manual import output where available, and fell back to the already-available labelled snapshot or sample with an explicit visible reason when an output is not ready.
-- **Subtask 3 — Show data source and refresh type (TS2558):** added a visible source-and-refresh label directly beside each measure, marked D2 as a manual upload, showed the last refreshed/uploaded time where available, and exposed the same provenance through the dashboard API and saved snapshot.
+- **Subtask 3 — Show data source and refresh type (TS2558):** added a clear `Refresh type: Automatic` / `Refresh type: Manual` badge directly beside each measure title, a visible source-and-refresh label inside each measure panel, a manual-upload marking on D2, and last refreshed/uploaded time where available; exposed the same provenance through the dashboard API and saved snapshot.
 
 **Reporting month:** November 2026 (`2026-11`), standard calendar month in IST. **Rubric:** Dashboard and data safety (20).
 
@@ -30,14 +30,14 @@ The connectors validate the exact upstream contract before displaying anything: 
 
 ## Source and refresh labels beside each measure (Subtask 3)
 
-Every displayed measure now has a visible **SOURCE & REFRESH** strip directly inside its panel, beneath the measure title:
+Every displayed measure now has a prominent **Refresh type** badge directly beside its title — `Refresh type: Automatic` for D1 (green) and `Refresh type: Manual` for D2 (gold) — plus a visible **SOURCE & REFRESH** strip directly inside its panel, beneath the title:
 
-| Display | Source shown | Refresh type shown | Last refreshed / uploaded shown | Additional provenance |
-|---|---|---|---|---|
-| **D1 Website Sessions** | `Google Analytics 4 (GA4)` · automatic synthetic GA4-style test route | `AUTOMATIC REFRESH` | Latest Task 2 `refreshedAt` when connected; snapshot `generated_at` (`2026-12-13 00:00:00 UTC`) in fallback | Refresh route names `GET /api/website-sessions?limit=366` when connected |
-| **D2 Email Open Rate** | `Flodesk` · campaign performance CSV (manual upload) | `MANUAL UPLOAD` | Task 3 import `importedAt` when connected; `Not available — no manual upload batch connected` in fallback | Batch ID and uploaded file name when connected |
+| Display | Refresh type label beside title | Source shown | Refresh type in strip | Last refreshed / uploaded shown | Additional provenance |
+|---|---|---|---|---|---|
+| **D1 Website Sessions** | `Refresh type: Automatic` | `Google Analytics 4 (GA4)` · automatic synthetic GA4-style test route | `Automatic` (`AUTOMATIC REFRESH`) | Latest Task 2 `refreshedAt` when connected; snapshot `generated_at` (`2026-12-13 00:00:00 UTC`) in fallback | Refresh route names `GET /api/website-sessions?limit=366` when connected |
+| **D2 Email Open Rate** | `Refresh type: Manual` | `Flodesk` · campaign performance CSV (manual upload) | `Manual` (`MANUAL UPLOAD`) | Task 3 import `importedAt` when connected; `Not available — no manual upload batch connected` in fallback | Batch ID and uploaded file name when connected |
 
-The D2 strip states that the dashboard does not pull from Flodesk automatically. The same provenance is carried in `GET /api/dashboard` under `sourceRefresh`, with `sourceRefreshTaskRef: TS2558`, and in the saved `coding/public/dashboard-data.json`.
+The D2 strip states that the dashboard does not pull from Flodesk automatically, and its card pill reads `FLODESK · MANUAL UPLOAD`. The same provenance is carried in `GET /api/dashboard` under `sourceRefresh` (including `refreshTypeLabel: Automatic` / `Manual`), with `sourceRefreshTaskRef: TS2558`, and in the saved `coding/public/dashboard-data.json`.
 
 ## Folder guide
 
@@ -55,7 +55,7 @@ The D2 strip states that the dashboard does not pull from Flodesk automatically.
 | `coding/public/key-information-preview.html` | Subtask 1 intended display plan preview with D1 and D2 panels, SVG charts, accessible tables, deferred list, and safety rules |
 | `coding/dashboard-connectors.js` | Subtask 2 connectors to the Task 2 and Task 3 HTTP APIs, strict response-contract parsers, labelled fallback loaders, and dashboard data model with Subtask 3 source/refresh summary |
 | `coding/dashboard-source-refresh.js` | Subtask 3 source/refresh model: D1 automatic GA4 route, D2 manual Flodesk upload, refresh timestamps, batch/file provenance, and done-when statement |
-| `coding/build-dashboard.js` | Working screen HTML renderer: connection cards, visible D1/D2 source-and-refresh strips, D1/D2 panels, inline SVG line and bar charts, accessible tables, deferred table, safety rules, labels, fallback notices, refresh button |
+| `coding/build-dashboard.js` | Working screen HTML renderer: connection cards, title-level `Refresh type: Automatic` / `Refresh type: Manual` badges, visible D1/D2 source-and-refresh strips, D1/D2 panels, inline SVG line and bar charts, accessible tables, deferred table, safety rules, labels, fallback notices, refresh button |
 | `coding/dashboard-server.js` | HTTP server: `GET /dashboard`, `/dashboard.html`, `/`, `/api/dashboard`, `/api/health`, `GET /api`; fresh upstream read per request; safe response headers including `X-ASIP-Source-Refresh-Task: TS2558` |
 | `coding/build-dashboard-snapshot.js` | Writes the saved working screen `coding/public/dashboard.html` and data output `coding/public/dashboard-data.json`, including `sourceRefresh` |
 | `coding/public/dashboard.html` | Saved working dashboard screen (open in any browser); fallback captions when local upstream APIs are not running |

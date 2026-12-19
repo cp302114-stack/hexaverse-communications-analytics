@@ -8,9 +8,9 @@
 
 **Milestone 2 — Task 4 — Subtask 2**
 
-**Dashboard Screen Documentation · Chosen Measures Display · Connection and Fallback Behaviour · Inclusion in Task 2 Subtasks 3–4**
+**Dashboard Screen Documentation · Chosen Measures Display · Automatic/Manual Refresh Labels · Connection and Fallback Behaviour · Inclusion in Task 2 Subtasks 3–4**
 
-**Document version 1.0 · 19 December 2026**
+**Document version 1.1 · 20 December 2026**
 
 **Document control**
 
@@ -21,12 +21,13 @@
 | Milestone / Task | Milestone 2, Task 4 — Build the Dashboard View |
 | Subtask covered | Subtask 2 — Build the dashboard screen (TS2557) |
 | Document purpose | Document the Task 4, Subtask 2 working dashboard screen built around the chosen measures and record its inclusion in the Task 2 Subtasks 3–4 deliverable so the screen is visible alongside the refresh work |
-| Document version | 1.0 |
-| Date | 19 December 2026 |
+| Document version | 1.1 |
+| Date | 20 December 2026 |
 | Client | Centre for Wildlife Studies |
 | Chosen measures shown | D1 Website Sessions and D2 Email Open Rate |
 | D1 source and label | Task 2 automatic synthetic GA4-style source — `SYNTHETIC DATASET.` · `LIVE GA4: PENDING AUTHORIZATION` |
 | D2 source and label | Task 3 manual Flodesk campaign CSV import — `SIMULATED` · `LIVE FLODESK: NOT CONNECTED` |
+| Refresh-type labels | `Refresh type: Automatic` beside the D1 Website Sessions title (green badge) and `Refresh type: Manual` beside the D2 Email Open Rate title (gold badge), each with a matching field in its visible source/refresh strip |
 | Screen ownership | Screen implementation is authored and maintained under Task 4, Subtask 2 (`TS2557`); the saved copy and captures are also included in the Task 2 Subtasks 3–4 deliverable for evaluation visibility |
 | Status | Added, documented, mirrored, and pushed to GitHub |
 
@@ -99,32 +100,32 @@ No figure on the screen is invented or hard-coded as an unlabelled live value. D
 
 ![Working dashboard screen connected to the local Task 2 automatic refresh API and Task 3 manual import API](../screenshots/12-dashboard-screen-connected.png)
 
-*Figure 1. Working dashboard screen connected to the real local Task 2 Express API and throwaway PostgreSQL cluster after refreshing the 30 November 2026 synthetic daily rows, and the real local Task 3 manual upload server after uploading the simulated campaign CSV. D1 shows 16,381 Website Sessions; D2 shows 39.82% Email Open Rate; both labels and live-platform statuses remain visible.*
+*Figure 1. Working dashboard screen connected to the real local Task 2 Express API and throwaway PostgreSQL cluster after refreshing the 30 November 2026 synthetic daily rows, and the real local Task 3 manual upload server after uploading the simulated campaign CSV. D1 shows 16,381 Website Sessions with a `Refresh type: Automatic` badge; D2 shows 39.82% Email Open Rate with a `Refresh type: Manual` badge; both labels and live-platform statuses remain visible.*
 
 ### 4.2 Labelled fallback state
 
 ![Working dashboard screen in labelled fallback state](../screenshots/13-dashboard-screen-fallback.png)
 
-*Figure 2. Same working dashboard screen with both upstream APIs stopped. The chosen measures still display from the labelled snapshots and the screen states the real fallback reasons: `Task 2 automatic refresh API request failed (ECONNREFUSED).` and `Task 3 manual import API request failed (ECONNREFUSED).`*
+*Figure 2. Same working dashboard screen with both upstream APIs stopped. The chosen measures still display with their `Refresh type: Automatic` / `Refresh type: Manual` badges from the labelled snapshots and the screen states the real fallback reasons: `Task 2 automatic refresh API request failed (ECONNREFUSED).` and `Task 3 manual import API request failed (ECONNREFUSED).`*
 
 ### 4.3 D1 Website Sessions panel
 
 ![D1 Website Sessions panel](../screenshots/14-dashboard-screen-website-sessions.png)
 
-*Figure 3. D1 Website Sessions panel: KPI 16,381 sessions, 30/30 days, peak/low/averages, zero-based daily line chart, 30-row accessible table, users, understanding, rationale, and guardrails.*
+*Figure 3. D1 Website Sessions panel: `Refresh type: Automatic` badge beside the title, source/refresh strip with `Refresh type` `Automatic` (`AUTOMATIC REFRESH`) and last refreshed time, KPI 16,381 sessions, 30/30 days, peak/low/averages, zero-based daily line chart, 30-row accessible table, users, understanding, rationale, and guardrails.*
 
 ### 4.4 D2 Email Open Rate panel
 
 ![D2 Email Open Rate panel](../screenshots/15-dashboard-screen-email-open-rate.png)
 
-*Figure 4. D2 Email Open Rate panel: KPI 39.82% demonstration weighted aggregation, A-04 caveat, 0–100% campaign bar chart, 5-campaign accessible table with reported vs computed rates, labels, users, understanding, rationale, and guardrails.*
+*Figure 4. D2 Email Open Rate panel: `Refresh type: Manual` badge beside the title, `MANUAL UPLOAD` source/refresh strip with batch, file, and upload time, KPI 39.82% demonstration weighted aggregation, A-04 caveat, 0–100% campaign bar chart, 5-campaign accessible table with reported vs computed rates, labels, users, understanding, rationale, and guardrails.*
 
 | Capture | Location | Shows |
 |---|---|---|
 | Connected full screen | `screenshots/12-dashboard-screen-connected.png` | Full screen with both chosen measures connected to local Task 2 and Task 3 outputs |
 | Fallback full screen | `screenshots/13-dashboard-screen-fallback.png` | Same chosen measures from labelled snapshots with visible fallback reasons |
-| D1 panel | `screenshots/14-dashboard-screen-website-sessions.png` | Website Sessions KPI, line chart, and 30-row table |
-| D2 panel | `screenshots/15-dashboard-screen-email-open-rate.png` | Email Open Rate KPI, bar chart, and 5-campaign table |
+| D1 panel | `screenshots/14-dashboard-screen-website-sessions.png` | `Refresh type: Automatic` badge, source/refresh strip, Website Sessions KPI, line chart, and 30-row table |
+| D2 panel | `screenshots/15-dashboard-screen-email-open-rate.png` | `Refresh type: Manual` badge, `MANUAL UPLOAD` source/refresh strip with batch/file/time, Email Open Rate KPI, bar chart, and 5-campaign table |
 | Connections panel | `screenshots/16-dashboard-screen-connections.png` | `CONNECTED · TASK 2 AUTOMATIC REFRESH API` and `CONNECTED · TASK 3 MANUAL IMPORT API`, origins, endpoints tried, checked time, last refresh/batch, labels, and live statuses |
 
 ---
@@ -173,8 +174,9 @@ The same Task 4 folder is mirrored at `M2/TASK_4/Task-4-Dashboard-View/coding` i
 | `docs/Hexaverse_Milestone_2_Task_2_Subtask_3.md` and `.docx` | Added Section 3.1 with three embedded screen captures, a screen-view table, status-at-a-glance row, requirement-to-evidence row, evidence register row, scope clarification, and Task 4 reference |
 | `docs/Hexaverse_Milestone_2_Task_2_Subtask_4.md` and `.docx` | Added Section 2.3 with three embedded screen captures, a screen-view table, status-at-a-glance row, requirement-to-evidence row, evidence register rows, limitations note, and references |
 | `docs/task-2-completion-report.md` | Recorded the dashboard screen copy and 5 captures in summary, subtask table, deliverables checklist, evidence summary, and repository status; dated the dashboard screen visibility update 2026-12-19 |
-| `screenshots/README.md` | Added manifest rows for captures 12–16 and documented their connected/fallback capture method |
-| `dashboard-screen/README.md` | Added provenance, displayed figures, fallback-state explanation, connected-state reproduction, and screen ownership note |
+| `screenshots/README.md` | Added manifest rows for captures 12–16, documented their connected/fallback capture method, and refreshed captures 12–16 on 2026-12-20 to show the title-level automatic/manual badges and source/refresh strips |
+| `dashboard-screen/README.md` | Added provenance, displayed figures, fallback-state explanation, connected-state reproduction, screen ownership note, and the automatic/manual refresh label table |
+| `dashboard-screen/dashboard-screen.html` and `dashboard-data.json` | Replaced the saved screen copy and data output with the updated Task 4 build (62,960-byte HTML) including the title-level `Refresh type: Automatic` / `Refresh type: Manual` badges, source/refresh strips, `refreshTypeLabel`, and `sourceRefreshTaskRef: TS2558` |
 | `docs/Hexaverse_Milestone_2_Task_4_Subtask_2_Dashboard_Screen.md` and `.docx` | Added this Task 4, Subtask 2 consolidated record of the dashboard screen and its inclusion in the Task 2 Subtasks 3–4 deliverable |
 
 The DOCX reports embed the same three images each (connected full screen, D1 panel, and D2 panel) with captions; the Markdown reports reference the screenshot files directly. All image references were checked to resolve to existing files.
@@ -187,7 +189,7 @@ The DOCX reports embed the same three images each (connected full screen, D1 pan
 |---|---|
 | Workspace and GitHub clone copies | Byte-identical for all modified and added files before commit |
 | Image references in Markdown documents | All referenced screenshot paths exist |
-| Saved HTML content | Contains `D1 Website Sessions`, `Email Open Rate`, `16,381`, `39.82%`, `SYNTHETIC DATASET.`, `LIVE GA4: PENDING AUTHORIZATION`, `SIMULATED`, and `LIVE FLODESK: NOT CONNECTED` |
+| Saved HTML content | Contains `D1 Website Sessions`, `Email Open Rate`, `16,381`, `39.82%`, `SYNTHETIC DATASET.`, `LIVE GA4: PENDING AUTHORIZATION`, `SIMULATED`, `LIVE FLODESK: NOT CONNECTED`, `Refresh type: Automatic`, `Refresh type: Manual`, `data-refresh-type="automatic"`, and `data-refresh-type="manual"` |
 | DOCX integrity | Dedicated Task 4, Subtask 2 DOCX opens cleanly with 4 embedded screen images and 8 tables; both updated Task 2 DOCX reports each contain 3 embedded screen images; zip integrity checks passed |
 | Secret hygiene in repository clone | `node scripts/verify-secret-hygiene.js`: PASS — 0 credential leaks in 66 scanned text files; `.env` excluded and not tracked |
 | Existing Task 2 code and tests | No application code, schema, or test files changed by this addition; existing documented results remain 37/37 tests passed and 8/8 Subtask 4 checks passed |
@@ -217,7 +219,7 @@ Repository: `https://github.com/cp302114-stack/hexaverse-communications-analytic
 | `milestone-2/task-2-subtask-3` | `cad9216` | Added this dedicated dashboard screen documentation report |
 | `main` | `77111ee` | Merged the dashboard screen documentation report into main |
 
-The Task 2 branch and `main` both include `Milestone-2/Task-2-Automatic-Source/dashboard-screen/` and `Milestone-2/Task-2-Automatic-Source/screenshots/12`–`16`. This Task 4, Subtask 2 dashboard screen documentation is stored at `docs/Hexaverse_Milestone_2_Task_4_Subtask_2_Dashboard_Screen.md` / `.docx` inside the Task 2 deliverable so reviewers of Task 2 Subtasks 3–4 find it alongside the screen. The files and titles were renamed to Task 4, Subtask 2 in a follow-up commit.
+The Task 2 branch and `main` both include `Milestone-2/Task-2-Automatic-Source/dashboard-screen/` and `Milestone-2/Task-2-Automatic-Source/screenshots/12`–`16`. This Task 4, Subtask 2 dashboard screen documentation is stored at `docs/Hexaverse_Milestone_2_Task_4_Subtask_2_Dashboard_Screen.md` / `.docx` inside the Task 2 deliverable so reviewers of Task 2 Subtasks 3–4 find it alongside the screen. The files and titles were renamed to Task 4, Subtask 2 in a follow-up commit. A further follow-up update on 20 December 2026 refreshed the saved screen copy, screenshots `12`–`16`, Task 2 README and reports, and this report (version 1.1) to show the Task 4, Subtask 3 title-level `Refresh type: Automatic` / `Refresh type: Manual` badges and source/refresh strips.
 
 ---
 

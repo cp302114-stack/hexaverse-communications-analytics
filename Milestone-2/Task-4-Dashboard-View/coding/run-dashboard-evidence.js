@@ -258,14 +258,21 @@ async function main() {
         data.sourceRefreshTaskRef === 'TS2558' &&
         data.sourceRefresh.websiteSessions.refreshMode === 'AUTOMATIC' &&
         data.sourceRefresh.websiteSessions.refreshModeDisplay === 'AUTOMATIC REFRESH' &&
+        data.sourceRefresh.websiteSessions.refreshTypeLabel === 'Automatic' &&
         data.sourceRefresh.websiteSessions.lastRefreshLabel === '2026-12-13 00:00:00 UTC' &&
         data.sourceRefresh.emailOpenRate.refreshMode === 'MANUAL' &&
         data.sourceRefresh.emailOpenRate.refreshModeDisplay === 'MANUAL UPLOAD' &&
+        data.sourceRefresh.emailOpenRate.refreshTypeLabel === 'Manual' &&
         data.sourceRefresh.emailOpenRate.lastRefreshAt === null,
-      'API output carries TS2558 source/refresh labels: D1 AUTOMATIC REFRESH with timestamp; D2 MANUAL UPLOAD with no upload recorded',
+      'API output carries TS2558 source/refresh labels: D1 Automatic with timestamp; D2 Manual upload with no upload recorded',
     );
     check(
       (html.match(/class="source-refresh"/g) || []).length === 2 &&
+        (html.match(/class="measure-refresh /g) || []).length === 2 &&
+        html.includes('data-display-id="D1" data-refresh-type="automatic"') &&
+        html.includes('data-display-id="D2" data-refresh-type="manual"') &&
+        html.includes('aria-label="Refresh type: Automatic"') &&
+        html.includes('aria-label="Refresh type: Manual"') &&
         html.includes('D1 · SOURCE &amp; REFRESH') &&
         html.includes('D2 · SOURCE &amp; REFRESH') &&
         html.includes('Google Analytics 4 (GA4)') &&
@@ -275,7 +282,7 @@ async function main() {
         html.includes('Last refreshed') &&
         html.includes('Last uploaded') &&
         html.includes('Not available — no manual upload batch connected'),
-      'Rendered screen places a visible source-and-refresh label beside D1 and D2, marking D2 as a manual upload',
+      'Rendered screen shows a clear Automatic label on D1 and Manual label on D2 beside each measure, with visible source and refresh details',
     );
     check(
       !/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(html) &&
@@ -356,8 +363,10 @@ async function main() {
         html.includes('2026-12-19 10:15:00 UTC') &&
         html.includes('2026-12-19 11:30:00 UTC') &&
         html.includes('MANUAL UPLOAD') &&
-        html.includes('AUTOMATIC REFRESH'),
-      'Connected screen shows D1 last automatic refresh and D2 last manual upload timestamp with batch and file provenance',
+        html.includes('AUTOMATIC REFRESH') &&
+        html.includes('aria-label="Refresh type: Automatic"') &&
+        html.includes('aria-label="Refresh type: Manual"'),
+      'Connected screen shows D1 Automatic refresh and D2 Manual upload labels with both timestamps and batch/file provenance',
     );
 
     task2Delta = 10;

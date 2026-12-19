@@ -2,16 +2,27 @@
 
 This folder puts the working dashboard screen alongside the Task 2 Subtasks 3–4 deliverable so the repeatable refresh work and its visible dashboard output are reviewed together.
 
-The screen is **Task 4, Subtask 2 (`TS2557`)**, built around the chosen measures from Task 4 Subtask 1 (`TS2556`): **D1 Website Sessions** (this Task 2 automatic synthetic source) and **D2 Email Open Rate** (Task 3 manual CSV import). The screen itself is authored and maintained in `M2/TASK_4/Task-4-Dashboard-View/`; this folder holds a saved copy for Task 2 handover and review.
+The screen is **Task 4, Subtask 2 (`TS2557`)** with the **Task 4, Subtask 3 (`TS2558`)** source and refresh labels, built around the chosen measures from Task 4 Subtask 1 (`TS2556`): **D1 Website Sessions** (this Task 2 automatic synthetic source) and **D2 Email Open Rate** (Task 3 manual CSV import). The screen itself is authored and maintained in `M2/TASK_4/Task-4-Dashboard-View/`; this folder holds a saved copy for Task 2 handover and review.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| `dashboard-screen.html` | Saved working dashboard screen displaying the chosen measures, charts, tables, labels, connection cards, fallback reasons, deferred measures, and safety rules. |
-| `dashboard-data.json` | Dashboard data output used to render the saved screen (`dashboard-data.json` from the Task 4 build). |
+| `dashboard-screen.html` | Saved working dashboard screen displaying the chosen measures, charts, tables, title-level `Refresh type: Automatic` / `Refresh type: Manual` badges, source/refresh strips, labels, connection cards, fallback reasons, deferred measures, and safety rules. |
+| `dashboard-data.json` | Dashboard data output used to render the saved screen (`dashboard-data.json` from the Task 4 build, including `refreshTypeLabel` and `sourceRefreshTaskRef: TS2558`). |
 
 Open `dashboard-screen.html` directly in a browser to view the screen without running any server. The saved copy is the **labelled fallback state**: it still displays both chosen measures from the labelled aggregate snapshots, and it shows the honest fallback reasons (`Task 2 automatic refresh API request failed (ECONNREFUSED).` and `Task 3 manual import API request failed (ECONNREFUSED).`) because no upstream API was running when the snapshot was generated.
+
+## Automatic / manual refresh label for each measure
+
+Each displayed measure carries a clear refresh-type badge directly beside its title, plus a visible source/refresh strip inside its card:
+
+| Measure | Badge beside title | Source/refresh strip | Last refreshed / uploaded |
+|---|---|---|---|
+| **D1 Website Sessions** | `Refresh type: Automatic` (green) | `Google Analytics 4 (GA4)` · `Refresh type` `Automatic` (`AUTOMATIC REFRESH`) · Task 2 automatic refresh route | Latest Task 2 `refreshedAt` when connected; snapshot `generated_at` (`2026-12-13 00:00:00 UTC`) in fallback |
+| **D2 Email Open Rate** | `Refresh type: Manual` (gold) | `Flodesk` · `Refresh type` `Manual` (`MANUAL UPLOAD`) · manual CSV upload route; states the dashboard does not pull from Flodesk automatically | Task 3 upload `importedAt` plus batch ID and file name when connected; `Not available — no manual upload batch connected` in fallback |
+
+The cards also expose `data-display-id="D1"` / `"D2"` and `data-refresh-type="automatic"` / `"manual"`. The same provenance is carried in `dashboard-data.json` under `sourceRefresh`.
 
 ## What the screen shows
 
@@ -44,6 +55,6 @@ The dashboard server reads the Task 2 and Task 3 outputs fresh on each `/dashboa
 ## Provenance
 
 - Screen source: `M2/TASK_4/Task-4-Dashboard-View/coding/` (`build-dashboard.js`, `dashboard-connectors.js`, `dashboard-server.js`, `build-dashboard-snapshot.js`).
-- Task 4 report: `M2/TASK_4/Task-4-Dashboard-View/docs/Hexaverse_Milestone_2_Task_4_Subtask_2.md` / `.docx`.
+- Task 4 reports: `M2/TASK_4/Task-4-Dashboard-View/docs/Hexaverse_Milestone_2_Task_4_Subtask_2.md` / `.docx` and `Hexaverse_Milestone_2_Task_4_Subtask_3.md` / `.docx`.
 - Task 2 refresh output feeding D1: `GET /api/website-sessions?limit=366` in `backend/src/`.
 - Task 3 dashboard input feeding D2: `GET /api/dashboard/email-open-rate?reportingPeriod=2026-11`.

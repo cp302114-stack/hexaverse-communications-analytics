@@ -4,7 +4,7 @@
 **Milestone:** 2, Task 2 — Automatic Source Refresh
 **Metric:** GA4 Website Sessions (daily)
 **Author:** Hexaverse development team
-**Date:** 2026-12-16 (dashboard screen visibility update 2026-12-19)
+**Date:** 2026-12-16 (dashboard screen visibility update 2026-12-19; refresh-type label and screen label update 2026-12-20)
 **Status:** Local implementation and testing complete. The synthetic test route is team-selected; formal CWS/project-staff approval is not documented. GA4 integration is **pending authorization and not connected**.
 
 > No CWS GA4 property, Google credential, API response, or CWS approval is used anywhere in this task.
@@ -24,7 +24,7 @@ It provides a repeatable refresh that:
 - Records each attempt in an audit table.
 - Returns a refresh summary and exposes stored data through read endpoints.
 - Labels every response, row, screen, and document as synthetic.
-- Includes the working dashboard screen built in Task 4, Subtask 2 (`TS2557`) showing the chosen measures **D1 Website Sessions** (16,381) and **D2 Email Open Rate** (39.82%) in connected and labelled-fallback states, so the refresh output is visibly displayable on one screen (`dashboard-screen/dashboard-screen.html`, `screenshots/12`–`16`).
+- Includes the working dashboard screen built in Task 4, Subtask 2 (`TS2557`) with the Task 4, Subtask 3 (`TS2558`) source and refresh labels showing the chosen measures **D1 Website Sessions** (16,381, `Refresh type: Automatic`) and **D2 Email Open Rate** (39.82%, `Refresh type: Manual`) in connected and labelled-fallback states, so the refresh output is visibly displayable on one screen (`dashboard-screen/dashboard-screen.html`, `screenshots/12`–`16`).
 
 Because CWS access is not available, no Google API is called and no live data is claimed. The source/access decision document records the proposed read-only GA4 route, the team-selected local test route, and the blockers. That local route is not presented as CWS-approved.
 
@@ -200,7 +200,7 @@ Full instructions, endpoints, and troubleshooting are in `README.md`.
 | Test duration | 10168.9491 ms (saved run on 2026-12-16) |
 | Live smoke test | All 8 calls returned expected status |
 | Stored rows after two refreshes | 30 rows, 30 distinct dates |
-| Screenshots | 16: 11 refresh console/API captures recaptured by `npm run evidence` on 2026-12-16, plus 5 working-dashboard-screen captures taken on 2026-12-19 |
+| Screenshots | 16: 11 refresh console/API captures recaptured by `npm run evidence` on 2026-12-16, plus 5 working-dashboard-screen captures refreshed on 2026-12-20 with the title-level `Refresh type: Automatic` / `Refresh type: Manual` badges and source/refresh strips |
 | Database-down 503 | Captured after genuinely stopping PostgreSQL |
 
 Raw outputs: `docs/test-run-output.txt`, `docs/handover-validation.txt`, `docs/database-verification.txt`, `docs/subtask-3-evidence.txt`, `docs/relevance-improvement-evidence.txt`, `docs/subtask-2-evidence.txt`, `screenshots/evidence-api-log.json`.

@@ -12,14 +12,14 @@ This folder contains a working, repeatable refresh workflow for one metric: **GA
 
 ## Dashboard screen — the chosen measures
 
-The Task 2 Subtasks 3–4 deliverable includes the working dashboard screen built in **Task 4, Subtask 2 (`TS2557`)** around the chosen measures from Task 4, Subtask 1: **D1 Website Sessions** (the automatic source built here) and **D2 Email Open Rate** (Task 3 manual CSV import). The screen is shown here so the repeatable refresh work and its visible dashboard output are reviewed together.
+The Task 2 Subtasks 3–4 deliverable includes the working dashboard screen built in **Task 4, Subtask 2 (`TS2557`)** with the **Task 4, Subtask 3 (`TS2558`)** source and refresh labels, around the chosen measures from Task 4, Subtask 1: **D1 Website Sessions** (the automatic source built here) and **D2 Email Open Rate** (Task 3 manual CSV import). Each measure title now carries a clear refresh-type badge — `Refresh type: Automatic` beside D1 and `Refresh type: Manual` beside D2 — with a matching source/refresh strip inside each card. The screen is shown here so the repeatable refresh work and its visible dashboard output are reviewed together.
 
-![Working dashboard screen connected to the local Task 2 automatic refresh API and Task 3 manual import API, showing D1 Website Sessions and D2 Email Open Rate](screenshots/12-dashboard-screen-connected.png)
+![Working dashboard screen connected to the local Task 2 automatic refresh API and Task 3 manual import API, showing D1 Website Sessions with a Refresh type: Automatic badge and D2 Email Open Rate with a Refresh type: Manual badge](screenshots/12-dashboard-screen-connected.png)
 
-| Chosen measure | What the screen displays | Label and live status |
-|---|---|---|
-| **D1 Website Sessions** | **16,381** sessions across **30/30** November 2026 days; average 546.03/day; weekday average 593.62; weekend average 435; peak 674 on 2026-11-25; low 358 on 2026-11-08; zero-based daily line chart and 30-row table | `SYNTHETIC DATASET.` · `LIVE GA4: PENDING AUTHORIZATION` |
-| **D2 Email Open Rate** | **39.82%** demonstration weighted aggregation `SUM(unique_opens) / SUM(emails_delivered) × 100` (8,143 / 20,450); simple average 39.00%; 0–100% campaign bar chart and 5-campaign table; formula status `DEMONSTRATION_ONLY_PENDING_CWS_CONFIRMATION` (Assumption A-04) | `SIMULATED` · `LIVE FLODESK: NOT CONNECTED` |
+| Chosen measure | Refresh-type label beside title | What the screen displays | Label and live status |
+|---|---|---|---|
+| **D1 Website Sessions** | `Refresh type: Automatic` (`AUTOMATIC REFRESH`) | **16,381** sessions across **30/30** November 2026 days; average 546.03/day; weekday average 593.62; weekend average 435; peak 674 on 2026-11-25; low 358 on 2026-11-08; zero-based daily line chart and 30-row table | `SYNTHETIC DATASET.` · `LIVE GA4: PENDING AUTHORIZATION` |
+| **D2 Email Open Rate** | `Refresh type: Manual` (`MANUAL UPLOAD`) | **39.82%** demonstration weighted aggregation `SUM(unique_opens) / SUM(emails_delivered) × 100` (8,143 / 20,450); simple average 39.00%; 0–100% campaign bar chart and 5-campaign table; formula status `DEMONSTRATION_ONLY_PENDING_CWS_CONFIRMATION` (Assumption A-04) | `SIMULATED` · `LIVE FLODESK: NOT CONNECTED` |
 
 The connected capture above comes from the real local Task 2 Express API and throwaway PostgreSQL cluster (after refreshing the 30 November 2026 synthetic daily rows) and the real local Task 3 manual upload server (after uploading the simulated campaign CSV). When an upstream output is unavailable or fails contract validation, the same screen falls back to the labelled snapshots and states the reason on screen; see `screenshots/13-dashboard-screen-fallback.png`.
 
@@ -324,7 +324,7 @@ This starts its own database, runs the real app, drives Chrome with Playwright, 
 
 The 503 screenshots were produced by genuinely stopping PostgreSQL during the run.
 
-Screenshots `12`–`16` show the working dashboard screen built in Task 4 Subtask 2 around the chosen measures. They were captured on 2026-12-19 with Chrome driven by Playwright against the real local Task 2 API (throwaway PostgreSQL cluster) and real Task 3 manual upload server; the fallback capture used the Task 4 dashboard server with both upstream APIs stopped. The saved screen copy is `dashboard-screen/dashboard-screen.html`. See `screenshots/README.md` and `dashboard-screen/README.md`.
+Screenshots `12`–`16` show the working dashboard screen built in Task 4 Subtask 2 around the chosen measures, refreshed on 2026-12-20 to include the Task 4 Subtask 3 title-level `Refresh type: Automatic` / `Refresh type: Manual` badges and source/refresh strips. They were captured with Chrome driven by Playwright against the real local Task 2 API (throwaway PostgreSQL cluster) and real Task 3 manual upload server; the fallback capture used the Task 4 dashboard server with both upstream APIs stopped. The saved screen copy is `dashboard-screen/dashboard-screen.html`. See `screenshots/README.md` and `dashboard-screen/README.md`.
 
 ---
 
@@ -355,7 +355,7 @@ Screenshots `12`–`16` show the working dashboard screen built in Task 4 Subtas
 | `docs/csv-dataset-verification.txt` | Verification output for the CSV dataset (row count, dates, values, labels, JSON match) |
 | `data/synthetic-ga4-website-sessions.json` | Bundled 60-day synthetic GA4-style dataset |
 | `data/synthetic-ga4-website-sessions.csv` | Same dataset in CSV (`reporting_date,sessions,source,generated_at,data_label`) |
-| `dashboard-screen/dashboard-screen.html` | Saved working dashboard screen displaying the chosen measures (D1 Website Sessions and D2 Email Open Rate), charts, tables, labels, connection cards, and safety rules |
+| `dashboard-screen/dashboard-screen.html` | Saved working dashboard screen displaying the chosen measures with title-level `Refresh type: Automatic` / `Refresh type: Manual` badges, source/refresh strips, charts, tables, labels, connection cards, and safety rules |
 | `dashboard-screen/dashboard-data.json` | Data output used by the saved dashboard screen |
 | `dashboard-screen/README.md` | Provenance, displayed figures, connected-state reproduction, and labels for the saved dashboard screen |
 | `docs/Hexaverse_Milestone_2_Task_4_Subtask_2_Dashboard_Screen.md` / `.docx` | Dedicated Task 4, Subtask 2 (`TS2557`) report for the working dashboard screen included in this Task 2 Subtasks 3–4 deliverable: evaluation feedback addressed, what was added, displayed figures, screen views with embedded captures, connection/fallback behaviour, reproduction, verification, data safety, and GitHub delivery |

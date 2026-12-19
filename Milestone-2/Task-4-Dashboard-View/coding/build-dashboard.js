@@ -262,8 +262,8 @@ function renderConnectionCard(displayId, title, connection, modeLabel, labelText
 function renderSourceRefreshPanel(item) {
   const modeClass = item.isManual ? 'manual' : 'automatic';
   return `
-    <div class="source-refresh" data-display-id="${escapeHtml(item.displayId)}" aria-label="${escapeHtml(
-      `${item.displayId} ${item.measureName} data source and refresh type`,
+    <div class="source-refresh" data-display-id="${escapeHtml(item.displayId)}" data-refresh-type="${escapeHtml(item.refreshMode.toLowerCase())}" aria-label="${escapeHtml(
+      `${item.displayId} ${item.measureName} data source and refresh type: ${item.refreshModeDisplay}`,
     )}">
       <div class="source-refresh-head">
         <span class="source-refresh-title">${escapeHtml(item.displayId)} · SOURCE &amp; REFRESH</span>
@@ -276,9 +276,9 @@ function renderSourceRefreshPanel(item) {
           <span class="source-refresh-sub">${escapeHtml(item.sourceDetail)}</span>
         </div>
         <div class="source-refresh-field">
-          <span class="source-refresh-label">How refreshed</span>
-          <span class="source-refresh-value">${escapeHtml(item.refreshModeDisplay)}</span>
-          <span class="source-refresh-sub">${escapeHtml(item.refreshRoute)}</span>
+          <span class="source-refresh-label">Refresh type</span>
+          <span class="source-refresh-value">${escapeHtml(item.refreshTypeLabel)}</span>
+          <span class="source-refresh-sub">${escapeHtml(item.refreshTypeDetail)} · ${escapeHtml(item.refreshRoute)}</span>
         </div>
         <div class="source-refresh-field">
           <span class="source-refresh-label">${item.lastRefreshKind === 'UPLOADED' ? 'Last uploaded' : 'Last refreshed'}</span>
@@ -287,6 +287,13 @@ function renderSourceRefreshPanel(item) {
         </div>
       </div>
     </div>`;
+}
+
+function renderMeasureRefreshType(item) {
+  const modeClass = item.isManual ? 'manual' : 'automatic';
+  return `<span class="measure-refresh ${modeClass}" data-refresh-type="${escapeHtml(item.refreshMode.toLowerCase())}" aria-label="${escapeHtml(
+    `Refresh type: ${item.refreshTypeLabel}`,
+  )}"><span class="measure-refresh-kicker">Refresh type:</span> ${escapeHtml(item.refreshTypeLabel)}</span>`;
 }
 
 function buildDashboardHtml(data) {
@@ -308,7 +315,7 @@ function buildDashboardHtml(data) {
   const d1Facts = [
     ['Reporting period', `${data.reportingMonthLabel} (${data.reportingMonth}) · ${data.reportingMonthRule}`],
     ['Period completeness', ws.completeness],
-    ['Collection mode', 'AUTOMATIC SOURCE REFRESH · Task 2 automatic source output'],
+    ['Collection mode', 'Automatic refresh · Task 2 automatic source output'],
     ['Data connection', c1.badge],
     ['Origin used', c1.originUsed],
     ['Endpoint tried', c1.endpointTried],
@@ -325,7 +332,7 @@ function buildDashboardHtml(data) {
   const d2Facts = [
     ['Reporting period', `${data.reportingMonthLabel} (${data.reportingMonth}) · ${data.reportingMonthRule}`],
     ['Period completeness', eo.completeness],
-    ['Collection mode', 'MANUAL REFRESH · Task 3 manual CSV import route'],
+    ['Collection mode', 'Manual upload · Task 3 manual CSV import route'],
     ['Data connection', c2.badge],
     ['Origin used', c2.originUsed],
     ['Endpoint tried', c2.endpointTried],
@@ -390,6 +397,10 @@ function buildDashboardHtml(data) {
   .source-refresh[data-display-id="D2"]{border-left-color:var(--gold);background:#fbfaf4}
   .source-refresh-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:9px}
   .source-refresh-title{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:var(--green-2);text-transform:uppercase}
+  .measure-refresh{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.03em;white-space:nowrap}
+  .measure-refresh-kicker{font-weight:700;opacity:.85}
+  .measure-refresh.automatic{background:var(--green);color:#fff}
+  .measure-refresh.manual{background:var(--gold-soft);color:#7a5312;border:1px solid #e7c98f}
   .refresh-mode{display:inline-block;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
   .refresh-mode.automatic{background:var(--green);color:#fff}
   .refresh-mode.manual{background:var(--gold-soft);color:#7a5312;border:1px solid #e7c98f}
@@ -543,18 +554,18 @@ function buildDashboardHtml(data) {
     <div>
       <div class="eyebrow">Milestone 2 · Task 4 · Subtask 3 — Show data source and refresh type</div>
       <h1>CWS Communications Analytics Dashboard — November 2026</h1>
-      <p>This working dashboard screen is built around the two measures selected in Subtask 1: <strong>D1 Website Sessions</strong> (Google Analytics 4) and <strong>D2 Email Open Rate</strong> (Flodesk). Each panel carries a visible <strong>source and refresh</strong> label beside the measure, identifying where the data comes from, whether the route is <strong>automatic</strong> or <strong>manual</strong>, and when the data was last refreshed or uploaded where available. Each panel reads the Task 2 automatic refresh output or Task 3 manual import output when its local API is available; when an output is not available it uses the labelled export snapshot or sample already in the project and says so on the screen.</p>
+      <p>This working dashboard screen is built around the two measures selected in Subtask 1: <strong>D1 Website Sessions</strong> (Google Analytics 4) and <strong>D2 Email Open Rate</strong> (Flodesk). Each measure title carries a clear <strong>Automatic</strong> or <strong>Manual</strong> refresh-type label, and each panel also shows its source, refresh route, and when the data was last refreshed or uploaded where available. Each panel reads the Task 2 automatic refresh output or Task 3 manual import output when its local API is available; when an output is not available it uses the labelled export snapshot or sample already in the project and says so on the screen.</p>
       <div class="note-box"><strong>WORKING SCREEN — LABELLED SYNTHETIC / SIMULATED DATA.</strong> D1 is <strong>SYNTHETIC DATASET.</strong> from the Task 2 synthetic GA4-style test route (<strong>LIVE GA4: PENDING AUTHORIZATION</strong>). D2 is <strong>SIMULATED</strong> from the Task 3 manual CSV sample (<strong>LIVE FLODESK: NOT CONNECTED</strong>). No figures are made up and no live platform connection or CWS approval is claimed.</div>
     </div>
     <aside class="screen-note">
       <h3>Screen status at a glance</h3>
       <p><strong>Reporting month:</strong> ${escapeHtml(data.reportingMonth)} · ${escapeHtml(data.reportingMonthLabel)} · ${escapeHtml(data.reportingMonthRule)}</p>
       <p><strong>Selected measures:</strong> D1 Website Sessions · D2 Email Open Rate (2 of 7 agreed core metrics; the other 5 and YouTube Watch Time are deferred with no placeholder numbers)</p>
-      <p><strong>Source &amp; refresh:</strong> D1 <strong>AUTOMATIC REFRESH</strong> · D2 <strong>MANUAL UPLOAD</strong>. Every displayed measure identifies its source and whether it is automatic or manual.</p>
+      <p><strong>Refresh type:</strong> D1 <strong>Automatic</strong> · D2 <strong>Manual</strong> (manual upload). Every displayed measure carries a clear Automatic or Manual label beside its title, plus its source and last refresh/upload time.</p>
       <div class="conn-line"><strong>D1 connection:</strong> ${escapeHtml(c1.badge)}</div>
       <div class="conn-line"><strong>D2 connection:</strong> ${escapeHtml(c2.badge)}</div>
-      <div class="conn-line"><strong>D1 source / refresh:</strong> ${escapeHtml(sr1.sourcePlatform)} · ${escapeHtml(sr1.refreshModeDisplay)} · Last refreshed ${escapeHtml(sr1.lastRefreshLabel)}</div>
-      <div class="conn-line"><strong>D2 source / refresh:</strong> ${escapeHtml(sr2.sourcePlatform)} · ${escapeHtml(sr2.refreshModeDisplay)} · Last uploaded ${escapeHtml(sr2.lastRefreshLabel)}</div>
+      <div class="conn-line"><strong>D1 refresh type:</strong> ${escapeHtml(sr1.refreshTypeLabel)} (${escapeHtml(sr1.refreshTypeDetail)}) · last refreshed ${escapeHtml(sr1.lastRefreshLabel)}</div>
+      <div class="conn-line"><strong>D2 refresh type:</strong> ${escapeHtml(sr2.refreshTypeLabel)} (${escapeHtml(sr2.refreshTypeDetail)}) · last uploaded ${escapeHtml(sr2.lastRefreshLabel)}</div>
       <p style="margin-top:9px">${escapeHtml(connectionSummary)}</p>
       <p><strong>Screen rendered:</strong> ${escapeHtml(formatDateTime(data.generatedAt))}</p>
       <div class="refresh-row">
@@ -582,19 +593,20 @@ function buildDashboardHtml(data) {
     </div>
   </section>
 
-  <section class="card" id="display-d1">
+  <section class="card" id="display-d1" data-display-id="D1" data-refresh-type="automatic">
     <div class="card-head">
       <div>
         <div class="card-kicker">Display D1 · Selected measure 1 of 2</div>
         <div class="card-title-row">
           <span class="id-chip">D1</span>
           <h2>Website Sessions — Google Analytics 4 (GA4)</h2>
+          ${renderMeasureRefreshType(sr1)}
           <span class="chart-chip">Monthly KPI card + daily line chart</span>
         </div>
         ${renderSourceRefreshPanel(sr1)}
       </div>
       <div class="card-pills">${renderPills([
-        { tone: 'dark', label: 'GA4 · AUTOMATIC SOURCE' },
+        { tone: 'dark', label: 'GA4 · AUTOMATIC REFRESH' },
         { tone: 'gold', label: 'SYNTHETIC DATASET.' },
         { tone: 'light', label: 'LIVE GA4: PENDING AUTHORIZATION' },
         { tone: c1.status === 'CONNECTED' ? 'dark' : 'gold', label: c1.badge },
@@ -617,7 +629,7 @@ function buildDashboardHtml(data) {
         </div>
         <div class="kpi-usage">
           <p><strong>Source used:</strong> ${escapeHtml(c1.originUsed)}</p>
-          <p><strong>Refresh mode:</strong> ${escapeHtml(register.getSelectedMeasure('website_sessions').source.refreshLabel)} · <strong>Checked:</strong> ${escapeHtml(formatDateTime(c1.checkedAt))}</p>
+          <p><strong>Refresh type:</strong> ${escapeHtml(sr1.refreshTypeLabel)} (${escapeHtml(sr1.refreshTypeDetail)}) · <strong>Checked:</strong> ${escapeHtml(formatDateTime(c1.checkedAt))}</p>
           <p><strong>Live status:</strong> ${escapeHtml(ws.liveStatusLabel)} · <strong>Label:</strong> ${escapeHtml(ws.dataLabel)}</p>
         </div>
         <div style="margin-top:14px">${renderFacts(d1Facts)}</div>
@@ -657,19 +669,20 @@ function buildDashboardHtml(data) {
     <p class="table-caption">Values plotted in the line chart above. Label: ${escapeHtml(ws.dataLabel)} · Source: Google Analytics 4 (GA4) synthetic test source · ${escapeHtml(ws.liveStatusLabel)} · Connection: ${escapeHtml(c1.badge)}.</p>
   </section>
 
-  <section class="card" id="display-d2">
+  <section class="card" id="display-d2" data-display-id="D2" data-refresh-type="manual">
     <div class="card-head">
       <div>
         <div class="card-kicker">Display D2 · Selected measure 2 of 2</div>
         <div class="card-title-row">
           <span class="id-chip">D2</span>
           <h2>Email Open Rate — Flodesk</h2>
+          ${renderMeasureRefreshType(sr2)}
           <span class="chart-chip">Featured percentage KPI card + campaign horizontal bar chart</span>
         </div>
         ${renderSourceRefreshPanel(sr2)}
       </div>
       <div class="card-pills">${renderPills([
-        { tone: 'dark', label: 'FLODESK · MANUAL REFRESH' },
+        { tone: 'dark', label: 'FLODESK · MANUAL UPLOAD' },
         { tone: 'red', label: 'SIMULATED' },
         { tone: 'light', label: 'LIVE FLODESK: NOT CONNECTED' },
         { tone: c2.status === 'CONNECTED' ? 'dark' : 'gold', label: c2.badge },
@@ -687,7 +700,7 @@ function buildDashboardHtml(data) {
         </div>
         <div class="kpi-usage">
           <p><strong>Source used:</strong> ${escapeHtml(c2.originUsed)}</p>
-          <p><strong>Refresh mode:</strong> ${escapeHtml(register.getSelectedMeasure('email_open_rate').source.refreshLabel)} · <strong>Checked:</strong> ${escapeHtml(formatDateTime(c2.checkedAt))}</p>
+          <p><strong>Refresh type:</strong> ${escapeHtml(sr2.refreshTypeLabel)} (${escapeHtml(sr2.refreshTypeDetail)}) · <strong>Checked:</strong> ${escapeHtml(formatDateTime(c2.checkedAt))}</p>
           <p><strong>Live status:</strong> ${escapeHtml(eo.liveStatusLabel)} · <strong>Label:</strong> ${escapeHtml(eo.dataLabel)}</p>
         </div>
         <div style="margin-top:14px">${renderFacts(d2Facts)}</div>
@@ -749,7 +762,7 @@ function buildDashboardHtml(data) {
     <div class="safety-grid">${renderSafetyRules(register.DATA_SAFETY_RULES)}</div>
   </section>
 
-  <div class="disclaimer"><strong>${escapeHtml(ws.dataLabel)} / ${escapeHtml(eo.dataLabel)}.</strong> ${escapeHtml(ws.disclaimer)} ${escapeHtml(eo.disclaimer)} ${escapeHtml(ws.liveStatusLabel)}. ${escapeHtml(eo.liveStatusLabel)}. This working screen is part of the Milestone 2 Task 4 Subtask 3 deliverable and is rendered from local data outputs only. D1 source/refresh: ${escapeHtml(sr1.sourcePlatform)} · ${escapeHtml(sr1.refreshModeDisplay)} · last refreshed ${escapeHtml(sr1.lastRefreshLabel)}. D2 source/refresh: ${escapeHtml(sr2.sourcePlatform)} · ${escapeHtml(sr2.refreshModeDisplay)} · last uploaded ${escapeHtml(sr2.lastRefreshLabel)}.</div>
+  <div class="disclaimer"><strong>${escapeHtml(ws.dataLabel)} / ${escapeHtml(eo.dataLabel)}.</strong> ${escapeHtml(ws.disclaimer)} ${escapeHtml(eo.disclaimer)} ${escapeHtml(ws.liveStatusLabel)}. ${escapeHtml(eo.liveStatusLabel)}. This working screen is part of the Milestone 2 Task 4 Subtask 3 deliverable and is rendered from local data outputs only. D1 source/refresh: ${escapeHtml(sr1.sourcePlatform)} · ${escapeHtml(sr1.refreshTypeLabel)} (${escapeHtml(sr1.refreshModeDisplay)}) · last refreshed ${escapeHtml(sr1.lastRefreshLabel)}. D2 source/refresh: ${escapeHtml(sr2.sourcePlatform)} · ${escapeHtml(sr2.refreshTypeLabel)} (${escapeHtml(sr2.refreshModeDisplay)}) · last uploaded ${escapeHtml(sr2.lastRefreshLabel)}.</div>
 
   <footer>
     <span>Hexaverse · Centre for Wildlife Studies · ${escapeHtml(register.MILESTONE)} Task 4 Subtask 3 — source and refresh labels</span>
@@ -780,5 +793,6 @@ module.exports = {
   renderLineChart,
   renderBarChart,
   renderSourceRefreshPanel,
+  renderMeasureRefreshType,
   buildDashboardHtml,
 };
