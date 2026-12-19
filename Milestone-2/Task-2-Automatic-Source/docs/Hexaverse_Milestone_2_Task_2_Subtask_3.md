@@ -84,6 +84,7 @@ Subtask 1 recorded the source and access decision, the intended metric definitio
 | Repeatable behaviour | Verified: first refresh inserted 30 rows; repeated refresh inserted 0, updated 30; stored rows stayed 30 across 30 unique dates |
 | Agreed data format | PostgreSQL `analytics.website_sessions`, one row per reporting date, with constraints and audit table `analytics.refresh_runs` |
 | Synthetic labelling | Applied in every response, row, test console, screenshot, and report; live integration status is `PENDING_AUTHORIZATION` |
+| Working dashboard screen | Included as a saved copy (`dashboard-screen/dashboard-screen.html`) and connected/fallback captures (`screenshots/12`–`16`): D1 Website Sessions 16,381 and D2 Email Open Rate 39.82% display the chosen measures reading this refresh output, with honest labels and visible connection/fallback details (Section 3.1) |
 | Teammate handover | Documented in `README.md` and summarised in Section 9; `npm run smoke` passed |
 | Automated tests | 37 passed, 0 failed (26 unit tests and 11 integration tests) |
 | Formal approval / permission | Pending — AR-01 and PV-01 remain open in Subtask 1 records |
@@ -100,7 +101,7 @@ The objective of Subtask 3 is to build the smallest repeatable refresh that:
 4. Can be run again by a teammate using documented steps.
 5. Saves or updates the result in the agreed data format.
 
-The implementation keeps the workflow narrow: one metric, one intended source, one refresh endpoint, one storage table, and one audit table. Scheduling, multi-source ingestion, dashboard presentation, and production hardening are outside this subtask.
+The implementation keeps the workflow narrow: one metric, one intended source, one refresh endpoint, one storage table, and one audit table. The dashboard screen itself is delivered under Task 4, Subtask 2; this Task 2 deliverable includes a copy of that working screen and screenshots showing its output (Section 3.1). Scheduling, multi-source ingestion, and production hardening are outside this subtask.
 
 ### 2.1 Scope
 
@@ -109,7 +110,7 @@ The implementation keeps the workflow narrow: one metric, one intended source, o
 | One repeatable refresh endpoint for daily Website Sessions | Scheduler, cron job, or background worker |
 | Labelled synthetic GA4-style source with bundled dataset and fallback | Live Google Analytics Data API call or OAuth flow |
 | Source identity, source label, and refresh timestamp in output | Creating or inventing CWS credentials |
-| Validation, transactional upsert, and audit rows | React/Tailwind dashboard build |
+| Validation, transactional upsert, and audit rows | Dashboard implementation itself (delivered under Task 4; working screen copy and captures included here for visibility) |
 | Documented teammate steps and repeatable smoke test | Production deployment, authentication, or rate limiting |
 | Real local verification and evidence | Claiming CWS approval that has not been received |
 
@@ -124,6 +125,31 @@ The implementation keeps the workflow narrow: one metric, one intended source, o
 | Clearly label simulated data or test route and do not present it as live platform data | Every API response, stored row, run record, console screen, screenshot, and document carries `SYNTHETIC DATASET.`; `dataMode` is `SYNTHETIC`; live status is `PENDING_AUTHORIZATION`; no Google API is called | `backend/src/config/source.js`; `docs/subtask-3-evidence.txt`; 11 genuine screenshots; 37 automated tests |
 | A teammate can run the refresh again using documented steps | `README.md` documents install, `.env`, PostgreSQL options, schema init, start, smoke test, and curl command; `npm run smoke` exercises health, two refreshes, reads, and validation paths | `README.md` Sections 4–6 and 11; `docs/handover-validation.txt`; `scripts/smoke-test.js` |
 | Result is saved or updated in the agreed data format | Daily records are stored one row per reporting date in `analytics.website_sessions` with a `UNIQUE` constraint; repeat refresh updated the same 30 rows without duplicating | `database/schema.sql`; `docs/database-verification.txt`; `docs/subtask-3-evidence.txt` Sections 3 and 5 |
+| Refresh output visibly displayed on the chosen-measures dashboard screen | Working dashboard screen shows D1 Website Sessions (16,381) from the Task 2 refresh output and D2 Email Open Rate (39.82%) from Task 3, connected when local APIs are reachable and honestly labelled when falling back | Section 3.1; `screenshots/12`–`16`; `dashboard-screen/dashboard-screen.html`; `dashboard-screen/README.md` |
+
+### 3.1 Working dashboard screen showing the chosen measures
+
+The working dashboard screen built in Task 4, Subtask 2 (`TS2557`) is included in this deliverable so the refresh output is visible on screen. The screen displays the two chosen measures from Task 4, Subtask 1: **D1 Website Sessions** from the automatic refresh API implemented in this subtask, and **D2 Email Open Rate** from the Task 3 manual import API. A saved copy is `dashboard-screen/dashboard-screen.html`, with provenance in `dashboard-screen/README.md`.
+
+![Working dashboard screen connected to the local Task 2 automatic refresh API and Task 3 manual import API](../screenshots/12-dashboard-screen-connected.png)
+
+*Figure 1. Working dashboard screen connected to the real local Task 2 API (throwaway PostgreSQL cluster) and Task 3 manual upload server, displaying D1 Website Sessions (16,381) and D2 Email Open Rate (39.82%) with labels and live-platform statuses.*
+
+![D1 Website Sessions panel](../screenshots/14-dashboard-screen-website-sessions.png)
+
+*Figure 2. D1 Website Sessions panel: 16,381 sessions across 30/30 November 2026 days, zero-based daily line chart, 30-row table, `SYNTHETIC DATASET.` label, and `LIVE GA4: PENDING AUTHORIZATION` status.*
+
+![D2 Email Open Rate panel](../screenshots/15-dashboard-screen-email-open-rate.png)
+
+*Figure 3. D2 Email Open Rate panel: 39.82% demonstration weighted aggregation (8,143 / 20,450), simple average 39.00%, 0–100% campaign bar chart, 5-campaign table, `SIMULATED` label, `LIVE FLODESK: NOT CONNECTED` status, and Assumption A-04 caveat.*
+
+| Screen view | What it demonstrates | Location |
+|---|---|---|
+| Connected dashboard | Refresh output read fresh from the real local Task 2 `GET /api/website-sessions?limit=366` and Task 3 `GET /api/dashboard/email-open-rate?reportingPeriod=2026-11`; connection cards show `CONNECTED · TASK 2 AUTOMATIC REFRESH API` and `CONNECTED · TASK 3 MANUAL IMPORT API` | `screenshots/12-dashboard-screen-connected.png`; `screenshots/16-dashboard-screen-connections.png` |
+| Labelled fallback | Same chosen measures from labelled snapshots with visible reasons when upstream outputs are unavailable: `Task 2 automatic refresh API request failed (ECONNREFUSED).` and `Task 3 manual import API request failed (ECONNREFUSED).` | `screenshots/13-dashboard-screen-fallback.png` |
+| Saved screen copy | Standalone HTML displaying both chosen measures, charts, tables, connection cards, deferred measures, and data safety rules DS-01 to DS-12 | `dashboard-screen/dashboard-screen.html` |
+
+The screen does not invent figures: D1 is labelled `SYNTHETIC DATASET.` with `LIVE GA4: PENDING AUTHORIZATION`, and D2 is labelled `SIMULATED` with `LIVE FLODESK: NOT CONNECTED`. The screen implementation is maintained under Task 4 (`../TASK_4/Task-4-Dashboard-View/`); this saved copy and the captures are included here so the Task 2 Subtasks 3–4 deliverable visibly shows the dashboard screen displaying the chosen measures.
 
 ---
 
@@ -532,6 +558,7 @@ Full troubleshooting is in `README.md` Section 11 and `docs/success-failure-test
 | Handover smoke test transcript | `docs/handover-validation.txt` | Full `npm run smoke` output against a running local API |
 | Test suite transcript | `docs/test-run-output.txt` | Full 37-test Node test runner output |
 | Screenshots and API log | `screenshots/01`–`11` PNGs, `screenshots/README.md`, `screenshots/evidence-api-log.json` | 11 genuine UI captures from real execution |
+| Dashboard screen captures and saved screen | `screenshots/12`–`16` PNGs, `dashboard-screen/dashboard-screen.html`, `dashboard-screen/dashboard-data.json`, `dashboard-screen/README.md` | Working dashboard screen displaying D1 Website Sessions (16,381) and D2 Email Open Rate (39.82%) connected to the real local Task 2 and Task 3 APIs, plus labelled fallback state |
 | Implementation document | `docs/refresh-implementation.md` | Architecture, contracts, validation, schema, error handling, extension point |
 | Success/failure report | `docs/success-failure-test-report.md` | Detailed success and failure evidence and troubleshooting |
 | Completion report | `docs/task-2-completion-report.md` | Subtask mapping, deliverables, blockers, handover |
@@ -593,6 +620,7 @@ No live CWS data, Google API call, or approval is claimed. Live GA4 integration 
 - Hexaverse, "Confirm the Approved Source and Access Route," `docs/Hexaverse_Milestone_2_Task_2_Subtask_1.md` and `.docx`, 2026.
 - Hexaverse, "Set Up Credentials Safely," `docs/Hexaverse_Milestone_2_Task_2_Subtask_2.md` and `.docx`, 2026.
 - Hexaverse, "Task 2 — Completion Report," `docs/task-2-completion-report.md`, 2026.
+- Hexaverse, "Build the Dashboard Screen — Task 4, Subtask 2," `../TASK_4/Task-4-Dashboard-View/docs/Hexaverse_Milestone_2_Task_4_Subtask_2.md` and `.docx`, 2026.
 - PostgreSQL Global Development Group, "INSERT — PostgreSQL Documentation," https://www.postgresql.org/docs/current/sql-insert.html
 - Express, "Express 4.x API Reference," https://expressjs.com/en/4x/api.html
 - Node.js, "Test runner — Node.js Documentation," https://nodejs.org/api/test.html

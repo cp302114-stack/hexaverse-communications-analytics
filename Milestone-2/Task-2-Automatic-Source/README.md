@@ -10,6 +10,27 @@ This folder contains a working, repeatable refresh workflow for one metric: **GA
 
 ---
 
+## Dashboard screen — the chosen measures
+
+The Task 2 Subtasks 3–4 deliverable includes the working dashboard screen built in **Task 4, Subtask 2 (`TS2557`)** around the chosen measures from Task 4, Subtask 1: **D1 Website Sessions** (the automatic source built here) and **D2 Email Open Rate** (Task 3 manual CSV import). The screen is shown here so the repeatable refresh work and its visible dashboard output are reviewed together.
+
+![Working dashboard screen connected to the local Task 2 automatic refresh API and Task 3 manual import API, showing D1 Website Sessions and D2 Email Open Rate](screenshots/12-dashboard-screen-connected.png)
+
+| Chosen measure | What the screen displays | Label and live status |
+|---|---|---|
+| **D1 Website Sessions** | **16,381** sessions across **30/30** November 2026 days; average 546.03/day; weekday average 593.62; weekend average 435; peak 674 on 2026-11-25; low 358 on 2026-11-08; zero-based daily line chart and 30-row table | `SYNTHETIC DATASET.` · `LIVE GA4: PENDING AUTHORIZATION` |
+| **D2 Email Open Rate** | **39.82%** demonstration weighted aggregation `SUM(unique_opens) / SUM(emails_delivered) × 100` (8,143 / 20,450); simple average 39.00%; 0–100% campaign bar chart and 5-campaign table; formula status `DEMONSTRATION_ONLY_PENDING_CWS_CONFIRMATION` (Assumption A-04) | `SIMULATED` · `LIVE FLODESK: NOT CONNECTED` |
+
+The connected capture above comes from the real local Task 2 Express API and throwaway PostgreSQL cluster (after refreshing the 30 November 2026 synthetic daily rows) and the real local Task 3 manual upload server (after uploading the simulated campaign CSV). When an upstream output is unavailable or fails contract validation, the same screen falls back to the labelled snapshots and states the reason on screen; see `screenshots/13-dashboard-screen-fallback.png`.
+
+- **Open the saved screen directly:** `dashboard-screen/dashboard-screen.html` (labelled fallback-state snapshot displaying both chosen measures, charts, tables, connection cards, deferred measures, and safety rules; provenance in `dashboard-screen/README.md`).
+- **View connected panel captures:** `screenshots/14-dashboard-screen-website-sessions.png` (D1) and `screenshots/15-dashboard-screen-email-open-rate.png` (D2).
+- **Run the connected screen locally:** start this Task 2 API on `127.0.0.1:4000`, the Task 3 server on `127.0.0.1:4100`, then run `npm start` in `M2/TASK_4/Task-4-Dashboard-View/coding` and open `http://127.0.0.1:4200/dashboard`.
+
+No figure is invented: D1 is labelled synthetic test data with GA4 live integration pending authorization, and D2 is labelled simulated campaign data with no live Flodesk connection. The dashboard view itself is delivered under Task 4; this folder includes the saved screen copy and screenshots for Task 2 handover and review.
+
+---
+
 ## 1. What this does
 
 A single HTTP request triggers a refresh that:
@@ -57,8 +78,9 @@ Task-2-Automatic-Source/
 ├── database/
 │   ├── schema.sql       tables, constraints, indexes
 │   └── verify.sql       read-only verification queries
+├── dashboard-screen/    saved working dashboard screen (Task 4) displaying D1 Website Sessions and D2 Email Open Rate + data + README
 ├── docs/                design, configuration, reports, test, completion, evidence docs
-├── screenshots/         11 genuine screenshots + capture log
+├── screenshots/         16 genuine screenshots + capture log (01–11 refresh console/API, 12–16 dashboard screen)
 ├── scripts/             db init/reset, local postgres, status/secret scan, smoke test, evidence capture
 ├── tests/               unit tests (credentials, redaction, dataset) and integration tests
 ├── .env.example         placeholders only
@@ -301,6 +323,8 @@ This starts its own database, runs the real app, drives Chrome with Playwright, 
 
 The 503 screenshots were produced by genuinely stopping PostgreSQL during the run.
 
+Screenshots `12`–`16` show the working dashboard screen built in Task 4 Subtask 2 around the chosen measures. They were captured on 2026-12-19 with Chrome driven by Playwright against the real local Task 2 API (throwaway PostgreSQL cluster) and real Task 3 manual upload server; the fallback capture used the Task 4 dashboard server with both upstream APIs stopped. The saved screen copy is `dashboard-screen/dashboard-screen.html`. See `screenshots/README.md` and `dashboard-screen/README.md`.
+
 ---
 
 ## 10. Documentation
@@ -330,6 +354,9 @@ The 503 screenshots were produced by genuinely stopping PostgreSQL during the ru
 | `docs/csv-dataset-verification.txt` | Verification output for the CSV dataset (row count, dates, values, labels, JSON match) |
 | `data/synthetic-ga4-website-sessions.json` | Bundled 60-day synthetic GA4-style dataset |
 | `data/synthetic-ga4-website-sessions.csv` | Same dataset in CSV (`reporting_date,sessions,source,generated_at,data_label`) |
+| `dashboard-screen/dashboard-screen.html` | Saved working dashboard screen displaying the chosen measures (D1 Website Sessions and D2 Email Open Rate), charts, tables, labels, connection cards, and safety rules |
+| `dashboard-screen/dashboard-data.json` | Data output used by the saved dashboard screen |
+| `dashboard-screen/README.md` | Provenance, displayed figures, connected-state reproduction, and labels for the saved dashboard screen |
 
 Raw outputs: `docs/test-run-output.txt`, `docs/handover-validation.txt`, `docs/database-verification.txt`, `docs/subtask-3-evidence.txt`, `docs/relevance-improvement-evidence.txt`, `docs/subtask-2-evidence.txt`.
 
@@ -354,6 +381,7 @@ After a database outage: start PostgreSQL → `npm run db:init` → `GET /api/he
 
 - Manual trigger only; no scheduler.
 - One metric and one intended source.
+- Dashboard presentation is delivered under Task 4; this folder includes the saved working screen copy (`dashboard-screen/`) and screenshots `12`–`16` showing D1 Website Sessions and D2 Email Open Rate, connected and fallback states.
 - Synthetic data only; the bundled dataset covers 60 days and the generator is a fallback. No GA4 API call exists.
 - The local synthetic test route is team-selected; formal CWS or project-staff approval has not been documented (AR-01 pending).
 - No permission contact or response from the CWS account owner or project staff is recorded (PV-01 pending); both request messages are drafted but not sent.

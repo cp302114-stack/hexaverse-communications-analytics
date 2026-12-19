@@ -78,6 +78,7 @@ Subtask 3 implemented the repeatable refresh. **Subtask 4 tests that implementat
 | Credential non-exposure | Verified — 3 real responses scanned, 0 leaks; secret hygiene scan PASS |
 | Retry and escalation path | Documented in Section 9 |
 | Automated suite | 37 passed, 0 failed (26 unit + 11 integration) |
+| Working dashboard screen | Included as a saved copy (`dashboard-screen/dashboard-screen.html`) and connected/fallback captures (`screenshots/12`–`16`): D1 Website Sessions 16,381 and D2 Email Open Rate 39.82% display the chosen measures reading the Task 2 and Task 3 outputs (Section 2.3) |
 | Live GA4 testing | Not performed — pending authorization (PV-01 / AR-01 open) |
 
 ---
@@ -101,6 +102,31 @@ Run the refresh successfully, then test a safe failure case, such as unavailable
 | Record how to retry | Retry steps are documented per failure type and in the retry table | Section 9 |
 | Record who to ask for help | Escalation path identifies the Task 2 owner and what safe details to share; no contact details are invented | Section 9 |
 | Record one successful test and one failure test with observed result and next action for each | Summary table and individual test sections each contain request, observed result, and next action | Section 4, 5, 6, and 7 |
+| Successful refresh output visible on the chosen-measures dashboard screen | Working dashboard screen shows D1 Website Sessions (16,381) from the Task 2 automatic refresh output and D2 Email Open Rate (39.82%) from Task 3, connected when local APIs are reachable and honestly labelled when falling back | Section 2.3; `screenshots/12`–`16`; `dashboard-screen/dashboard-screen.html` |
+
+### 2.3 Working dashboard screen showing the successful refresh output
+
+The working dashboard screen built in Task 4, Subtask 2 (`TS2557`) is included in this deliverable so the successful refresh output and its safe-failure behaviour are visible on screen. The screen displays the two chosen measures from Task 4, Subtask 1: **D1 Website Sessions** from the Task 2 automatic refresh API tested in this subtask, and **D2 Email Open Rate** from the Task 3 manual import API. A saved copy is `dashboard-screen/dashboard-screen.html`, with provenance in `dashboard-screen/README.md`.
+
+![Working dashboard screen connected to the local Task 2 automatic refresh API and Task 3 manual import API](../screenshots/12-dashboard-screen-connected.png)
+
+*Figure 1. Working dashboard screen connected to the real local Task 2 API (throwaway PostgreSQL cluster after the successful 30-row refresh) and Task 3 manual upload server, displaying D1 Website Sessions (16,381) and D2 Email Open Rate (39.82%) with labels and live-platform statuses.*
+
+![D1 Website Sessions panel](../screenshots/14-dashboard-screen-website-sessions.png)
+
+*Figure 2. D1 Website Sessions panel: 16,381 sessions across 30/30 November 2026 days, zero-based daily line chart, 30-row table, `SYNTHETIC DATASET.` label, and `LIVE GA4: PENDING AUTHORIZATION` status.*
+
+![D2 Email Open Rate panel](../screenshots/15-dashboard-screen-email-open-rate.png)
+
+*Figure 3. D2 Email Open Rate panel: 39.82% demonstration weighted aggregation (8,143 / 20,450), simple average 39.00%, 0–100% campaign bar chart, 5-campaign table, `SIMULATED` label, `LIVE FLODESK: NOT CONNECTED` status, and Assumption A-04 caveat.*
+
+| Screen view | What it demonstrates | Location |
+|---|---|---|
+| Connected dashboard | Task 2 refresh output read fresh from `GET /api/website-sessions?limit=366` and Task 3 output from `GET /api/dashboard/email-open-rate?reportingPeriod=2026-11`; connection cards show `CONNECTED · TASK 2 AUTOMATIC REFRESH API` and `CONNECTED · TASK 3 MANUAL IMPORT API` | `screenshots/12-dashboard-screen-connected.png`; `screenshots/16-dashboard-screen-connections.png` |
+| Labelled fallback | When upstream outputs are unavailable (for example after the database-unavailable 503 case or when a local API is not running), the screen keeps displaying the chosen measures from labelled snapshots and states the reason instead of inventing values: `Task 2 automatic refresh API request failed (ECONNREFUSED).` and `Task 3 manual import API request failed (ECONNREFUSED).` | `screenshots/13-dashboard-screen-fallback.png` |
+| Saved screen copy | Standalone HTML displaying both chosen measures, charts, tables, connection cards, deferred measures, and data safety rules DS-01 to DS-12 | `dashboard-screen/dashboard-screen.html` |
+
+After the successful refresh, the D1 panel displays **16,381** sessions for November 2026 with `SYNTHETIC DATASET.` and `LIVE GA4: PENDING AUTHORIZATION`; the D2 panel displays **39.82%** demonstration weighted aggregation with `SIMULATED`, `LIVE FLODESK: NOT CONNECTED`, and the Assumption A-04 caveat. No figure is invented. The screen implementation is maintained under Task 4 (`../TASK_4/Task-4-Dashboard-View/`); this saved copy and the captures are included here so the Task 2 Subtasks 3–4 deliverable visibly shows the dashboard screen displaying the chosen measures.
 
 ---
 
@@ -457,7 +483,8 @@ Full output: `docs/test-run-output.txt`. Fresh Subtask 4 run: `docs/subtask-4-ev
 | `docs/test-run-output.txt` | Full 37-test suite output |
 | `docs/database-verification.txt` | Direct SQL verification of stored rows and audit runs |
 | `docs/pr-review-run.txt` | Reviewable repeated-refresh run with 6/6 checks |
-| `screenshots/README.md` | Manifest of 11 genuine screenshots covering success, validation failures, and database-down errors |
+| `screenshots/README.md` | Manifest of 16 genuine screenshots: `01`–`11` cover success, validation failures, and database-down errors; `12`–`16` show the working dashboard screen displaying D1 Website Sessions and D2 Email Open Rate |
+| `screenshots/12`–`16` PNGs, `dashboard-screen/` | Connected and fallback captures of the working dashboard screen, plus the standalone saved screen HTML/data and its README |
 | `screenshots/evidence-api-log.json` | Captured API responses from the screenshot run |
 | `docs/secure-configuration.md` | Credential handling, redaction, secret scan, and incident response |
 | `README.md` | Setup, rerun steps, API, errors, and troubleshooting |
@@ -473,6 +500,7 @@ Full output: `docs/test-run-output.txt`. Fresh Subtask 4 run: `docs/subtask-4-ev
 - The 500 save-failure path is covered by an automated integration test, not the Subtask 4 script.
 - The response credential scan checks captured API responses; repository credential hygiene is checked separately by `npm run secrets:check`.
 - Durations and timestamps vary per run; quoted values come from `docs/subtask-4-evidence.txt`.
+- Dashboard presentation itself is delivered under Task 4, Subtask 2; this deliverable includes the saved working screen copy (`dashboard-screen/`) and screenshots `12`–`16` so the chosen-measures screen is visible alongside the Task 2 tests.
 
 ---
 
@@ -501,3 +529,5 @@ No CWS data, live GA4 API call, or fabricated approval is used anywhere in this 
 8. `docs/source-access-decision.md` — source decision and intended read-only GA4 route.
 9. `README.md` — setup, API, errors, and troubleshooting.
 10. `screenshots/README.md` — screenshot manifest and capture method.
+11. `dashboard-screen/README.md` and `dashboard-screen/dashboard-screen.html` — saved working dashboard screen copy, provenance, and displayed figures.
+12. `../TASK_4/Task-4-Dashboard-View/docs/Hexaverse_Milestone_2_Task_4_Subtask_2.md` and `.docx` — Task 4 Subtask 2 dashboard screen report.

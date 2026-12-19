@@ -1,0 +1,359 @@
+{
+  "status": "OK",
+  "view": "FIRST_DASHBOARD_VIEW",
+  "viewTitle": "First dashboard view — CWS Communications Analytics",
+  "taskRef": "TS2557",
+  "rubric": "Dashboard and data safety (20)",
+  "subtaskName": "Subtask 2: Build the dashboard screen",
+  "reportingMonth": "2026-11",
+  "reportingMonthLabel": "November 2026",
+  "reportingMonthRule": "Standard calendar month in IST",
+  "generatedAt": "2026-12-19T14:26:25.481Z",
+  "labels": {
+    "d1DataLabel": "SYNTHETIC DATASET.",
+    "d1LiveStatusLabel": "LIVE GA4: PENDING AUTHORIZATION",
+    "d2DataLabel": "SIMULATED",
+    "d2LiveStatusLabel": "LIVE FLODESK: NOT CONNECTED"
+  },
+  "websiteSessions": {
+    "file": "website-sessions-2026-11-SYNTHETIC.csv",
+    "measureName": "Website Sessions",
+    "sourcePlatform": "Google Analytics 4 (GA4)",
+    "sourceSystem": "synthetic_ga4",
+    "reportingMonth": "2026-11",
+    "reportingMonthLabel": "November 2026",
+    "dataLabel": "SYNTHETIC DATASET.",
+    "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+    "liveStatus": "PENDING_AUTHORIZATION",
+    "liveStatusLabel": "LIVE GA4: PENDING AUTHORIZATION",
+    "generatedAt": "2026-12-13T00:00:00.000Z",
+    "series": [
+      {
+        "date": "2026-11-01",
+        "day": 1,
+        "sessions": 385,
+        "isWeekend": true
+      },
+      {
+        "date": "2026-11-02",
+        "day": 2,
+        "sessions": 574,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-03",
+        "day": 3,
+        "sessions": 587,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-04",
+        "day": 4,
+        "sessions": 604,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-05",
+        "day": 5,
+        "sessions": 539,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-06",
+        "day": 6,
+        "sessions": 567,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-07",
+        "day": 7,
+        "sessions": 430,
+        "isWeekend": true
+      },
+      {
+        "date": "2026-11-08",
+        "day": 8,
+        "sessions": 358,
+        "isWeekend": true
+      },
+      {
+        "date": "2026-11-09",
+        "day": 9,
+        "sessions": 546,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-10",
+        "day": 10,
+        "sessions": 533,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-11",
+        "day": 11,
+        "sessions": 502,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-12",
+        "day": 12,
+        "sessions": 613,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-13",
+        "day": 13,
+        "sessions": 597,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-14",
+        "day": 14,
+        "sessions": 379,
+        "isWeekend": true
+      },
+      {
+        "date": "2026-11-15",
+        "day": 15,
+        "sessions": 419,
+        "isWeekend": true
+      },
+      {
+        "date": "2026-11-16",
+        "day": 16,
+        "sessions": 577,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-17",
+        "day": 17,
+        "sessions": 600,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-18",
+        "day": 18,
+        "sessions": 593,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-19",
+        "day": 19,
+        "sessions": 586,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-20",
+        "day": 20,
+        "sessions": 615,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-21",
+        "day": 21,
+        "sessions": 564,
+        "isWeekend": true
+      },
+      {
+        "date": "2026-11-22",
+        "day": 22,
+        "sessions": 447,
+        "isWeekend": true
+      },
+      {
+        "date": "2026-11-23",
+        "day": 23,
+        "sessions": 673,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-24",
+        "day": 24,
+        "sessions": 621,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-25",
+        "day": 25,
+        "sessions": 674,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-26",
+        "day": 26,
+        "sessions": 610,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-27",
+        "day": 27,
+        "sessions": 614,
+        "isWeekend": false
+      },
+      {
+        "date": "2026-11-28",
+        "day": 28,
+        "sessions": 475,
+        "isWeekend": true
+      },
+      {
+        "date": "2026-11-29",
+        "day": 29,
+        "sessions": 458,
+        "isWeekend": true
+      },
+      {
+        "date": "2026-11-30",
+        "day": 30,
+        "sessions": 641,
+        "isWeekend": false
+      }
+    ],
+    "totals": {
+      "sessions": 16381,
+      "daysReported": 30,
+      "daysInMonth": 30,
+      "missingDays": [],
+      "averageSessions": 546.03,
+      "weekdayAverageSessions": 593.62,
+      "weekendAverageSessions": 435,
+      "peak": {
+        "date": "2026-11-25",
+        "sessions": 674
+      },
+      "low": {
+        "date": "2026-11-08",
+        "sessions": 358
+      }
+    },
+    "completeness": "30 of 30 days reported — complete calendar month"
+  },
+  "emailOpenRate": {
+    "file": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+    "measureName": "Email Open Rate",
+    "sourcePlatform": "Flodesk",
+    "reportingMonth": "2026-11",
+    "reportingMonthLabel": "November 2026",
+    "dataLabel": "SIMULATED",
+    "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data.",
+    "liveStatus": "NOT_CONNECTED",
+    "liveStatusLabel": "LIVE FLODESK: NOT CONNECTED",
+    "formula": "SUM(unique_opens) / SUM(emails_delivered) * 100",
+    "formulaStatus": "DEMONSTRATION_ONLY_PENDING_CWS_CONFIRMATION",
+    "officialAggregationConfirmed": false,
+    "campaigns": [
+      {
+        "campaignId": "SIM-2026-11-01",
+        "campaignName": "[SIMULATED] November Supporter Newsletter",
+        "sendDate": "2026-11-04",
+        "reportingMonth": "2026-11",
+        "emailsDelivered": 4200,
+        "uniqueOpens": 1680,
+        "reportedOpenRatePct": 40,
+        "reportedDisplay": "40.00%",
+        "computedOpenRatePct": 40,
+        "computedDisplay": "40.00%",
+        "differencePctPoints": 0,
+        "matchesInput": true,
+        "dataLabel": "SIMULATED"
+      },
+      {
+        "campaignId": "SIM-2026-11-02",
+        "campaignName": "[SIMULATED] Wild Seve Field Update",
+        "sendDate": "2026-11-11",
+        "reportingMonth": "2026-11",
+        "emailsDelivered": 3900,
+        "uniqueOpens": 1404,
+        "reportedOpenRatePct": 36,
+        "reportedDisplay": "36.00%",
+        "computedOpenRatePct": 36,
+        "computedDisplay": "36.00%",
+        "differencePctPoints": 0,
+        "matchesInput": true,
+        "dataLabel": "SIMULATED"
+      },
+      {
+        "campaignId": "SIM-2026-11-03",
+        "campaignName": "[SIMULATED] Year-End Appeal Preview",
+        "sendDate": "2026-11-18",
+        "reportingMonth": "2026-11",
+        "emailsDelivered": 4500,
+        "uniqueOpens": 1935,
+        "reportedOpenRatePct": 43,
+        "reportedDisplay": "43.00%",
+        "computedOpenRatePct": 43,
+        "computedDisplay": "43.00%",
+        "differencePctPoints": 0,
+        "matchesInput": true,
+        "dataLabel": "SIMULATED"
+      },
+      {
+        "campaignId": "SIM-2026-11-04",
+        "campaignName": "[SIMULATED] Giving Tuesday Reminder",
+        "sendDate": "2026-11-24",
+        "reportingMonth": "2026-11",
+        "emailsDelivered": 5100,
+        "uniqueOpens": 2244,
+        "reportedOpenRatePct": 44,
+        "reportedDisplay": "44.00%",
+        "computedOpenRatePct": 44,
+        "computedDisplay": "44.00%",
+        "differencePctPoints": 0,
+        "matchesInput": true,
+        "dataLabel": "SIMULATED"
+      },
+      {
+        "campaignId": "SIM-2026-11-05",
+        "campaignName": "[SIMULATED] November Volunteer Callout",
+        "sendDate": "2026-11-28",
+        "reportingMonth": "2026-11",
+        "emailsDelivered": 2750,
+        "uniqueOpens": 880,
+        "reportedOpenRatePct": 32,
+        "reportedDisplay": "32.00%",
+        "computedOpenRatePct": 32,
+        "computedDisplay": "32.00%",
+        "differencePctPoints": 0,
+        "matchesInput": true,
+        "dataLabel": "SIMULATED"
+      }
+    ],
+    "totals": {
+      "campaigns": 5,
+      "emailsDelivered": 20450,
+      "uniqueOpens": 8143,
+      "weightedOpenRatePct": 39.82,
+      "weightedOpenRateDisplay": "39.82%",
+      "simpleAverageReportedPct": 39,
+      "simpleAverageReportedDisplay": "39.00%",
+      "aggregationDeltaPctPoints": 0.82
+    },
+    "completeness": "5 campaigns sent between 2026-11-04 and 2026-11-28"
+  },
+  "connections": {
+    "websiteSessions": {
+      "displayId": "D1",
+      "status": "FALLBACK",
+      "mode": "LABELLED_SNAPSHOT",
+      "badge": "FALLBACK · LABELLED TASK 2 SNAPSHOT",
+      "endpointTried": "http://127.0.0.1:4000/api/website-sessions?limit=366",
+      "originUsed": "Labelled Task 2 synthetic dataset snapshot (coding/data/website-sessions-2026-11-SYNTHETIC.csv)",
+      "checkedAt": "2026-12-19T14:26:25.419Z",
+      "usedFallback": true,
+      "fallbackReason": "Task 2 automatic refresh API request failed (ECONNREFUSED).",
+      "batch": null
+    },
+    "emailOpenRate": {
+      "displayId": "D2",
+      "status": "FALLBACK",
+      "mode": "LABELLED_SAMPLE",
+      "badge": "FALLBACK · LABELLED TASK 3 SAMPLE",
+      "endpointTried": "http://127.0.0.1:4100/api/dashboard/email-open-rate?reportingPeriod=2026-11",
+      "originUsed": "Labelled Task 3 simulated campaign sample (coding/data/flodesk-email-open-rate-2026-11-SIMULATED.csv)",
+      "checkedAt": "2026-12-19T14:26:25.468Z",
+      "usedFallback": true,
+      "fallbackReason": "Task 3 manual import API request failed (ECONNREFUSED).",
+      "batch": null
+    }
+  }
+}

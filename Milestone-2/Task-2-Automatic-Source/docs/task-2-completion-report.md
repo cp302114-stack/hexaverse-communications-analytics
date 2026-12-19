@@ -4,7 +4,7 @@
 **Milestone:** 2, Task 2 — Automatic Source Refresh
 **Metric:** GA4 Website Sessions (daily)
 **Author:** Hexaverse development team
-**Date:** 2026-12-16
+**Date:** 2026-12-16 (dashboard screen visibility update 2026-12-19)
 **Status:** Local implementation and testing complete. The synthetic test route is team-selected; formal CWS/project-staff approval is not documented. GA4 integration is **pending authorization and not connected**.
 
 > No CWS GA4 property, Google credential, API response, or CWS approval is used anywhere in this task.
@@ -24,6 +24,7 @@ It provides a repeatable refresh that:
 - Records each attempt in an audit table.
 - Returns a refresh summary and exposes stored data through read endpoints.
 - Labels every response, row, screen, and document as synthetic.
+- Includes the working dashboard screen built in Task 4, Subtask 2 (`TS2557`) showing the chosen measures **D1 Website Sessions** (16,381) and **D2 Email Open Rate** (39.82%) in connected and labelled-fallback states, so the refresh output is visibly displayable on one screen (`dashboard-screen/dashboard-screen.html`, `screenshots/12`–`16`).
 
 Because CWS access is not available, no Google API is called and no live data is claimed. The source/access decision document records the proposed read-only GA4 route, the team-selected local test route, and the blockers. That local route is not presented as CWS-approved.
 
@@ -35,8 +36,8 @@ Because CWS access is not available, no Google API is called and no live data is
 |---|---|---|---|
 | 1 | Source and access route decision | Complete; permission and synthetic-route approvals pending | `docs/source-access-decision.md`, `docs/permission-verification-record.md` (PV-01), `docs/synthetic-route-approval-record.md` (AR-01), Messages A/B |
 | 2 | Secure configuration | Complete | `docs/secure-configuration.md`, `docs/subtask-2-evidence.txt`, `.env.example`, `.gitignore` |
-| 3 | Working repeatable refresh | Complete | `docs/Hexaverse_Milestone_2_Task_2_Subtask_3.md` / `.docx`, `docs/refresh-implementation.md`, `docs/subtask-3-evidence.txt`, backend code, `database/schema.sql` |
-| 4 | Success and failure testing | Complete | `docs/success-failure-test-report.md`, 37 passing tests, 11 screenshots (recaptured 2026-12-16) |
+| 3 | Working repeatable refresh | Complete | `docs/Hexaverse_Milestone_2_Task_2_Subtask_3.md` / `.docx`, `docs/refresh-implementation.md`, `docs/subtask-3-evidence.txt`, backend code, `database/schema.sql`, `dashboard-screen/dashboard-screen.html`, `screenshots/12`–`16` |
+| 4 | Success and failure testing | Complete | `docs/success-failure-test-report.md`, 37 passing tests, 11 refresh-console screenshots (recaptured 2026-12-16), 5 working-dashboard-screen captures (`screenshots/12`–`16`) |
 
 ---
 
@@ -77,6 +78,8 @@ Because CWS access is not available, no Google API is called and no live data is
 - [x] Live handover smoke test output
 - [x] Direct database verification output
 - [x] 11 genuine screenshots (recaptured 2026-12-16)
+- [x] 5 captures of the working dashboard screen displaying D1 Website Sessions and D2 Email Open Rate, connected to the real local Task 2 and Task 3 outputs and in labelled fallback state (`screenshots/12`–`16`)
+- [x] Saved working dashboard screen copy and data (`dashboard-screen/dashboard-screen.html`, `dashboard-screen/dashboard-data.json`, `dashboard-screen/README.md`)
 - [x] Captured API response log
 - [x] `docs/relevance-improvement-evidence.txt` with the observed refresh, database, and 37-test output
 - [x] `docs/subtask-2-evidence.txt` with credential status, secret scan, git checks, and 37-test output
@@ -92,6 +95,7 @@ Because CWS access is not available, no Google API is called and no live data is
 - [x] `docs/secure-configuration.md`
 - [x] `docs/subtask-2-evidence.txt`
 - [x] `docs/Hexaverse_Milestone_2_Task_2_Subtask_3.md` / `.docx`
+- [x] Dashboard screen section and embedded captures in Subtask 3 and Subtask 4 reports
 - [x] `docs/subtask-3-evidence.txt`
 - [x] `docs/refresh-implementation.md`
 - [x] `docs/success-failure-test-report.md`
@@ -195,7 +199,7 @@ Full instructions, endpoints, and troubleshooting are in `README.md`.
 | Test duration | 10168.9491 ms (saved run on 2026-12-16) |
 | Live smoke test | All 8 calls returned expected status |
 | Stored rows after two refreshes | 30 rows, 30 distinct dates |
-| Screenshots | 11, recaptured by `npm run evidence` on 2026-12-16 |
+| Screenshots | 16: 11 refresh console/API captures recaptured by `npm run evidence` on 2026-12-16, plus 5 working-dashboard-screen captures taken on 2026-12-19 |
 | Database-down 503 | Captured after genuinely stopping PostgreSQL |
 
 Raw outputs: `docs/test-run-output.txt`, `docs/handover-validation.txt`, `docs/database-verification.txt`, `docs/subtask-3-evidence.txt`, `docs/relevance-improvement-evidence.txt`, `docs/subtask-2-evidence.txt`, `screenshots/evidence-api-log.json`.
@@ -220,6 +224,7 @@ Raw outputs: `docs/test-run-output.txt`, `docs/handover-validation.txt`, `docs/d
 - Milestone 1 deliverables remain in `M1/`; label wording was aligned with the current synthetic dataset label.
 - The local `.env`, `node_modules/`, and optional `.local-postgres/` are excluded by the folder's `.gitignore`.
 - The earlier 52-file deliverable is committed as `705fa9b` on `main`. The relevance-improvement changes were not committed or pushed by this task; that requires an explicit request.
+- The working dashboard screen copy (`dashboard-screen/`) and captures (`screenshots/12`–`16`) are included in `Milestone-2/Task-2-Automatic-Source/` on the Task 2 branch and `main` so the Task 2 Subtasks 3–4 deliverable visibly shows the chosen measures.
 
 ---
 

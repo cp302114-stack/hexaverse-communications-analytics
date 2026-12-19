@@ -1,6 +1,6 @@
 # Screenshot Manifest
 
-All images in this folder were captured from the real running application on 2026-12-16, at a local display resolution, using Google Chrome driven by Playwright. They are not mockups.
+All images in this folder were captured from the real running applications, at a local display resolution, using Google Chrome driven by Playwright. They are not mockups. Images `01`–`11` were captured on 2026-12-16 from the Task 2 local test console and API; images `12`–`16` were captured on 2026-12-19 from the working dashboard screen reading the real local Task 2 API and Task 3 manual import server.
 
 ---
 
@@ -22,6 +22,8 @@ npm run evidence
 
 The database-down screenshots therefore show a genuine connection failure, not a simulated error response.
 
+Images `12`–`16` were produced separately with the local Task 2 Express API on a throwaway PostgreSQL 18 cluster (after `POST /api/refresh/website-sessions` saved the 30 November 2026 synthetic daily rows), the real local Task 3 manual upload server (after uploading the simulated campaign CSV), and the Task 4 dashboard server (`http://127.0.0.1:4200/dashboard`) pointed at both. The fallback screenshot (`13`) was captured from the same dashboard server with both upstream APIs stopped, so the screen's labelled fallback reasons are real.
+
 ---
 
 ## Files
@@ -39,6 +41,11 @@ The database-down screenshots therefore show a genuine connection failure, not a
 | `09-health-database-up.png` | `GET /api/health` with PostgreSQL running | HTTP 200; `database: up` |
 | `10-database-unavailable-refresh.png` | Refresh after PostgreSQL was stopped | HTTP 503; `DATABASE_UNAVAILABLE`; no credentials in the response |
 | `11-health-database-down.png` | `GET /api/health` with PostgreSQL stopped | HTTP 503; `database: down`; "Refresh requests will return 503." |
+| `12-dashboard-screen-connected.png` | Full working dashboard screen connected to the real local Task 2 API and Task 3 manual upload server | Shows D1 Website Sessions **16,381** (`SYNTHETIC DATASET.`, `LIVE GA4: PENDING AUTHORIZATION`), D2 Email Open Rate **39.82%** (`SIMULATED`, `LIVE FLODESK: NOT CONNECTED`), connection cards, charts, tables, deferred measures, and safety rules |
+| `13-dashboard-screen-fallback.png` | Full working dashboard screen with both upstream APIs stopped | Shows the same chosen measures from labelled snapshots and the visible fallback reasons (`Task 2 automatic refresh API request failed (ECONNREFUSED).`, `Task 3 manual import API request failed (ECONNREFUSED).`) |
+| `14-dashboard-screen-website-sessions.png` | D1 Website Sessions panel on the connected screen | KPI 16,381 sessions, 30/30 days, peak/low/averages, zero-based daily line chart, 30-row table, labels, and guardrails |
+| `15-dashboard-screen-email-open-rate.png` | D2 Email Open Rate panel on the connected screen | KPI 39.82% demonstration weighted aggregation, A-04 caveat, 0–100% campaign bar chart, 5-campaign table, labels |
+| `16-dashboard-screen-connections.png` | Data connections panel on the connected screen | `CONNECTED · TASK 2 AUTOMATIC REFRESH API` and `CONNECTED · TASK 3 MANUAL IMPORT API`, origins, endpoints tried, checked time, last refresh/batch, labels, and live-platform statuses |
 
 ---
 
