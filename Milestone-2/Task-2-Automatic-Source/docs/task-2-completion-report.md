@@ -96,6 +96,7 @@ Because CWS access is not available, no Google API is called and no live data is
 - [x] `docs/subtask-2-evidence.txt`
 - [x] `docs/Hexaverse_Milestone_2_Task_2_Subtask_3.md` / `.docx`
 - [x] Dashboard screen section and embedded captures in Subtask 3 and Subtask 4 reports
+- [x] `docs/Hexaverse_Milestone_2_Task_2_Subtasks_3_4_Dashboard_Screen.md` / `.docx`
 - [x] `docs/subtask-3-evidence.txt`
 - [x] `docs/refresh-implementation.md`
 - [x] `docs/success-failure-test-report.md`

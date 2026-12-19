@@ -621,6 +621,7 @@ No live CWS data, Google API call, or approval is claimed. Live GA4 integration 
 - Hexaverse, "Set Up Credentials Safely," `docs/Hexaverse_Milestone_2_Task_2_Subtask_2.md` and `.docx`, 2026.
 - Hexaverse, "Task 2 — Completion Report," `docs/task-2-completion-report.md`, 2026.
 - Hexaverse, "Build the Dashboard Screen — Task 4, Subtask 2," `../TASK_4/Task-4-Dashboard-View/docs/Hexaverse_Milestone_2_Task_4_Subtask_2.md` and `.docx`, 2026.
+- Hexaverse, "Working Dashboard Screen Addition — Subtasks 3–4," `docs/Hexaverse_Milestone_2_Task_2_Subtasks_3_4_Dashboard_Screen.md` and `.docx`, 2026.
 - PostgreSQL Global Development Group, "INSERT — PostgreSQL Documentation," https://www.postgresql.org/docs/current/sql-insert.html
 - Express, "Express 4.x API Reference," https://expressjs.com/en/4x/api.html
 - Node.js, "Test runner — Node.js Documentation," https://nodejs.org/api/test.html
