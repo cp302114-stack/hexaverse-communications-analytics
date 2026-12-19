@@ -4,13 +4,15 @@
   "viewTitle": "First dashboard view — CWS Communications Analytics",
   "taskRef": "TS2557",
   "sourceRefreshTaskRef": "TS2558",
+  "dataSafetyTaskRef": "TS2559",
   "rubric": "Dashboard and data safety (20)",
   "subtaskName": "Subtask 2: Build the dashboard screen",
   "sourceRefreshSubtaskName": "Subtask 3: Show data source and refresh type",
+  "dataSafetySubtaskName": "Subtask 4: Check and protect sensitive data",
   "reportingMonth": "2026-11",
   "reportingMonthLabel": "November 2026",
   "reportingMonthRule": "Standard calendar month in IST",
-  "generatedAt": "2026-12-19T18:48:19.541Z",
+  "generatedAt": "2026-12-19T19:10:18.009Z",
   "labels": {
     "d1DataLabel": "SYNTHETIC DATASET.",
     "d1LiveStatusLabel": "LIVE GA4: PENDING AUTHORIZATION",
@@ -340,7 +342,7 @@
       "badge": "FALLBACK · LABELLED TASK 2 SNAPSHOT",
       "endpointTried": "http://127.0.0.1:4000/api/website-sessions?limit=366",
       "originUsed": "Labelled Task 2 synthetic dataset snapshot (coding/data/website-sessions-2026-11-SYNTHETIC.csv)",
-      "checkedAt": "2026-12-19T18:48:19.395Z",
+      "checkedAt": "2026-12-19T19:10:17.929Z",
       "usedFallback": true,
       "fallbackReason": "Task 2 automatic refresh API request failed (ECONNREFUSED).",
       "batch": null
@@ -352,7 +354,7 @@
       "badge": "FALLBACK · LABELLED TASK 3 SAMPLE",
       "endpointTried": "http://127.0.0.1:4100/api/dashboard/email-open-rate?reportingPeriod=2026-11",
       "originUsed": "Labelled Task 3 simulated campaign sample (coding/data/flodesk-email-open-rate-2026-11-SIMULATED.csv)",
-      "checkedAt": "2026-12-19T18:48:19.515Z",
+      "checkedAt": "2026-12-19T19:10:17.994Z",
       "usedFallback": true,
       "fallbackReason": "Task 3 manual import API request failed (ECONNREFUSED).",
       "batch": null
@@ -400,5 +402,64 @@
       "lastRefreshAvailable": false,
       "lastRefreshNote": "The labelled Task 3 simulated sample is in use; no upload timestamp is recorded."
     }
+  },
+  "dataSafety": {
+    "taskRef": "TS2559",
+    "subtaskName": "Subtask 4: Check and protect sensitive data",
+    "doneWhen": "The team has checked every chart and confirmed that donor personal data is not displayed.",
+    "status": "CHECKED",
+    "confirmation": "The team has checked every chart and confirmed that donor personal data is not displayed.",
+    "badge": "DONOR PERSONAL DATA: NOT DISPLAYED",
+    "donorPersonalDataDisplayed": false,
+    "aggregateMeasuresOnly": true,
+    "donorRecordsUsedAsEvidence": false,
+    "safetyRulesApplied": "DS-01 to DS-12",
+    "checkedCharts": [
+      {
+        "displayId": "D1",
+        "measureName": "Website Sessions",
+        "chartType": "Monthly KPI card + single-series daily trend line chart + 30-row accessible daily table",
+        "aggregateGranularity": "Daily website session totals (aggregate counts)",
+        "sourcePlatform": "Google Analytics 4 (GA4) — labelled Task 2 synthetic GA4-style test route",
+        "inputFile": "website-sessions-2026-11-SYNTHETIC.csv",
+        "inputColumns": [
+          "reporting_date",
+          "sessions",
+          "source",
+          "generated_at",
+          "data_label"
+        ],
+        "personalDataFieldsFound": [],
+        "result": "No donor personal data displayed — daily aggregate counts only"
+      },
+      {
+        "displayId": "D2",
+        "measureName": "Email Open Rate",
+        "chartType": "Featured percentage KPI card + campaign horizontal bar chart + 5-campaign accessible table",
+        "aggregateGranularity": "Campaign-level email aggregates (delivered, unique opens, computed rate)",
+        "sourcePlatform": "Flodesk — labelled Task 3 simulated manual-upload campaign sample",
+        "inputFile": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+        "inputColumns": [
+          "campaign_id",
+          "campaign_name",
+          "send_date",
+          "reporting_month",
+          "emails_delivered",
+          "unique_opens",
+          "reported_open_rate_pct",
+          "data_label"
+        ],
+        "personalDataFieldsFound": [],
+        "result": "No donor personal data displayed — campaign aggregates only; campaign names are fictional [SIMULATED] labels"
+      }
+    ],
+    "method": "Reviewed every displayed chart and table against the aggregate CSV contracts, API response contracts, rendered HTML, and dashboard JSON; scanned for donor/subscriber personal-data fields and email/phone-like values.",
+    "changesMade": [
+      "Added a visible sensitive-data check section and confirmation to the working dashboard screen.",
+      "Added repeatable sensitive-data audit module, automated tests, and captured evidence output.",
+      "No chart values, measure definitions, data labels, sources, or refresh types were changed."
+    ],
+    "websiteSessionsLabel": "SYNTHETIC DATASET.",
+    "emailOpenRateLabel": "SIMULATED"
   }
 }

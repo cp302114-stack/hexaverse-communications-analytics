@@ -1,0 +1,64 @@
+CWS ASIP — Milestone 2 Task 4 Subtask 4 — Sensitive Data Check Evidence
+Task reference: TS2559 — Subtask 4: Check and protect sensitive data
+Rubric: Dashboard and data safety (20)
+Reporting month: 2026-11 (November 2026, IST)
+Reviewed at: 2026-12-19T19:10:19.793Z
+Done when: The team has checked every chart and confirmed that donor personal data is not displayed.
+
+Labels preserved: SYNTHETIC DATASET. / SIMULATED / LIVE GA4: PENDING AUTHORIZATION / LIVE FLODESK: NOT CONNECTED
+Evidence subject: aggregate chart inputs, rendered dashboard HTML, saved dashboard JSON, and detector check summaries only.
+No donor records are included, referenced, written, or uploaded as evidence.
+
+Charts reviewed:
+- D1 Website Sessions: Monthly KPI card + single-series daily trend line chart + 30-row accessible daily table | input website-sessions-2026-11-SYNTHETIC.csv | columns: reporting_date, sessions, source, generated_at, data_label | No donor personal data displayed — daily aggregate counts only
+- D2 Email Open Rate: Featured percentage KPI card + campaign horizontal bar chart + 5-campaign accessible table | input flodesk-email-open-rate-2026-11-SIMULATED.csv | columns: campaign_id, campaign_name, send_date, reporting_month, emails_delivered, unique_opens, reported_open_rate_pct, data_label | No donor personal data displayed — campaign aggregates only; campaign names are fictional [SIMULATED] labels
+
+Aggregate CSV input review:
+- websiteSessions: website-sessions-2026-11-SYNTHETIC.csv | rows 30 | exact aggregate contract true | forbidden personal-data fields 0 | email-like hits 0 | phone-like hits 0
+- emailOpenRate: flodesk-email-open-rate-2026-11-SIMULATED.csv | rows 5 | exact aggregate contract true | forbidden personal-data fields 0 | email-like hits 0 | phone-like hits 0
+
+Saved output review:
+- HTML: public/dashboard.html | bytes 67867 | chart SVGs 2 | daily table rows 30 | campaign ids 5 | email-like hits 0 | phone-like hits 0 | confirmation visible true
+- JSON: public/dashboard-data.json | bytes 11428 | D1 series rows 30 | D2 campaigns 5 | forbidden fields 0 | email-like hits 0 | phone-like hits 0
+
+In-memory negative controls:
+- Forbidden header probe rejected: true (2 of 2) | email-shaped probe detected: true | phone-shaped probe detected: true | persisted: false
+- In-memory detector probes only; no donor records were created, written, or uploaded as evidence.
+
+Check results:
+PASS  DS-AUDIT-01  D1 Website Sessions chart data reviewed: 30 daily aggregate rows; exact aggregate-only columns; no donor personal-data fields
+      Detail: website-sessions-2026-11-SYNTHETIC.csv · 30 rows · columns reporting_date, sessions, source, generated_at, data_label · forbidden fields 0
+PASS  DS-AUDIT-02  D2 Email Open Rate chart data reviewed: 5 campaign aggregate rows; exact aggregate-only columns; no subscriber/recipient fields
+      Detail: flodesk-email-open-rate-2026-11-SIMULATED.csv · 5 rows · columns campaign_id, campaign_name, send_date, reporting_month, emails_delivered, unique_opens, reported_open_rate_pct, data_label · forbidden fields 0
+PASS  DS-AUDIT-03  Every displayed chart reviewed: exactly 2 charts (D1 line chart and D2 bar chart), with no other displayed measures
+      Detail: charts reviewed 2 · rendered SVG charts 2 · D1 series 30 · D2 campaigns 5
+PASS  DS-AUDIT-04  All chart values are aggregate measures only: daily session totals and campaign-level email aggregates; no individual-level rows
+      Detail: daily aggregate rows 30 · campaign aggregate rows 5
+PASS  DS-AUDIT-05  CSV chart inputs contain no email-like or phone-like personal-data patterns
+      Detail: D1 pattern hits 0 · D2 pattern hits 0
+PASS  DS-AUDIT-06  Rendered dashboard HTML contains no email-like or phone-like personal-data patterns
+      Detail: 67867 bytes · chart SVGs 2 · daily table rows 30 · campaign ids 5
+PASS  DS-AUDIT-07  Dashboard JSON output contains no email-like, phone-like, or donor/subscriber personal-data fields or values
+      Detail: 11428 bytes · forbidden fields 0 · pattern hits 0
+PASS  DS-AUDIT-08  Dashboard JSON exposes only aggregate D1 series fields and D2 campaign fields for chart values
+      Detail: D1 series keys: date, day, sessions, isWeekend · D2 campaign keys: campaignId, campaignName, sendDate, reportingMonth, emailsDelivered, uniqueOpens, reportedOpenRatePct, reportedDisplay, computedOpenRatePct, computedDisplay, differencePctPoints, matchesInput, dataLabel
+PASS  DS-AUDIT-09  Dashboard screen visibly confirms donor personal data is not displayed and all chart values are aggregate measures
+      Detail: TS2559 visible true · confirmation visible true
+PASS  DS-AUDIT-10  Sensitive-data detector rejects forbidden donor/subscriber column names in an in-memory negative-control probe
+      Detail: rejected probe headers 2 of 2 · no probe persisted
+PASS  DS-AUDIT-11  Sensitive-data detector rejects email-like and phone-like values in in-memory negative-control probes
+      Detail: email-shaped probe detected · phone-shaped probe detected · probe values not recorded
+PASS  DS-AUDIT-12  No donor records are used or uploaded as evidence; only aggregate values, labels, and check results are recorded
+      Detail: evidence sources limited to aggregate snapshots, generated dashboard output, and check summaries
+PASS  DS-AUDIT-13  Existing synthetic/simulated labels, live statuses, and data safety rules DS-01 to DS-12 remain visible
+      Detail: SYNTHETIC DATASET. · SIMULATED · LIVE GA4: PENDING AUTHORIZATION · LIVE FLODESK: NOT CONNECTED · DS-01 to DS-12
+PASS  DS-AUDIT-14  Subtask 4 confirmation and data-safety task reference are present in the saved dashboard output
+      Detail: dataSafetyTaskRef TS2559 · confirmation present true
+PASS  DS-AUDIT-15  Final confirmation: every displayed chart has been checked and donor personal data is not displayed
+      Detail: The team has checked every chart and confirmed that donor personal data is not displayed.
+
+Result: PASSED — 15/15 checks passed.
+Confirmation: The team has checked every chart and confirmed that donor personal data is not displayed.
+Donor personal data displayed: NO
+Aggregate measures only: YES
+Donor records used or uploaded as evidence: NO

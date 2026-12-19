@@ -1,10 +1,11 @@
-# Coding — Task 4 Dashboard View (Subtask 1 Key Information, Subtask 2 Working Screen, Subtask 3 Source and Refresh Labels)
+# Coding — Task 4 Dashboard View (Subtask 1 Key Information, Subtask 2 Working Screen, Subtask 3 Source and Refresh Labels, Subtask 4 Sensitive Data Check)
 
 This folder contains the zero-dependency Node.js code, generated outputs, tests, and repeatable evidence scripts for **Milestone 2, Task 4 — Build the Dashboard View**:
 
 - **Subtask 1 — Choose the dashboard's key information (TS2556):** key information register and intended display preview.
 - **Subtask 2 — Build the dashboard screen (TS2557):** working dashboard screen around D1 Website Sessions and D2 Email Open Rate, connected to the Task 2 automatic refresh output and Task 3 manual import output where available, with honest labelled fallbacks and visible reasons when an output is not ready.
 - **Subtask 3 — Show data source and refresh type (TS2558):** clear `Refresh type: Automatic` / `Refresh type: Manual` badge beside each measure title, visible source/refresh strip inside each measure card, explicit automatic vs manual refresh, last refreshed/uploaded timestamps where available, and the same provenance in the dashboard API and saved data output.
+- **Subtask 4 — Check and protect sensitive data (TS2559):** every displayed chart and table reviewed for donor personal data; exact aggregate-only CSV contracts and HTML/JSON outputs scanned; visible `DONOR PERSONAL DATA: NOT DISPLAYED` confirmation added; no donor records used or uploaded as evidence.
 
 > **WORKING SCREEN WITH LABELLED SYNTHETIC / SIMULATED DATA.** `public/dashboard.html` (and the server at `/dashboard`) renders only the Task 2 synthetic GA4-style Website Sessions data (`SYNTHETIC DATASET.`, `LIVE GA4: PENDING AUTHORIZATION`) and the Task 3 simulated Flodesk campaign sample (`SIMULATED`, `LIVE FLODESK: NOT CONNECTED`). No live GA4 or Flodesk connection is claimed. No figure is invented; fallback reasons are shown on screen.
 
@@ -18,22 +19,26 @@ This folder contains the zero-dependency Node.js code, generated outputs, tests,
 | `public/key-information-preview.html` | Generated Subtask 1 planning preview |
 | `dashboard-connectors.js` | Connectors to Task 2 (`GET /api/website-sessions?limit=366`) and Task 3 (`GET /api/dashboard/email-open-rate?reportingPeriod=2026-11`); `AbortController` timeouts; strict response-contract parsers; labelled fallback loaders; `buildDashboardData` model with connection records, fallback reasons, and the Subtask 3 `sourceRefresh` summary |
 | `dashboard-source-refresh.js` | Subtask 3 source/refresh model: D1 GA4 automatic refresh, D2 Flodesk manual upload, refresh-mode display, route text, last refresh/upload timestamp, batch/file provenance, and the done-when statement |
-| `build-dashboard.js` | Working screen HTML renderer: header pills, screen status and refresh control, connection cards, visible D1/D2 source-and-refresh strips, D1 panel (KPI, facts, inline SVG line chart with zero-based y-axis, accessible 30-row table), D2 panel (KPI, formula A-04 caveat, inline SVG horizontal bar chart 0–100%, accessible 5-campaign table), deferred measures, safety rules, disclaimer |
-| `dashboard-server.js` | HTTP server (default `127.0.0.1:4200`): `GET /dashboard`, `/dashboard.html`, `/`, `/api/dashboard`, `/api/health`, `GET /api`; reads upstream outputs fresh on each dashboard request; safe headers including `X-ASIP-Task: TS2557` and `X-ASIP-Source-Refresh-Task: TS2558`; 400 unsupported reporting month, 404 unknown route, 405 non-GET, 500 safe render failure |
+| `dashboard-data-safety.js` | Subtask 4 sensitive-data audit: TS2559 summary, chart review list, exact aggregate CSV checks, forbidden donor/subscriber field detection, email/phone pattern scans on CSV/HTML/JSON, and in-memory negative-control probes |
+| `build-dashboard.js` | Working screen HTML renderer: header pills, screen status and refresh control, connection cards, visible D1/D2 source-and-refresh strips, D1 panel (KPI, facts, inline SVG line chart with zero-based y-axis, accessible 30-row table), D2 panel (KPI, formula A-04 caveat, inline SVG horizontal bar chart 0–100%, accessible 5-campaign table), deferred measures, TS2559 sensitive-data check panel, safety rules, disclaimer |
+| `dashboard-server.js` | HTTP server (default `127.0.0.1:4200`): `GET /dashboard`, `/dashboard.html`, `/`, `/api/dashboard`, `/api/health`, `GET /api`; reads upstream outputs fresh on each dashboard request; safe headers including `X-ASIP-Task: TS2557`, `X-ASIP-Source-Refresh-Task: TS2558`, and `X-ASIP-Data-Safety-Task: TS2559`; 400 unsupported reporting month, 404 unknown route, 405 non-GET, 500 safe render failure |
 | `build-dashboard-snapshot.js` | Generates `public/dashboard.html` and `public/dashboard-data.json` using the connectors (falls back to labelled snapshots when local Task 2 / Task 3 APIs are not running); prints D1/D2 source/refresh summary lines |
-| `public/dashboard.html` | Generated working dashboard screen with visible source/refresh strips |
-| `public/dashboard-data.json` | Generated dashboard data output where `dashboard.html` was served/built from, including `sourceRefreshTaskRef: TS2558` and the D1/D2 `sourceRefresh` objects |
+| `public/dashboard.html` | Generated working dashboard screen with visible source/refresh strips and TS2559 sensitive-data confirmation |
+| `public/dashboard-data.json` | Generated dashboard data output where `dashboard.html` was served/built from, including `sourceRefreshTaskRef: TS2558`, `dataSafetyTaskRef: TS2559`, the D1/D2 `sourceRefresh` objects, and the `dataSafety` summary |
 | `data/README.md` | Provenance, column contracts, labels, verified figures, and privacy notes for the two aggregate snapshots |
 | `data/website-sessions-2026-11-SYNTHETIC.csv` | 30 daily November 2026 rows filtered from the Task 2 synthetic GA4-style dataset; labelled `SYNTHETIC DATASET.`; also the D1 labelled fallback snapshot |
 | `data/flodesk-email-open-rate-2026-11-SIMULATED.csv` | 5-campaign November 2026 simulated sample copied from the Task 3 sample; labelled `SIMULATED`; also the D2 labelled fallback sample |
 | `dashboard-key-information.test.js` | 17 Subtask 1 `node:test` tests |
 | `dashboard-source-refresh.test.js` | 4 Subtask 3 `node:test` tests: fallback/connected summaries, missing or invalid timestamps, automatic vs manual wording, and no `undefined` values |
-| `dashboard-server.test.js` | 10 dashboard server `node:test` tests covering saved screen, fallback mode, connected mode (Task 2 and Task 3 fixtures), live refresh re-read, incomplete-output rejection, contract rejection, routing/method/query handling, privacy/placeholder absence, snapshot freshness, visible source/refresh strips, and the TS2558 API/header fields |
+| `dashboard-server.test.js` | 10 dashboard server `node:test` tests covering saved screen, fallback mode, connected mode (Task 2 and Task 3 fixtures), live refresh re-read, incomplete-output rejection, contract rejection, routing/method/query handling, privacy/placeholder absence, snapshot freshness, visible source/refresh strips, and the TS2558/TS2559 API/header fields |
+| `dashboard-data-safety.test.js` | 8 Subtask 4 `node:test` tests covering TS2559 summary/chart list, aggregate CSV contracts, forbidden-column detection, email/phone detectors and in-memory probes, injected probe detection in JSON/HTML scanners, 15/15 saved-output audit, rendered screen, and snapshot metadata |
 | `run-key-information-evidence.js` | Subtask 1 repeatable evidence script (21 checks) |
 | `run-dashboard-evidence.js` | Repeatable dashboard evidence script (18 checks): saved screen, fallback mode, connected mode with contract-faithful local HTTP test doubles and altered values, refresh re-read, incomplete-output guard rail, visible D1/D2 source/refresh labels, and last refreshed/uploaded timestamps |
+| `run-data-safety-evidence.js` | Repeatable Subtask 4 evidence script (15 checks); writes and prints `data-safety-evidence.txt` with chart review, CSV/HTML/JSON scans, negative controls, and final confirmation; exits non-zero on failure |
 | `run-live-integration-evidence.js` | Optional live integration evidence (7 checks): starts the real Task 2 Express API on a throwaway local PostgreSQL cluster and the real Task 3 manual upload server, uploads the sample, and verifies the dashboard reads both outputs connected with source/refresh labels and timestamps; skips cleanly if sibling Task 2 dependencies are missing |
 | `key-information-evidence.txt` | Captured Subtask 1 evidence output (21/21 checks passed) |
 | `dashboard-evidence.txt` | Captured dashboard evidence output (18/18 checks passed) |
+| `data-safety-evidence.txt` | Captured Subtask 4 sensitive-data evidence output (15/15 checks passed) |
 | `live-integration-evidence.txt` | Captured live integration output against real local Task 2 and Task 3 services (7/7 checks passed) |
 | `package.json` | Local scripts only; no runtime dependencies |
 
@@ -43,9 +48,9 @@ Requires Node.js 20 or newer.
 
 ```bash
 cd coding
-npm run build            # rebuilds the Subtask 1 preview and saved dashboard screen + JSON with source/refresh labels
-npm test                 # 31/31 tests pass (17 key-information + 4 source/refresh + 10 dashboard server)
-npm run evidence         # 21/21 + 18/18 evidence checks pass
+npm run build            # rebuilds the Subtask 1 preview and saved dashboard screen + JSON with source/refresh labels and TS2559 confirmation
+npm test                 # 39/39 tests pass (17 key-information + 4 source/refresh + 10 dashboard server + 8 data safety)
+npm run evidence         # 21/21 + 18/18 + 15/15 evidence checks pass
 npm run verify           # build + all tests + all core evidence in one command
 ```
 
@@ -60,6 +65,7 @@ To refresh the captured text files:
 ```bash
 node run-key-information-evidence.js > key-information-evidence.txt
 node run-dashboard-evidence.js > dashboard-evidence.txt
+node run-data-safety-evidence.js > data-safety-evidence.txt
 node run-live-integration-evidence.js > live-integration-evidence.txt
 ```
 
@@ -113,6 +119,18 @@ The screen loads upstream values fresh on each `/api/dashboard` or `/dashboard` 
 
 `build-dashboard.js` renders a prominent `.measure-refresh` badge beside each measure title (`aria-label="Refresh type: Automatic"` / `aria-label="Refresh type: Manual"`; cards carry `data-refresh-type="automatic"` / `"manual"`) and both entries as visible `.source-refresh` strips inside the D1 and D2 cards. `GET /api/dashboard` and `public/dashboard-data.json` carry the same object under `sourceRefresh`.
 
+## Sensitive data check (Subtask 4)
+
+`dashboard-data-safety.js` builds the TS2559 summary and a 15-check audit. The working screen renders a dedicated **Donor personal data check — every displayed chart reviewed** panel inside `#data-safety` with badges `DONOR PERSONAL DATA: NOT DISPLAYED`, `AGGREGATE MEASURES ONLY`, and `NO DONOR RECORDS UPLOADED AS EVIDENCE`, the confirmation sentence, a per-chart table for D1 and D2, protections applied, and changes made. The saved output carries `dataSafetyTaskRef: "TS2559"` and `dataSafety`; the server sets `X-ASIP-Data-Safety-Task: TS2559` and returns the summary from `/api` and `/api/health`.
+
+The audit checks:
+
+- Both aggregate CSV inputs match their exact column contracts (D1: 5 columns / 30 daily rows; D2: 8 columns / 5 campaign rows) and contain no forbidden donor/subscriber/recipient/email/phone/address/identifier field names.
+- D1 series rows expose only `date`, `day`, `sessions`, `isWeekend`; D2 campaign rows expose only aggregate campaign/rate fields.
+- No email-like or phone-like value patterns appear in either CSV, the rendered `public/dashboard.html`, or `public/dashboard-data.json`.
+- In-memory negative-control probes prove forbidden headers and email/phone-shaped values would be detected; no probe values or donor records are persisted, written, or uploaded as evidence.
+- Labels (`SYNTHETIC DATASET.` / `SIMULATED`), live statuses (`LIVE GA4: PENDING AUTHORIZATION` / `LIVE FLODESK: NOT CONNECTED`), A-04 caveat, and rules DS-01 to DS-12 remain visible.
+
 ## What the working screen shows
 
 - **Data connections panel:** the two connection cards for D1 and D2 with connected/fallback badge, origin used, endpoint tried, checked time, last refresh info, data label, live connection status, and fallback reason when used.
@@ -122,7 +140,8 @@ The screen loads upstream values fresh on each `/api/dashboard` or `/dashboard` 
 - **D2 Email Open Rate panel:** featured **39.82%** demonstration weighted aggregation (`SUM(unique_opens) / SUM(emails_delivered) × 100`; simple average 39.00%; pending CWS confirmation, Assumption A-04) + campaign horizontal bar chart ordered by send date (0–100% x-axis) + accessible 5-campaign table with reported vs computed rates and MATCH chips; users, understanding, rationale, guardrails.
 - **Deferred measures:** the other 5 core metrics and supporting YouTube Watch Time with reasons and revisit conditions, no placeholder numbers.
 - **Data safety rules DS-01 to DS-12:** applied to the working screen, including aggregate-only data, no cross-platform totals, visible source/refresh/period, honest labels and live statuses, no invented formula, IST calendar month, zero-baseline chart honesty, accessible text alternatives, no deferred placeholders, local prototype/credential safety, visible definitions, and working-screen labelling.
-- **Disclaimer/footer:** task refs `TS2557` and `TS2558`, labels, live statuses, and the statement that the screen is rendered from local data outputs only.
+- **Sensitive-data check (TS2559):** visible per-chart review table, confirmation that donor personal data is not displayed, aggregate-only and no-donor-records-as-evidence badges, protections applied, and changes made.
+- **Disclaimer/footer:** task refs `TS2557`, `TS2558`, and `TS2559`, labels, live statuses, and the statement that the screen is rendered from local data outputs only.
 
 ## Data labels and live status
 
@@ -133,4 +152,4 @@ The screen loads upstream values fresh on each `/api/dashboard` or `/dashboard` 
 
 Every dashboard panel, connection card, and CSV snapshot carries these labels. The snapshots are aggregate-only and contain no personal data.
 
-Full rationale, traceability, and evidence are in `../docs/Hexaverse_Milestone_2_Task_4_Subtask_1.md`, `../docs/Hexaverse_Milestone_2_Task_4_Subtask_2.md`, and `../docs/Hexaverse_Milestone_2_Task_4_Subtask_3.md` (and their `.docx` versions).
+Full rationale, traceability, and evidence are in `../docs/Hexaverse_Milestone_2_Task_4_Subtask_1.md`, `../docs/Hexaverse_Milestone_2_Task_4_Subtask_2.md`, `../docs/Hexaverse_Milestone_2_Task_4_Subtask_3.md`, and `../docs/Hexaverse_Milestone_2_Task_4_Subtask_4.md` (and their `.docx` versions).

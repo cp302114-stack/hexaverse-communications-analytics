@@ -96,4 +96,6 @@ npm run evidence:live     # 7/7 checks against real local Task 2 and Task 3 serv
 
 Open the saved working screen `coding/public/dashboard.html`, or run `npm start` and open `http://127.0.0.1:4200/dashboard` to view both labelled measures.
 
-Full report: `docs/Hexaverse_Milestone_2_Task_4_Subtask_3.md` / `.docx`.
+Sensitive-data review for every displayed chart: [`DATA_SAFETY_EVIDENCE.md`](DATA_SAFETY_EVIDENCE.md) (`TS2559`, 15/15 checks, screenshots `19`–`21`).
+
+Full report: `docs/Hexaverse_Milestone_2_Task_4_Subtask_3.md` / `.docx`, and `docs/Hexaverse_Milestone_2_Task_4_Subtask_4.md` / `.docx`.

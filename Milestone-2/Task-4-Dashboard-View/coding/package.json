@@ -8,15 +8,17 @@
     "build:preview": "node build-preview.js",
     "build:dashboard": "node build-dashboard-snapshot.js",
     "start": "node dashboard-server.js",
-    "test": "node --test dashboard-key-information.test.js dashboard-source-refresh.test.js dashboard-server.test.js",
+    "test": "node --test dashboard-key-information.test.js dashboard-source-refresh.test.js dashboard-server.test.js dashboard-data-safety.test.js",
     "test:key-information": "node --test dashboard-key-information.test.js",
     "test:source-refresh": "node --test dashboard-source-refresh.test.js",
     "test:dashboard": "node --test dashboard-server.test.js",
-    "evidence": "node run-key-information-evidence.js && node run-dashboard-evidence.js",
+    "test:data-safety": "node --test dashboard-data-safety.test.js",
+    "evidence": "node run-key-information-evidence.js && node run-dashboard-evidence.js && node run-data-safety-evidence.js",
     "evidence:key-information": "node run-key-information-evidence.js",
     "evidence:dashboard": "node run-dashboard-evidence.js",
+    "evidence:data-safety": "node run-data-safety-evidence.js",
     "evidence:live": "node run-live-integration-evidence.js",
-    "verify": "node build-preview.js && node build-dashboard-snapshot.js && node --test dashboard-key-information.test.js && node --test dashboard-source-refresh.test.js && node --test dashboard-server.test.js && node run-key-information-evidence.js && node run-dashboard-evidence.js"
+    "verify": "node build-preview.js && node build-dashboard-snapshot.js && node --test dashboard-key-information.test.js && node --test dashboard-source-refresh.test.js && node --test dashboard-server.test.js && node --test dashboard-data-safety.test.js && node run-key-information-evidence.js && node run-dashboard-evidence.js && node run-data-safety-evidence.js"
   },
   "engines": {
     "node": ">=20"

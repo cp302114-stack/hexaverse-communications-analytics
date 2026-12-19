@@ -3,6 +3,7 @@
 const register = require('./dashboard-key-information');
 const connectors = require('./dashboard-connectors');
 const sourceRefresh = require('./dashboard-source-refresh');
+const dataSafety = require('./dashboard-data-safety');
 const { formatInt } = require('./preview-data');
 
 function escapeHtml(value) {
@@ -211,6 +212,57 @@ function renderDeferredTable(deferredMeasures) {
   </table>`;
 }
 
+function renderSensitiveDataCheck(ds) {
+  const charts = Array.isArray(ds.checkedCharts) ? ds.checkedCharts : [];
+  const chartRows = charts
+    .map(
+      (chart) => `
+      <tr>
+        <td><strong>${escapeHtml(chart.displayId)}</strong></td>
+        <td>${escapeHtml(chart.measureName)}</td>
+        <td>${escapeHtml(chart.chartType)}</td>
+        <td>${escapeHtml(chart.aggregateGranularity)}<span class="sub">${escapeHtml(chart.inputFile)} · ${escapeHtml((chart.inputColumns || []).join(', '))}</span></td>
+        <td><span class="match-chip">PASS</span><span class="sub">${escapeHtml(chart.result)}</span></td>
+      </tr>`,
+    )
+    .join('');
+  return `
+    <div class="sensitive-check" data-task-ref="${escapeHtml(ds.taskRef)}" aria-label="${escapeHtml(ds.doneWhen)}">
+      <div class="sensitive-head">
+        <div>
+          <div class="card-kicker">Sensitive data check · ${escapeHtml(ds.taskRef)}</div>
+          <h3>Donor personal data check — every displayed chart reviewed</h3>
+        </div>
+        <div class="sensitive-badges">
+          <span class="sensitive-badge">${escapeHtml(ds.badge)}</span>
+          <span class="sensitive-badge alt">${escapeHtml(dataSafety.DATA_SAFETY_AGGREGATE_BADGE)}</span>
+          <span class="sensitive-badge alt">${escapeHtml(dataSafety.DATA_SAFETY_NO_EVIDENCE_BADGE)}</span>
+        </div>
+      </div>
+      <p class="sensitive-confirmation"><strong>Confirmed:</strong> ${escapeHtml(ds.confirmation)}</p>
+      <p class="sensitive-summary">${escapeHtml(ds.method)} Only the aggregate values, labels, and check results are recorded; no donor records are used or uploaded as evidence.</p>
+      <table class="data-table compact sensitive-table">
+        <thead><tr><th>Display</th><th>Measure</th><th>Chart / display checked</th><th>Aggregate data reviewed</th><th>Result</th></tr></thead>
+        <tbody>${chartRows}</tbody>
+      </table>
+      <div class="two-col sensitive-cols">
+        <div>
+          <h3>Sensitive-data protections applied</h3>
+          ${renderList([
+            'Aggregate-only inputs: D1 daily session totals and D2 campaign-level delivered/unique-open aggregates.',
+            'Forbidden donor, subscriber, recipient, email, phone, address, and identifier fields rejected by the audit.',
+            'Email-like and phone-like pattern scans on both CSV inputs, the rendered HTML screen, and dashboard JSON output.',
+            'Automated negative-control probes run in memory only; no probe or donor record is written or uploaded as evidence.',
+          ])}
+        </div>
+        <div>
+          <h3>Changes made in this check</h3>
+          ${renderList(Array.isArray(ds.changesMade) ? ds.changesMade : [])}
+        </div>
+      </div>
+    </div>`;
+}
+
 function renderSafetyRules(rules) {
   return rules
     .map(
@@ -305,6 +357,7 @@ function buildDashboardHtml(data) {
   const c2 = data.connections.emailOpenRate;
   const sr1 = data.sourceRefresh.websiteSessions;
   const sr2 = data.sourceRefresh.emailOpenRate;
+  const ds = data.dataSafety;
   const bothConnected = c1.status === 'CONNECTED' && c2.status === 'CONNECTED';
   const connectionSummary = bothConnected
     ? 'Both outputs are connected to their local Task 2 / Task 3 APIs.'
@@ -376,6 +429,7 @@ function buildDashboardHtml(data) {
   .pill.light{background:#fff;color:var(--green);border-color:var(--line)}
   .pill.gold{background:var(--gold-soft);color:#7a5312;border-color:#e7c98f}
   .pill.red{background:var(--red-soft);color:var(--red);border-color:#e8b6b2}
+  .pill.green{background:var(--green-soft);color:var(--green);border-color:#bfd6c4}
   .hero{display:grid;grid-template-columns:1.55fr 1fr;gap:26px;align-items:start;margin-bottom:22px}
   .eyebrow{color:var(--green-2);font-weight:700;letter-spacing:.12em;font-size:12px;text-transform:uppercase}
   h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:40px;line-height:1.12;margin:8px 0 12px;color:var(--ink)}
@@ -491,6 +545,18 @@ function buildDashboardHtml(data) {
   .safety-card p{margin:0 0 6px;font-size:12.5px;color:#33423a}
   .safety-card .safety-enforcement{color:var(--muted);font-size:11.5px;margin:0}
   .safety-enforcement span{font-weight:700;color:var(--green-2)}
+  .sensitive-check{margin-top:16px;border:1px solid #b9d3c0;border-left:5px solid var(--green);border-radius:12px;padding:16px 18px;background:#f6fbf7}
+  .sensitive-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .sensitive-head h3{margin:2px 0 0}
+  .sensitive-badges{display:flex;gap:7px;flex-wrap:wrap}
+  .sensitive-badge{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:5px 10px;font-size:10.5px;font-weight:800;letter-spacing:.03em}
+  .sensitive-badge.alt{background:#fff;color:var(--green);border:1px solid #b9d3c0}
+  .sensitive-confirmation{margin:12px 0 6px;font-size:13.5px;color:#1d3a2a}
+  .sensitive-summary{margin:0;font-size:12.5px;color:#33423a}
+  .sensitive-table{margin-top:12px;background:#fff}
+  .sensitive-cols{margin-top:14px;gap:18px}
+  .sensitive-cols h3{font-size:13px;margin:0 0 4px}
+  .sensitive-cols li{font-size:12.5px;color:#33423a}
   footer{margin-top:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:11.5px;border-top:1px solid #dbe2db;padding-top:14px}
   .disclaimer{margin-top:16px;background:#f1f5f1;border:1px dashed #c3d0c6;border-radius:10px;padding:11px 14px;font-size:12px;color:#405048}
   @media (max-width:900px){.hero,.panel-grid,.two-col,.safety-grid,.connection-grid{grid-template-columns:1fr}.fact,.connection-facts>div{grid-template-columns:1fr}.card-pills{justify-content:flex-start}}
@@ -547,6 +613,7 @@ function buildDashboardHtml(data) {
       { tone: 'light', label: 'REPORTING MONTH · NOVEMBER 2026 (IST)' },
       { tone: 'gold', label: 'SYNTHETIC DATASET.' },
       { tone: 'red', label: 'SIMULATED' },
+      { tone: 'green', label: dataSafety.DATA_SAFETY_BADGE },
     ])}</div>
   </header>
 
@@ -759,14 +826,15 @@ function buildDashboardHtml(data) {
         <p class="section-intro">These ${register.DATA_SAFETY_RULES.length} rules are inherited from the Subtask 1 key-information register and apply to every value, chart, connection status, and fallback notice on this screen.</p>
       </div>
     </div>
+    ${renderSensitiveDataCheck(ds)}
     <div class="safety-grid">${renderSafetyRules(register.DATA_SAFETY_RULES)}</div>
   </section>
 
   <div class="disclaimer"><strong>${escapeHtml(ws.dataLabel)} / ${escapeHtml(eo.dataLabel)}.</strong> ${escapeHtml(ws.disclaimer)} ${escapeHtml(eo.disclaimer)} ${escapeHtml(ws.liveStatusLabel)}. ${escapeHtml(eo.liveStatusLabel)}. This working screen is part of the Milestone 2 Task 4 Subtask 3 deliverable and is rendered from local data outputs only. D1 source/refresh: ${escapeHtml(sr1.sourcePlatform)} · ${escapeHtml(sr1.refreshTypeLabel)} (${escapeHtml(sr1.refreshModeDisplay)}) · last refreshed ${escapeHtml(sr1.lastRefreshLabel)}. D2 source/refresh: ${escapeHtml(sr2.sourcePlatform)} · ${escapeHtml(sr2.refreshTypeLabel)} (${escapeHtml(sr2.refreshModeDisplay)}) · last uploaded ${escapeHtml(sr2.lastRefreshLabel)}.</div>
 
   <footer>
-    <span>Hexaverse · Centre for Wildlife Studies · ${escapeHtml(register.MILESTONE)} Task 4 Subtask 3 — source and refresh labels</span>
-    <span>Screen task ref ${escapeHtml(connectors.SCREEN_TASK_REF)} · Source/refresh task ref ${escapeHtml(sourceRefresh.SOURCE_REFRESH_TASK_REF)} · ${escapeHtml(connectors.SCREEN_RUBRIC)}</span>
+    <span>Hexaverse · Centre for Wildlife Studies · ${escapeHtml(register.MILESTONE)} Task 4 Subtask 3 — source and refresh labels · Subtask 4 — sensitive-data check (${escapeHtml(ds.taskRef)})</span>
+    <span>Screen task ref ${escapeHtml(connectors.SCREEN_TASK_REF)} · Source/refresh task ref ${escapeHtml(sourceRefresh.SOURCE_REFRESH_TASK_REF)} · Data-safety task ref ${escapeHtml(dataSafety.DATA_SAFETY_TASK_REF)} · ${escapeHtml(connectors.SCREEN_RUBRIC)}</span>
   </footer>
 </div>
 <script>

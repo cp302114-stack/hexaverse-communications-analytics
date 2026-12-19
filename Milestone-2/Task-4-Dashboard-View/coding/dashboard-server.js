@@ -5,6 +5,7 @@ const http = require('node:http');
 const register = require('./dashboard-key-information');
 const connectors = require('./dashboard-connectors');
 const sourceRefresh = require('./dashboard-source-refresh');
+const dataSafety = require('./dashboard-data-safety');
 const { buildDashboardHtml } = require('./build-dashboard');
 
 const DEFAULT_HOST = connectors.DEFAULT_HOST;
@@ -52,6 +53,7 @@ function createDashboardRequestHandler(options = {}) {
 
     res.setHeader('X-ASIP-Task', connectors.SCREEN_TASK_REF);
     res.setHeader('X-ASIP-Source-Refresh-Task', sourceRefresh.SOURCE_REFRESH_TASK_REF);
+    res.setHeader('X-ASIP-Data-Safety-Task', dataSafety.DATA_SAFETY_TASK_REF);
     res.setHeader('X-ASIP-Dashboard-Mode', 'WORKING_DASHBOARD_SCREEN');
     res.setHeader('X-ASIP-Data-Labels', 'SYNTHETIC DATASET. / SIMULATED');
 
@@ -69,6 +71,7 @@ function createDashboardRequestHandler(options = {}) {
         view: 'FIRST_DASHBOARD_VIEW',
         taskRef: connectors.SCREEN_TASK_REF,
         sourceRefreshTaskRef: sourceRefresh.SOURCE_REFRESH_TASK_REF,
+        dataSafetyTaskRef: dataSafety.DATA_SAFETY_TASK_REF,
         reportingMonth: register.REPORTING_MONTH,
         dataLabels: {
           d1: register.DATA_LABELS.WEBSITE_SESSIONS,
@@ -95,12 +98,21 @@ function createDashboardRequestHandler(options = {}) {
         return;
       }
       sendJson(res, 200, {
-        name: 'CWS ASIP — Milestone 2 Task 4 Subtask 3 Dashboard Source and Refresh Labels',
+        name: 'CWS ASIP — Milestone 2 Task 4 Dashboard Screen, Source/Refresh Labels, and Sensitive-Data Check',
         status: 'READY',
         taskRef: connectors.SCREEN_TASK_REF,
         sourceRefreshTaskRef: sourceRefresh.SOURCE_REFRESH_TASK_REF,
+        dataSafetyTaskRef: dataSafety.DATA_SAFETY_TASK_REF,
         sourceRefreshSubtaskName: sourceRefresh.SOURCE_REFRESH_SUBTASK_NAME,
+        dataSafetySubtaskName: dataSafety.DATA_SAFETY_SUBTASK_NAME,
         doneWhen: sourceRefresh.DONE_WHEN,
+        dataSafetyDoneWhen: dataSafety.DATA_SAFETY_DONE_WHEN,
+        dataSafety: {
+          donorPersonalDataDisplayed: false,
+          aggregateMeasuresOnly: true,
+          donorRecordsUsedAsEvidence: false,
+          confirmation: dataSafety.DATA_SAFETY_DONE_WHEN,
+        },
         rubric: connectors.SCREEN_RUBRIC,
         reportingMonth: register.REPORTING_MONTH,
         endpoints: {

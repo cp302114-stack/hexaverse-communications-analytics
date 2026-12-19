@@ -160,6 +160,7 @@ test('fallback mode uses labelled Task 2 snapshot and Task 3 sample with visible
   assert.match(pageRes.headers.get('content-type'), /text\/html/);
   assert.equal(pageRes.headers.get('x-asip-task'), 'TS2557');
   assert.equal(pageRes.headers.get('x-asip-source-refresh-task'), 'TS2558');
+  assert.equal(pageRes.headers.get('x-asip-data-safety-task'), 'TS2559');
   const html = await pageRes.text();
 
   for (const required of [
@@ -196,6 +197,10 @@ test('fallback mode uses labelled Task 2 snapshot and Task 3 sample with visible
     'Accessible text alternative — campaign rows',
     'DS-01',
     'DS-12',
+    'TS2559',
+    'Donor personal data check — every displayed chart reviewed',
+    'DONOR PERSONAL DATA: NOT DISPLAYED',
+    'The team has checked every chart and confirmed that donor personal data is not displayed.',
   ]) {
     assert.ok(html.includes(required), `fallback dashboard HTML should include: ${required}`);
   }
@@ -229,6 +234,10 @@ test('fallback mode uses labelled Task 2 snapshot and Task 3 sample with visible
   assert.match(data.connections.emailOpenRate.fallbackReason, /Task 3 manual import API request failed/);
   assert.equal(data.taskRef, 'TS2557');
   assert.equal(data.sourceRefreshTaskRef, 'TS2558');
+  assert.equal(data.dataSafetyTaskRef, 'TS2559');
+  assert.equal(data.dataSafety.donorPersonalDataDisplayed, false);
+  assert.equal(data.dataSafety.aggregateMeasuresOnly, true);
+  assert.equal(data.dataSafety.donorRecordsUsedAsEvidence, false);
   assert.equal(data.sourceRefresh.websiteSessions.refreshMode, 'AUTOMATIC');
   assert.equal(data.sourceRefresh.websiteSessions.refreshModeDisplay, 'AUTOMATIC REFRESH');
   assert.equal(data.sourceRefresh.websiteSessions.refreshTypeLabel, 'Automatic');
@@ -330,6 +339,10 @@ test('both upstreams connected shows both live local outputs and connected summa
   assert.equal(api.status, 'READY');
   assert.equal(api.endpoints.dashboardScreen, 'GET /dashboard');
   assert.equal(api.sourceRefreshTaskRef, 'TS2558');
+  assert.equal(api.dataSafetyTaskRef, 'TS2559');
+  assert.equal(api.dataSafety.donorPersonalDataDisplayed, false);
+  assert.equal(api.dataSafety.aggregateMeasuresOnly, true);
+  assert.equal(api.dataSafety.donorRecordsUsedAsEvidence, false);
   const data = await (await fetch(`${dashboard.url}/api/dashboard`)).json();
   assert.equal(data.sourceRefresh.websiteSessions.lastRefreshLabel, '2026-12-19 10:15:00 UTC');
   assert.equal(data.sourceRefresh.emailOpenRate.lastRefreshLabel, '2026-12-19 11:30:00 UTC');
@@ -549,6 +562,8 @@ test('saved working screen snapshot exists, is current in structure, and carries
     'Successful Donation Count (Aggregate)',
     'DS-01',
     'DS-12',
+    'TS2559',
+    'Donor personal data check — every displayed chart reviewed',
   ]) {
     assert.ok(html.includes(required), `saved dashboard snapshot should include: ${required}`);
   }
@@ -563,6 +578,10 @@ test('saved working screen snapshot exists, is current in structure, and carries
   assert.ok(['CONNECTED', 'FALLBACK'].includes(data.connections.websiteSessions.status));
   assert.ok(['CONNECTED', 'FALLBACK'].includes(data.connections.emailOpenRate.status));
   assert.equal(data.sourceRefreshTaskRef, 'TS2558');
+  assert.equal(data.dataSafetyTaskRef, 'TS2559');
+  assert.equal(data.dataSafety.donorPersonalDataDisplayed, false);
+  assert.equal(data.dataSafety.aggregateMeasuresOnly, true);
+  assert.equal(data.dataSafety.donorRecordsUsedAsEvidence, false);
   assert.equal(data.sourceRefresh.websiteSessions.refreshModeDisplay, 'AUTOMATIC REFRESH');
   assert.equal(data.sourceRefresh.websiteSessions.refreshTypeLabel, 'Automatic');
   assert.equal(data.sourceRefresh.emailOpenRate.refreshModeDisplay, 'MANUAL UPLOAD');
