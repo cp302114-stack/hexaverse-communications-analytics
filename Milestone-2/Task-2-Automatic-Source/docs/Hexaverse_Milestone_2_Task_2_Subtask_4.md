@@ -531,4 +531,4 @@ No CWS data, live GA4 API call, or fabricated approval is used anywhere in this 
 10. `screenshots/README.md` — screenshot manifest and capture method.
 11. `dashboard-screen/README.md` and `dashboard-screen/dashboard-screen.html` — saved working dashboard screen copy, provenance, and displayed figures.
 12. `../TASK_4/Task-4-Dashboard-View/docs/Hexaverse_Milestone_2_Task_4_Subtask_2.md` and `.docx` — Task 4 Subtask 2 dashboard screen report.
-13. `docs/Hexaverse_Milestone_2_Task_2_Subtasks_3_4_Dashboard_Screen.md` and `.docx` — dedicated record of the working dashboard screen addition.
+13. `docs/Hexaverse_Milestone_2_Task_4_Subtask_2_Dashboard_Screen.md` and `.docx` — dedicated Task 4, Subtask 2 record of the working dashboard screen included in this Task 2 deliverable.
