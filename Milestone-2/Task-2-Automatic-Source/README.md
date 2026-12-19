@@ -26,7 +26,7 @@ The connected capture above comes from the real local Task 2 Express API and thr
 - **Open the saved screen directly:** `dashboard-screen/dashboard-screen.html` (labelled fallback-state snapshot displaying both chosen measures, charts, tables, connection cards, deferred measures, and safety rules; provenance in `dashboard-screen/README.md`).
 - **View connected panel captures:** `screenshots/14-dashboard-screen-website-sessions.png` (D1) and `screenshots/15-dashboard-screen-email-open-rate.png` (D2).
 - **Run the connected screen locally:** start this Task 2 API on `127.0.0.1:4000`, the Task 3 server on `127.0.0.1:4100`, then run `npm start` in `M2/TASK_4/Task-4-Dashboard-View/coding` and open `http://127.0.0.1:4200/dashboard`.
-- **Read the dedicated record:** `docs/Hexaverse_Milestone_2_Task_2_Subtasks_3_4_Dashboard_Screen.md` / `.docx` documents the dashboard screen addition, displayed figures, verification, and GitHub delivery.
+- **Read the dedicated Task 4, Subtask 2 record:** `docs/Hexaverse_Milestone_2_Task_4_Subtask_2_Dashboard_Screen.md` / `.docx` documents the working dashboard screen (Task 4, Subtask 2), displayed figures, verification, and its inclusion in this Task 2 deliverable.
 
 No figure is invented: D1 is labelled synthetic test data with GA4 live integration pending authorization, and D2 is labelled simulated campaign data with no live Flodesk connection. The dashboard view itself is delivered under Task 4; this folder includes the saved screen copy and screenshots for Task 2 handover and review.
 
@@ -358,7 +358,7 @@ Screenshots `12`–`16` show the working dashboard screen built in Task 4 Subtas
 | `dashboard-screen/dashboard-screen.html` | Saved working dashboard screen displaying the chosen measures (D1 Website Sessions and D2 Email Open Rate), charts, tables, labels, connection cards, and safety rules |
 | `dashboard-screen/dashboard-data.json` | Data output used by the saved dashboard screen |
 | `dashboard-screen/README.md` | Provenance, displayed figures, connected-state reproduction, and labels for the saved dashboard screen |
-| `docs/Hexaverse_Milestone_2_Task_2_Subtasks_3_4_Dashboard_Screen.md` / `.docx` | Dedicated report for the working dashboard screen addition to Task 2 Subtasks 3–4: evaluation feedback addressed, what was added, displayed figures, screen views with embedded captures, connection/fallback behaviour, reproduction, verification, data safety, and GitHub delivery |
+| `docs/Hexaverse_Milestone_2_Task_4_Subtask_2_Dashboard_Screen.md` / `.docx` | Dedicated Task 4, Subtask 2 (`TS2557`) report for the working dashboard screen included in this Task 2 Subtasks 3–4 deliverable: evaluation feedback addressed, what was added, displayed figures, screen views with embedded captures, connection/fallback behaviour, reproduction, verification, data safety, and GitHub delivery |
 
 Raw outputs: `docs/test-run-output.txt`, `docs/handover-validation.txt`, `docs/database-verification.txt`, `docs/subtask-3-evidence.txt`, `docs/relevance-improvement-evidence.txt`, `docs/subtask-2-evidence.txt`.
 

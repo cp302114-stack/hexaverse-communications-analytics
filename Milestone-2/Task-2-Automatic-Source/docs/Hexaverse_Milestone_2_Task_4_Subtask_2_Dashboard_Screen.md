@@ -2,13 +2,13 @@
 
 ## Communications Analytics Dashboard for the Centre for Wildlife Studies (CWS)
 
-### Milestone 2 — Task 2: Connect and Test One Automatic Source
+### Milestone 2 — Task 4: Build the Dashboard View
 
-# Working Dashboard Screen Addition — Subtasks 3–4
+# Working Dashboard Screen — Task 4, Subtask 2
 
-**Milestone 2 — Task 2 — Subtasks 3 and 4**
+**Milestone 2 — Task 4 — Subtask 2**
 
-**Visible Dashboard Screen Displaying the Chosen Measures · Repeatable Refresh Output · Success/Failure Handling Context**
+**Dashboard Screen Documentation · Chosen Measures Display · Connection and Fallback Behaviour · Inclusion in Task 2 Subtasks 3–4**
 
 **Document version 1.0 · 19 December 2026**
 
@@ -18,19 +18,19 @@
 |---|---|
 | Project | Communications Analytics Dashboard for the Centre for Wildlife Studies (CWS) |
 | Project team | Hexaverse, Atria Institute of Technology |
-| Milestone / Task | Milestone 2, Task 2 — Connect and Test One Automatic Source |
-| Subtasks covered | Subtask 3 — Implement a Repeatable Refresh; Subtask 4 — Test Success and Failure Handling |
-| Document purpose | Record the working dashboard screen added to the Task 2 Subtasks 3–4 deliverable so the chosen measures are visibly displayed alongside the refresh work |
+| Milestone / Task | Milestone 2, Task 4 — Build the Dashboard View |
+| Subtask covered | Subtask 2 — Build the dashboard screen (TS2557) |
+| Document purpose | Document the Task 4, Subtask 2 working dashboard screen built around the chosen measures and record its inclusion in the Task 2 Subtasks 3–4 deliverable so the screen is visible alongside the refresh work |
 | Document version | 1.0 |
 | Date | 19 December 2026 |
 | Client | Centre for Wildlife Studies |
 | Chosen measures shown | D1 Website Sessions and D2 Email Open Rate |
 | D1 source and label | Task 2 automatic synthetic GA4-style source — `SYNTHETIC DATASET.` · `LIVE GA4: PENDING AUTHORIZATION` |
 | D2 source and label | Task 3 manual Flodesk campaign CSV import — `SIMULATED` · `LIVE FLODESK: NOT CONNECTED` |
-| Screen ownership | Screen implementation is delivered and maintained under Task 4, Subtask 2 (`TS2557`); a saved copy and captures are included in the Task 2 deliverable |
+| Screen ownership | Screen implementation is authored and maintained under Task 4, Subtask 2 (`TS2557`); the saved copy and captures are also included in the Task 2 Subtasks 3–4 deliverable for evaluation visibility |
 | Status | Added, documented, mirrored, and pushed to GitHub |
 
-> This document records a visual dashboard addition to the Task 2 Subtasks 3–4 deliverable. No CWS GA4 or Flodesk access, live platform connection, or CWS approval is claimed or used anywhere. Formal synthetic-route approval (AR-01) and permission verification (PV-01) remain pending in the Task 2 Subtask 1 records.
+> This document records the Task 4, Subtask 2 working dashboard screen and its inclusion in the Task 2 Subtasks 3–4 deliverable. No CWS GA4 or Flodesk access, live platform connection, or CWS approval is claimed or used anywhere. Formal synthetic-route approval (AR-01) and permission verification (PV-01) remain pending in the Task 2 Subtask 1 records.
 
 ---
 
@@ -53,11 +53,11 @@
 
 ## 1. Purpose and Evaluation Feedback Addressed
 
-Evaluation feedback on **Milestone 2 Task 2 Subtasks 3–4: Repeatable refresh and success/failure handling** stated that the deliverable showed work related to the analytics dashboard's refresh process, but no dashboard screen was shown, and asked to add the screen displaying the chosen measures.
+Evaluation feedback on **Milestone 2 Task 2 Subtasks 3–4: Repeatable refresh and success/failure handling** stated that the deliverable showed work related to the analytics dashboard's refresh process, but no dashboard screen was shown, and asked to add the screen displaying the chosen measures. The screen is the **Task 4, Subtask 2 (`TS2557`) dashboard screen deliverable**; this Task 4, Subtask 2 report documents that screen and its inclusion in the Task 2 Subtasks 3–4 folder.
 
-This addition addresses that feedback directly:
+This addresses that feedback directly:
 
-- The Task 2 Subtasks 3–4 folder and GitHub branch now visibly include the **working dashboard screen** built in Task 4, Subtask 2 (`TS2557`) around the chosen measures from Task 4, Subtask 1 (`TS2556`).
+- The Task 4, Subtask 2 working dashboard screen is built around the chosen measures from Task 4, Subtask 1 (`TS2556`) and is visibly included in the Task 2 Subtasks 3–4 folder and GitHub branch.
 - The screen shows **D1 Website Sessions** (the automatic source implemented and tested in Task 2) and **D2 Email Open Rate** (Task 3 manual CSV import) on one screen with charts, accessible tables, honest labels, connection details, fallback reasons, deferred measures, and data safety rules.
 - No Task 2 refresh or validation code was changed by this addition. The refresh implementation and its recorded 37/37 tests and 8/8 Subtask 4 checks remain as documented in the Subtask 3 and Subtask 4 reports.
 
@@ -76,7 +76,7 @@ This addition addresses that feedback directly:
 | Dashboard screen sections in Subtask reports | `docs/Hexaverse_Milestone_2_Task_2_Subtask_3.md` / `.docx`, `docs/Hexaverse_Milestone_2_Task_2_Subtask_4.md` / `.docx` | Embeds the screen views and requirement traceability inside the evaluated reports |
 | Screenshot manifest update | `screenshots/README.md` | Documents how captures 12–16 were produced and what each shows |
 | Completion report update | `docs/task-2-completion-report.md` | Lists the working screen copy and captures in deliverables and evidence |
-| This report | `docs/Hexaverse_Milestone_2_Task_2_Subtasks_3_4_Dashboard_Screen.md` / `.docx` | Consolidates the addition, displayed figures, verification, and GitHub delivery in one document |
+| This report | `docs/Hexaverse_Milestone_2_Task_4_Subtask_2_Dashboard_Screen.md` / `.docx` | Task 4, Subtask 2 consolidated record of the working dashboard screen, displayed figures, verification, and GitHub delivery |
 
 ---
 
@@ -175,7 +175,7 @@ The same Task 4 folder is mirrored at `M2/TASK_4/Task-4-Dashboard-View/coding` i
 | `docs/task-2-completion-report.md` | Recorded the dashboard screen copy and 5 captures in summary, subtask table, deliverables checklist, evidence summary, and repository status; dated the dashboard screen visibility update 2026-12-19 |
 | `screenshots/README.md` | Added manifest rows for captures 12–16 and documented their connected/fallback capture method |
 | `dashboard-screen/README.md` | Added provenance, displayed figures, fallback-state explanation, connected-state reproduction, and screen ownership note |
-| `docs/Hexaverse_Milestone_2_Task_2_Subtasks_3_4_Dashboard_Screen.md` and `.docx` | Added this consolidated record of the addition |
+| `docs/Hexaverse_Milestone_2_Task_4_Subtask_2_Dashboard_Screen.md` and `.docx` | Added this Task 4, Subtask 2 consolidated record of the dashboard screen and its inclusion in the Task 2 Subtasks 3–4 deliverable |
 
 The DOCX reports embed the same three images each (connected full screen, D1 panel, and D2 panel) with captions; the Markdown reports reference the screenshot files directly. All image references were checked to resolve to existing files.
 
@@ -188,7 +188,7 @@ The DOCX reports embed the same three images each (connected full screen, D1 pan
 | Workspace and GitHub clone copies | Byte-identical for all modified and added files before commit |
 | Image references in Markdown documents | All referenced screenshot paths exist |
 | Saved HTML content | Contains `D1 Website Sessions`, `Email Open Rate`, `16,381`, `39.82%`, `SYNTHETIC DATASET.`, `LIVE GA4: PENDING AUTHORIZATION`, `SIMULATED`, and `LIVE FLODESK: NOT CONNECTED` |
-| DOCX integrity | Both updated Task 2 DOCX reports open cleanly and contain 3 embedded screen images each; zip integrity check passed |
+| DOCX integrity | Dedicated Task 4, Subtask 2 DOCX opens cleanly with 4 embedded screen images and 8 tables; both updated Task 2 DOCX reports each contain 3 embedded screen images; zip integrity checks passed |
 | Secret hygiene in repository clone | `node scripts/verify-secret-hygiene.js`: PASS — 0 credential leaks in 66 scanned text files; `.env` excluded and not tracked |
 | Existing Task 2 code and tests | No application code, schema, or test files changed by this addition; existing documented results remain 37/37 tests passed and 8/8 Subtask 4 checks passed |
 | Data honesty | No invented figures; D1 uses labelled synthetic data and D2 uses labelled simulated data; no live connection or CWS approval claimed |
@@ -201,7 +201,7 @@ The DOCX reports embed the same three images each (connected full screen, D1 pan
 - D1 carries `SYNTHETIC DATASET.` and `LIVE GA4: PENDING AUTHORIZATION`; D2 carries `SIMULATED` and `LIVE FLODESK: NOT CONNECTED`.
 - The official monthly Email Open Rate aggregation method is pending CWS confirmation (Task 3 Subtask 1, Assumption A-04); the screen labels the 39.82% weighted aggregation as demonstration-only and shows the simple average of 39.00% alongside it.
 - Fallback reasons are visible on screen when upstream outputs are unavailable or rejected, and the screen never substitutes unlabelled or fabricated values.
-- The screen implementation is maintained under Task 4; including a saved copy and captures in Task 2 does not change Task 2's scope or claim that the Task 2 refresh built the dashboard screen.
+- The screen implementation is the Task 4, Subtask 2 (`TS2557`) deliverable; including a saved copy and captures in the Task 2 Subtasks 3–4 folder does not change Task 2's scope or claim that the Task 2 refresh built the dashboard screen.
 - No credentials, `.env` contents, connection strings, or local database passwords are included in any added document, HTML file, JSON file, or screenshot.
 
 ---
@@ -214,8 +214,10 @@ Repository: `https://github.com/cp302114-stack/hexaverse-communications-analytic
 |---|---|---|
 | `milestone-2/task-2-subtask-3` | `d1e0727` | Added working dashboard screen copy, captures 12–16, and updated Task 2 README, Subtask 3/4 reports (MD and DOCX), screenshot manifest, and completion report |
 | `main` | `3a12769` | Merged `milestone-2/task-2-subtask-3` into main so the Task 2 Subtasks 3–4 deliverable on main also shows the chosen-measures dashboard screen |
+| `milestone-2/task-2-subtask-3` | `cad9216` | Added this dedicated dashboard screen documentation report |
+| `main` | `77111ee` | Merged the dashboard screen documentation report into main |
 
-The Task 2 branch and `main` both include `Milestone-2/Task-2-Automatic-Source/dashboard-screen/` and `Milestone-2/Task-2-Automatic-Source/screenshots/12`–`16`. This documentation report is added in a follow-up commit on the same branch and merged to main.
+The Task 2 branch and `main` both include `Milestone-2/Task-2-Automatic-Source/dashboard-screen/` and `Milestone-2/Task-2-Automatic-Source/screenshots/12`–`16`. This Task 4, Subtask 2 dashboard screen documentation is stored at `docs/Hexaverse_Milestone_2_Task_4_Subtask_2_Dashboard_Screen.md` / `.docx` inside the Task 2 deliverable so reviewers of Task 2 Subtasks 3–4 find it alongside the screen. The files and titles were renamed to Task 4, Subtask 2 in a follow-up commit.
 
 ---
 
