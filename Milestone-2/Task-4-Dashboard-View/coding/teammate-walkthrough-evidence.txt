@@ -9,7 +9,18 @@ Reviewer: Independent non-builder teammate reviewer (fresh-context walkthrough)
 Independence: Did not build or modify the dashboard view; followed the rendered screen and API black-box as a first-time teammate.
 Environment: Local dashboard server in labelled fallback mode, system Chrome via Playwright at 1440x900 desktop and 390x844 mobile viewports, plus rendered HTML and /api/dashboard.
 Build reviewed: Task 4 dashboard after Subtask 4 (commit 54b4b72); re-tested after TS2560 fixes.
-Note: the walkthrough partner was an independent non-builder AI teammate reviewer in a fresh context using real system Chrome; UG-04 recommends a short human teammate re-test before formal sign-off.
+Note: the initial issue-finding walkthrough used an independent non-builder AI teammate reviewer in a fresh context using real system Chrome; the initial recommendation for a human follow-up (UG-04) was addressed by Omkar (Tester, did not build the dashboard view), who completed the human teammate walkthrough on 2026-12-20 (time not recorded).
+
+Human teammate walkthrough record:
+- Reviewer: Omkar — Tester (Did not build or modify the dashboard view.)
+- Completed: 2026-12-20 (Time not recorded; date recorded as 2026-12-20.)
+- HT-C01 [PASS] Found D1 Website Sessions and D2 Email Open Rate — Yes
+- HT-C02 [PASS] Understood the sources and Automatic / Manual refresh types — Yes
+- HT-C03 [PASS] Understood the D2 manual update and Reload screen — Yes
+- HT-C04 [PASS] Could use navigation, mobile layout, charts, and safety section — Yes
+- Confusing labels listed: 0; display problems listed: 0; unresolved gaps listed: 0
+- Human reviewer comment: "its good actually pretty much"
+- Other comments: None provided.
 
 Labels preserved: SYNTHETIC DATASET. / SIMULATED / LIVE GA4: PENDING AUTHORIZATION / LIVE FLODESK: NOT CONNECTED
 No live platform connection or CWS approval is claimed. No donor records are included, referenced, written, or uploaded as evidence.
@@ -92,7 +103,7 @@ Unresolved gaps recorded:
 - UG-01 [MITIGATED_ON_SCREEN] No direct CSV upload control inside the dashboard — D2 manual data is still uploaded through the Task 3 manual import console/API, not from this screen. The D2 panel now says so clearly; an integrated upload control remains out of scope for Task 4.
 - UG-02 [OPEN_PENDING_CWS] Live GA4 and Flodesk access remains unavailable — No live GA4 authorization or Flodesk connection is configured or claimed. The screen shows the labelled SYNTHETIC DATASET. and SIMULATED data with LIVE GA4: PENDING AUTHORIZATION and LIVE FLODESK: NOT CONNECTED.
 - UG-03 [OPEN_PENDING_CWS] Official monthly Email Open Rate aggregation pending CWS — The demonstration weighted headline is a measured aggregate pending CWS confirmation of the official monthly method (Assumption A-04); the simple-average alternative is disclosed on screen.
-- UG-04 [RECOMMENDED_FOLLOW_UP] Follow-up human teammate re-test recommended — This walkthrough used an independent non-builder AI teammate reviewer in a fresh context with headless Chrome; a short human CWS or project-staff re-test is recommended before formal sign-off.
+- UG-04 [ADDRESSED_BY_HUMAN_WALKTHROUGH] Human teammate walkthrough completed (initial follow-up recommendation addressed) — The initial AI walkthrough recommended a human follow-up. Omkar (Tester, did not build the dashboard view) completed the human teammate walkthrough on 2026-12-20 (time not recorded): all four grouped confirmations passed and no new confusing labels, display problems, or unresolved gaps were reported.
 
 Check results:
 PASS  TW-EV-01  Walkthrough metadata names TS2560, Subtask 5, done-when, rubric, and date
@@ -106,7 +117,7 @@ PASS  TW-EV-04  10 findings recorded across confusing labels, display problems, 
 PASS  TW-EV-05  Every finding records the fix applied and re-test evidence
       Detail: TW-F-01:FIXED, TW-F-02:FIXED, TW-F-03:FIXED, TW-F-04:FIXED, TW-F-05:FIXED, TW-F-06:PARTIALLY_FIXED, TW-F-07:FIXED, TW-F-08:FIXED, TW-F-09:FIXED, TW-F-10:FIXED
 PASS  TW-EV-06  Fixes and unresolved gaps are separated honestly (9 fixed, 1 partial, 4 gaps listed)
-      Detail: findingsFixed 9; findingsPartiallyFixed 1; unresolvedGapCount 4; gaps UG-01(MITIGATED_ON_SCREEN), UG-02(OPEN_PENDING_CWS), UG-03(OPEN_PENDING_CWS), UG-04(RECOMMENDED_FOLLOW_UP)
+      Detail: findingsFixed 9; findingsPartiallyFixed 1; unresolvedGapCount 4; gaps UG-01(MITIGATED_ON_SCREEN), UG-02(OPEN_PENDING_CWS), UG-03(OPEN_PENDING_CWS), UG-04(ADDRESSED_BY_HUMAN_WALKTHROUGH)
 PASS  TW-EV-07  Confusing-label findings cover branding, refresh control, build notes, fallback wording, and A-04/status code
       Detail: TW-F-01: Page identity still named Subtask 3 | TW-F-05: Refresh data label was ambiguous | TW-F-07: Build notes were shown as if they were user guidance | TW-F-08: D1 fallback wording over-emphasised automatic refresh | TW-F-09: Terminology drift and unexplained status code
 PASS  TW-EV-08  Display-problem findings cover wayfinding, mobile overflow, and chart label readability
@@ -122,17 +133,20 @@ PASS  TW-EV-12  Reader-facing safety notes replace raw build notes and changes s
 PASS  TW-EV-13  Teammate walkthrough record is visible on the screen and in saved HTML/JSON
       Detail: walkthrough section present; findings TW-F-01 to TW-F-10 and gaps UG-01 to UG-04 rendered; footer walkthrough task ref TS2560
 PASS  TW-EV-14  Saved dashboard outputs include TS2560 metadata and the walkthrough record
-      Detail: public/dashboard.html bytes 87786; public/dashboard-data.json walkthroughTaskRef TS2560, findings 10, deferred 6, safety rules 12
+      Detail: public/dashboard.html bytes 90296; public/dashboard-data.json walkthroughTaskRef TS2560, findings 10, deferred 6, safety rules 12
 PASS  TW-EV-15  Required labels, figures, 30 daily rows, and 5 campaign rows remain intact with no placeholder values
       Detail: labels intact; figures 16,381 / 39.82% / 39.00% intact; daily rows 30; campaign ids 5
 PASS  TW-EV-16  No email-like or phone-like patterns and no cross-platform totals in rendered or saved outputs
       Detail: email-like false; phone-like false; cross-platform totals false
 PASS  TW-EV-17  Dashboard server serves the walkthrough screen, TS2560 headers, walkthrough API metadata, and a 204 favicon
       Detail: page HTTP 200; headers TS2557/TS2558/TS2559/TS2560; favicon HTTP 204; health/api/dashboard walkthroughTaskRef TS2560/TS2560/TS2560
+PASS  TW-EV-18  Human teammate who did not build the view completed the walkthrough and is recorded on screen, in saved outputs, and in the API
+      Detail: human reviewer Omkar (Tester), did not build the view; completed 2026-12-20 (time Not recorded); confirmations 4/4 Yes; new issues listed: confusing labels 0, display problems 0, unresolved gaps 0; comment "its good actually pretty much"; rendered/saved/API human record present; unresolved gaps remaining 3, addressed 1
 
-Result: PASSED — 17/17 checks passed.
+Result: PASSED — 18/18 checks passed.
 Teammate followed dashboard flow: YES
 Confusing labels recorded: YES (5)
 Display problems recorded: YES (3)
 Unresolved gaps recorded: YES (4)
-Findings fixed after re-test: 9; partially fixed: 1; unresolved gaps remaining: 4
+Human teammate walkthrough completed: YES — Omkar (Tester) on 2026-12-20 (4/4 grouped confirmations Yes; no new issues listed)
+Findings fixed after re-test: 9; partially fixed: 1; gaps recorded: 4; gaps remaining open: 3; gaps addressed by human walkthrough: 1

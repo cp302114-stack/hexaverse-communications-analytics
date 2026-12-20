@@ -19,6 +19,52 @@ const REVIEWER_PROFILE = {
   buildReviewed: 'Task 4 dashboard after Subtask 4 (commit 54b4b72); re-tested after TS2560 fixes.',
 };
 
+const HUMAN_WALKTHROUGH = {
+  taskRef: WALKTHROUGH_TASK_REF,
+  reviewerName: 'Omkar',
+  role: 'Tester',
+  roleLabel: 'Omkar — Tester (human teammate reviewer)',
+  independence: 'Did not build or modify the dashboard view.',
+  completed: true,
+  date: '2026-12-20',
+  time: 'Not recorded',
+  timeNote: 'Time not recorded; date recorded as 2026-12-20.',
+  buildReviewed: 'Task 4 dashboard after the TS2560 fixes (post-fix working screen).',
+  confirmations: [
+    {
+      id: 'HT-C01',
+      check: 'Found D1 Website Sessions and D2 Email Open Rate',
+      result: 'Yes',
+      passed: true,
+    },
+    {
+      id: 'HT-C02',
+      check: 'Understood the sources and Automatic / Manual refresh types',
+      result: 'Yes',
+      passed: true,
+    },
+    {
+      id: 'HT-C03',
+      check: 'Understood the D2 manual update and Reload screen',
+      result: 'Yes',
+      passed: true,
+    },
+    {
+      id: 'HT-C04',
+      check: 'Could use navigation, mobile layout, charts, and safety section',
+      result: 'Yes',
+      passed: true,
+    },
+  ],
+  confusingLabels: [],
+  displayProblems: [],
+  unresolvedGaps: [],
+  issueComment: 'its good actually pretty much',
+  otherComments: 'None provided.',
+  summary:
+    'Human teammate completed the dashboard walkthrough; all four grouped confirmations passed and no new confusing labels, display problems, or unresolved gaps were reported.',
+};
+
 const WALKTHROUGH_FLOW = [
   {
     id: 'TW-FLOW-01',
@@ -239,16 +285,19 @@ const UNRESOLVED_GAPS = [
   },
   {
     id: 'UG-04',
-    topic: 'Follow-up human teammate re-test recommended',
-    status: 'RECOMMENDED_FOLLOW_UP',
+    topic: 'Human teammate walkthrough completed (initial follow-up recommendation addressed)',
+    status: 'ADDRESSED_BY_HUMAN_WALKTHROUGH',
     detail:
-      'This walkthrough used an independent non-builder AI teammate reviewer in a fresh context with headless Chrome; a short human CWS or project-staff re-test is recommended before formal sign-off.',
+      'The initial AI walkthrough recommended a human follow-up. Omkar (Tester, did not build the dashboard view) completed the human teammate walkthrough on 2026-12-20 (time not recorded): all four grouped confirmations passed and no new confusing labels, display problems, or unresolved gaps were reported.',
   },
 ];
 
 function buildWalkthroughSummary() {
   const fixedCount = WALKTHROUGH_FINDINGS.filter((item) => item.status === 'FIXED').length;
   const partiallyFixedCount = WALKTHROUGH_FINDINGS.filter((item) => item.status === 'PARTIALLY_FIXED').length;
+  const unresolvedGapsRemaining = UNRESOLVED_GAPS.filter(
+    (gap) => !/^ADDRESSED/.test(gap.status),
+  ).length;
   const firstPassPassed = WALKTHROUGH_FLOW.filter((step) => step.passed).length;
   const categories = {
     confusingLabels: WALKTHROUGH_FINDINGS.filter((item) => item.category === 'Confusing label').length,
@@ -268,6 +317,10 @@ function buildWalkthroughSummary() {
     status: 'COMPLETE',
     walkthroughDate: WALKTHROUGH_DATE,
     reviewer: REVIEWER_PROFILE,
+    humanWalkthrough: HUMAN_WALKTHROUGH,
+    humanWalkthroughCompleted: HUMAN_WALKTHROUGH.completed,
+    humanWalkthroughReviewer: `${HUMAN_WALKTHROUGH.reviewerName} (${HUMAN_WALKTHROUGH.role})`,
+    humanWalkthroughDate: HUMAN_WALKTHROUGH.date,
     flowStepsTotal: WALKTHROUGH_FLOW.length,
     flowStepsPassedAfterFixes: firstPassPassed,
     findingsRecorded: WALKTHROUGH_FINDINGS.length,
@@ -276,6 +329,8 @@ function buildWalkthroughSummary() {
     findingCategories: categories,
     findingsBySeverity: severities,
     unresolvedGapCount: UNRESOLVED_GAPS.length,
+    unresolvedGapsRemaining,
+    unresolvedGapsAddressed: UNRESOLVED_GAPS.length - unresolvedGapsRemaining,
     confirmed: {
       teammateFollowedDashboardFlow: true,
       chosenMeasuresFound: true,
@@ -285,6 +340,8 @@ function buildWalkthroughSummary() {
       confusingLabelsRecorded: true,
       displayProblemsRecorded: true,
       unresolvedGapsRecorded: true,
+      humanTeammateWalkthroughCompleted: HUMAN_WALKTHROUGH.completed,
+      humanReviewerDidNotBuildView: true,
     },
     flow: WALKTHROUGH_FLOW,
     findings: WALKTHROUGH_FINDINGS,
@@ -300,6 +357,7 @@ module.exports = {
   WALKTHROUGH_DATE,
   WALKTHROUGH_REVIEWER,
   REVIEWER_PROFILE,
+  HUMAN_WALKTHROUGH,
   WALKTHROUGH_FLOW,
   WALKTHROUGH_FINDINGS,
   UNRESOLVED_GAPS,

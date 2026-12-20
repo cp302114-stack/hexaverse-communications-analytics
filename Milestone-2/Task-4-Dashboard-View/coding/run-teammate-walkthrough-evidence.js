@@ -308,6 +308,47 @@ async function main() {
     ),
   );
 
+  const human = summary.humanWalkthrough || {};
+  const humanConfirmations = Array.isArray(human.confirmations) ? human.confirmations : [];
+  const humanPassedCount = humanConfirmations.filter((item) => item.passed).length;
+  checks.push(
+    makeCheck(
+      'TW-EV-18',
+      'Human teammate who did not build the view completed the walkthrough and is recorded on screen, in saved outputs, and in the API',
+      summary.humanWalkthroughCompleted === true &&
+        human.reviewerName === 'Omkar' &&
+        human.role === 'Tester' &&
+        human.completed === true &&
+        /Did not build or modify/.test(human.independence) &&
+        human.date === '2026-12-20' &&
+        human.time === 'Not recorded' &&
+        humanConfirmations.length === 4 &&
+        humanPassedCount === 4 &&
+        human.confirmations.every((item) => item.result === 'Yes' && item.passed === true) &&
+        human.confusingLabels.length === 0 &&
+        human.displayProblems.length === 0 &&
+        human.unresolvedGaps.length === 0 &&
+        human.issueComment === 'its good actually pretty much' &&
+        html.includes('data-human-walkthrough="TS2560"') &&
+        html.includes('Human teammate walkthrough record — Omkar (Tester, did not build the view)') &&
+        html.includes('HUMAN WALKTHROUGH COMPLETE') &&
+        html.includes('4/4 CONFIRMATIONS PASSED') &&
+        html.includes('its good actually pretty much') &&
+        savedHtml.includes('data-human-walkthrough="TS2560"') &&
+        savedHtml.includes('Human teammate walkthrough record — Omkar (Tester, did not build the view)') &&
+        savedJson.walkthrough.humanWalkthroughCompleted === true &&
+        savedJson.walkthrough.humanWalkthrough.reviewerName === 'Omkar' &&
+        savedJson.walkthrough.humanWalkthrough.role === 'Tester' &&
+        savedJson.walkthrough.humanWalkthrough.confirmations.length === 4 &&
+        savedJson.walkthrough.unresolvedGapsRemaining === 3 &&
+        savedJson.walkthrough.unresolvedGapsAddressed === 1 &&
+        data.walkthrough.humanWalkthroughCompleted === true &&
+        data.walkthrough.humanWalkthrough.reviewerName === 'Omkar' &&
+        data.walkthrough.unresolvedGaps.find((gap) => gap.id === 'UG-04').status === 'ADDRESSED_BY_HUMAN_WALKTHROUGH',
+      `human reviewer ${human.reviewerName} (${human.role}), did not build the view; completed ${human.date} (time ${human.time}); confirmations ${humanPassedCount}/${humanConfirmations.length} Yes; new issues listed: confusing labels ${human.confusingLabels.length}, display problems ${human.displayProblems.length}, unresolved gaps ${human.unresolvedGaps.length}; comment "${human.issueComment}"; rendered/saved/API human record present; unresolved gaps remaining ${summary.unresolvedGapsRemaining}, addressed ${summary.unresolvedGapsAddressed}`,
+    ),
+  );
+
   const passedCount = checks.filter((check) => check.passed).length;
   const overallStatus = passedCount === checks.length ? 'PASSED' : 'FAILED';
   const lines = [];
@@ -322,7 +363,17 @@ async function main() {
   lines.push(`Independence: ${summary.reviewer.independence}`);
   lines.push(`Environment: ${summary.reviewer.environment}`);
   lines.push(`Build reviewed: ${summary.reviewer.buildReviewed}`);
-  lines.push('Note: the walkthrough partner was an independent non-builder AI teammate reviewer in a fresh context using real system Chrome; UG-04 recommends a short human teammate re-test before formal sign-off.');
+  lines.push('Note: the initial issue-finding walkthrough used an independent non-builder AI teammate reviewer in a fresh context using real system Chrome; the initial recommendation for a human follow-up (UG-04) was addressed by Omkar (Tester, did not build the dashboard view), who completed the human teammate walkthrough on 2026-12-20 (time not recorded).');
+  lines.push('');
+  lines.push('Human teammate walkthrough record:');
+  lines.push(`- Reviewer: ${human.reviewerName} — ${human.role} (${human.independence})`);
+  lines.push(`- Completed: ${human.date} (${human.timeNote})`);
+  for (const item of humanConfirmations) {
+    lines.push(`- ${item.id} [${item.passed ? 'PASS' : 'REVIEW'}] ${item.check} — ${item.result}`);
+  }
+  lines.push(`- Confusing labels listed: ${human.confusingLabels.length}; display problems listed: ${human.displayProblems.length}; unresolved gaps listed: ${human.unresolvedGaps.length}`);
+  lines.push(`- Human reviewer comment: "${human.issueComment}"`);
+  lines.push(`- Other comments: ${human.otherComments}`);
   lines.push('');
   lines.push('Labels preserved: SYNTHETIC DATASET. / SIMULATED / LIVE GA4: PENDING AUTHORIZATION / LIVE FLODESK: NOT CONNECTED');
   lines.push('No live platform connection or CWS approval is claimed. No donor records are included, referenced, written, or uploaded as evidence.');
@@ -358,7 +409,8 @@ async function main() {
   lines.push(`Confusing labels recorded: ${summary.confirmed.confusingLabelsRecorded ? 'YES' : 'NO'} (${summary.findingCategories.confusingLabels})`);
   lines.push(`Display problems recorded: ${summary.confirmed.displayProblemsRecorded ? 'YES' : 'NO'} (${summary.findingCategories.displayProblems})`);
   lines.push(`Unresolved gaps recorded: ${summary.confirmed.unresolvedGapsRecorded ? 'YES' : 'NO'} (${summary.unresolvedGapCount})`);
-  lines.push(`Findings fixed after re-test: ${summary.findingsFixed}; partially fixed: ${summary.findingsPartiallyFixed}; unresolved gaps remaining: ${summary.unresolvedGapCount}`);
+  lines.push(`Human teammate walkthrough completed: ${summary.humanWalkthroughCompleted ? 'YES' : 'NO'} — ${summary.humanWalkthroughReviewer} on ${summary.humanWalkthroughDate} (4/4 grouped confirmations Yes; no new issues listed)`);
+  lines.push(`Findings fixed after re-test: ${summary.findingsFixed}; partially fixed: ${summary.findingsPartiallyFixed}; gaps recorded: ${summary.unresolvedGapCount}; gaps remaining open: ${summary.unresolvedGapsRemaining}; gaps addressed by human walkthrough: ${summary.unresolvedGapsAddressed}`);
 
   const output = `${lines.join('\n')}\n`;
   const reportCheck = dataSafety.personalDataPatternReport(output);

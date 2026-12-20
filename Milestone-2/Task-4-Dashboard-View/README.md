@@ -6,7 +6,7 @@ This folder contains the **Milestone 2, Task 4** deliverables for the Hexaverse 
 - **Subtask 2 — Build the dashboard screen (TS2557):** built the working dashboard screen around the two chosen measures, connected it to the Task 2 automatic refresh output and the Task 3 manual import output where available, and fell back to the already-available labelled snapshot or sample with an explicit visible reason when an output is not ready.
 - **Subtask 3 — Show data source and refresh type (TS2558):** added a clear `Refresh type: Automatic` / `Refresh type: Manual` badge directly beside each measure title, a visible source-and-refresh label inside each measure panel, a manual-upload marking on D2, and last refreshed/uploaded time where available; exposed the same provenance through the dashboard API and saved snapshot.
 - **Subtask 4 — Check and protect sensitive data (TS2559):** reviewed every displayed chart and table (D1 daily line chart/KPI/table and D2 campaign bar chart/KPI/table), confirmed only aggregate measures are displayed and no donor personal data appears in the CSV inputs, rendered HTML, or dashboard JSON, added a visible confirmation panel and API metadata, and recorded the review and changes with automated tests and captured evidence. No donor records are included or uploaded as evidence.
-- **Subtask 5 — Test the dashboard with a teammate (TS2560):** an independent non-builder teammate reviewer followed the dashboard flow, recorded 10 findings (5 confusing labels, 3 display problems, 2 unresolved gaps), 9 were fixed and 1 partially fixed through screen/API fixes, 4 unresolved gaps remain documented, and the walkthrough record is visible on screen with TS2560 metadata and captured evidence.
+- **Subtask 5 — Test the dashboard with a teammate (TS2560):** the human teammate **Omkar (Tester, did not build the view)** completed the dashboard walkthrough on 2026-12-20 (time not recorded) and confirmed all four grouped checks (measures found; sources and Automatic/Manual refresh understood; D2 manual update and Reload screen understood; navigation, mobile layout, charts, and safety section usable), listing no new confusing labels, display problems, or unresolved gaps (*"its good actually pretty much"*). An earlier independent non-builder issue-finding walkthrough recorded 10 findings (5 confusing labels, 3 display problems, 2 unresolved gaps), 9 fixed and 1 partially fixed through screen/API fixes; 4 gaps were recorded, with 3 remaining open (UG-01 to UG-03) and UG-04 addressed by the human walkthrough. The walkthrough record is visible on screen with TS2560 metadata and captured evidence.
 
 **Reporting month:** November 2026 (`2026-11`), standard calendar month in IST. **Rubric:** Dashboard and data safety (20).
 
@@ -52,20 +52,30 @@ The working dashboard now shows `DONOR PERSONAL DATA: NOT DISPLAYED`, `AGGREGATE
 
 Review method: compared both CSV inputs against their exact aggregate column contracts; scanned CSVs, `coding/public/dashboard.html`, and `coding/public/dashboard-data.json` for donor/subscriber personal-data fields and email/phone-like patterns; confirmed D1 series rows expose only `date`, `day`, `sessions`, `isWeekend` and D2 campaign rows expose only aggregate campaign/rate fields; ran in-memory negative-control detector probes (no probe or donor record persisted or uploaded). Changes made: added `coding/dashboard-data-safety.js`, visible TS2559 panel/badge, API/header metadata, `coding/dashboard-data-safety.test.js` (8 tests), and `coding/run-data-safety-evidence.js` (15 checks). No chart values, measure definitions, labels, sources, refresh types, or safety rules changed. Captured evidence: `coding/data-safety-evidence.txt` (**15/15 checks passed**). Dedicated evidence record: [`DATA_SAFETY_EVIDENCE.md`](DATA_SAFETY_EVIDENCE.md). Detailed report: `docs/Hexaverse_Milestone_2_Task_4_Subtask_4.md` / `.docx`.
 
-## Teammate walkthrough — issues recorded and fixes applied (TS2560)
+## Teammate walkthrough — human record, issues recorded, and fixes applied (TS2560)
 
 **Done when:** **A teammate has followed the dashboard flow and recorded any confusing labels, display problems or unresolved gaps.**
 
-An independent non-builder teammate reviewer (fresh context, real Chrome at 1440×900 and 390×844, fallback mode) followed the dashboard flow, recorded **10 findings** (5 confusing labels, 3 display problems, 2 unresolved gaps), and re-tested the fixes: **9 fixed, 1 partially fixed, 4 unresolved gaps remaining**. The teammate was an independent AI reviewer, not a human staff member; a short human follow-up re-test is recommended (UG-04).
+**Human teammate walkthrough — COMPLETE.** **Omkar (Tester, did not build or modify the dashboard view)** completed the walkthrough on **2026-12-20** (time not recorded; date recorded as 2026-12-20) on the post-fix working screen:
+
+| Check | Result |
+|---|---|
+| Found D1 Website Sessions and D2 Email Open Rate | **Yes — PASS** |
+| Understood the sources and Automatic / Manual refresh types | **Yes — PASS** |
+| Understood the D2 manual update and Reload screen | **Yes — PASS** |
+| Could use navigation, mobile layout, charts, and safety section | **Yes — PASS** |
+| Confusing labels / display problems / unresolved gaps | None listed — *"its good actually pretty much"*; other comments: none provided |
+
+An earlier independent non-builder issue-finding reviewer (fresh context, real Chrome at 1440×900 and 390×844, fallback mode) followed the dashboard flow, recorded **10 findings** (5 confusing labels, 3 display problems, 2 unresolved gaps), and re-tested the fixes: **9 fixed, 1 partially fixed**. Of the **4 gaps recorded**, **3 remain open** and **UG-04 (human follow-up) is addressed** by the human walkthrough above.
 
 | Finding group | Recorded issues | Outcome |
 |---|---|---|
 | **Confusing labels (5)** | Stale Subtask 3 page identity (TW-F-01); ambiguous Refresh data control (TW-F-05); raw build notes shown as user guidance (TW-F-07); D1 fallback wording over-emphasised automation (TW-F-08); connection-card terminology drift and unexplained A-04/status code (TW-F-09) | **FIXED** — Task 4 branding, Reload screen + helper, reader-facing `On this screen:` notes, fallback snapshot caveat, aligned AUTOMATIC REFRESH / MANUAL UPLOAD, plain-language Assumption A-04 and labelled/explained review status code |
 | **Display problems (3)** | No wayfinding on long page / JSON replaces page (TW-F-02); 390px horizontal overflow (TW-F-03); tiny SVG chart labels (TW-F-04) | **FIXED** — skip link, sticky On this screen nav, back-to-top links, new-tab JSON; zero horizontal overflow at 360/375/390px with contained table/chart scrolling and sticky-nav scroll offset; SVG labels increased to 19–21 viewBox units (about 10–12 CSS px desktop) |
 | **Gap fixes and partials (2)** | Manual update procedure missing on screen (TW-F-06); API omissions and favicon 404 (TW-F-10) | TW-F-06 **PARTIALLY_FIXED** — D2 guide explains Task 3 manual CSV upload path and reload limitation; in-dashboard upload stays out of scope (UG-01). TW-F-10 **FIXED** — API adds walkthrough, `deferredMeasures` (6), `dataSafetyRules` (12); inline favicon + `/favicon.ico` 204 |
-| **Unresolved gaps (4)** | UG-01 no in-dashboard CSV upload control; UG-02 live GA4/Flodesk access unavailable; UG-03 official monthly Email Open Rate aggregation pending CWS; UG-04 human teammate re-test recommended | Documented honestly on screen and in evidence |
+| **Unresolved gaps (4 recorded — 3 remaining open, 1 addressed)** | UG-01 no in-dashboard CSV upload control; UG-02 live GA4/Flodesk access unavailable; UG-03 official monthly Email Open Rate aggregation pending CWS; UG-04 human teammate walkthrough completed (initial follow-up recommendation addressed) | Documented honestly on screen and in evidence |
 
-The working screen now includes a **Teammate walkthrough** section (`#teammate-walkthrough`) showing the reviewer profile, 10 flow tasks, findings table with fix/re-test evidence, and unresolved gaps. The server adds `X-ASIP-Walkthrough-Task: TS2560`; `GET /api`, `GET /api/health`, and `GET /api/dashboard` expose `walkthroughTaskRef: "TS2560"` plus the `walkthrough` summary.
+The working screen now includes a **Teammate walkthrough** section (`#teammate-walkthrough`) leading with the human teammate walkthrough record (Omkar — Tester, did not build the view, 4/4 confirmations Yes, no new issues listed, reviewer comment), followed by the initial reviewer profile, 10 flow tasks, findings table with fix/re-test evidence, and unresolved gaps. The server adds `X-ASIP-Walkthrough-Task: TS2560`; `GET /api`, `GET /api/health`, and `GET /api/dashboard` expose `walkthroughTaskRef: "TS2560"` plus the `walkthrough` summary (including `humanWalkthrough`, `humanWalkthroughCompleted: true`, `unresolvedGapsRemaining: 3`, and `unresolvedGapsAddressed: 1`).
 
 A separate read-only independent post-fix re-test passed all 10 re-test items and flagged two medium polish issues (D2 KPI status token overflow below 375px; sticky-nav anchor overlap on mobile). Both were fixed with `overflow-wrap:anywhere` on `.kpi-unit` and root `scroll-padding-top` (76px desktop / 118px mobile), then re-verified at 360, 375, 390, and 1440px with screenshots recaptured.
 
@@ -79,9 +89,9 @@ A separate read-only independent post-fix re-test passed all 10 re-test items an
 
 ![Visible teammate walkthrough record](docs/screenshots/26-dashboard-desktop-walkthrough-record.png)
 
-*Visible walkthrough record with flow results, findings, fix/re-test evidence, and unresolved gaps.*
+*Visible walkthrough record leading with the human teammate record (Omkar — Tester, did not build the view), followed by flow results, initial findings, fix/re-test evidence, and unresolved gaps.*
 
-Captured evidence: `coding/teammate-walkthrough-evidence.txt` (**17/17 checks passed**); **47/47** tests (including 8 new walkthrough tests). Dedicated evidence record: [`TEAMMATE_WALKTHROUGH.md`](TEAMMATE_WALKTHROUGH.md). Detailed report: `docs/Hexaverse_Milestone_2_Task_4_Subtask_5.md` / `.docx`. Additional screenshots: `docs/screenshots/22–29`.
+Captured evidence: `coding/teammate-walkthrough-evidence.txt` (**18/18 checks passed**, including `TW-EV-18` human walkthrough record); **47/47** tests (including 8 walkthrough tests). Dedicated evidence record: [`TEAMMATE_WALKTHROUGH.md`](TEAMMATE_WALKTHROUGH.md). Detailed report: `docs/Hexaverse_Milestone_2_Task_4_Subtask_5.md` / `.docx`. Additional screenshots: `docs/screenshots/22–29`.
 
 ## Selected measures and displays on the working screen
 
@@ -119,7 +129,7 @@ The D2 strip states that the dashboard does not pull from Flodesk automatically,
 | `docs/Hexaverse_Milestone_2_Task_4_Subtask_1.md` / `.docx` | Subtask 1 report — selection method, D1/D2 display specification, intended users and understanding, deferred measures, data safety rules DS-01 to DS-12, evidence, done-when traceability |
 | `DASHBOARD_EVIDENCE.md` | Concise evidence record for TS2558: each displayed measure's source, Automatic/Manual refresh type, timestamps, screenshots, saved output, and captured checks |
 | `DATA_SAFETY_EVIDENCE.md` | Concise evidence record for TS2559: per-chart sensitive-data review, aggregate input columns, confirmation, screenshots 19–21, saved `dataSafety` output, method, changes, and captured checks |
-| `TEAMMATE_WALKTHROUGH.md` | Concise evidence record for TS2560: reviewer independence disclosure, 10 flow tasks, 10 findings with fixes/re-test evidence, 4 unresolved gaps, screenshots 22–29, changes, and captured checks |
+| `TEAMMATE_WALKTHROUGH.md` | Concise evidence record for TS2560: human teammate walkthrough record (Omkar — Tester, did not build), initial reviewer independence and flow, 10 findings with fixes/re-test evidence, 4 gaps (3 open, UG-04 addressed), screenshots 22–29, changes, and captured checks |
 | `docs/Hexaverse_Milestone_2_Task_4_Subtask_5.md` / `.docx` | Subtask 5 report — walkthrough method and reviewer independence, flow results, confusing labels, display problems, gap fixes, unresolved gaps, screen/API changes, technical verification, tests, evidence, screenshots, done-when traceability |
 | `docs/Hexaverse_Milestone_2_Task_4_Subtask_2.md` / `.docx` | Subtask 2 report — working screen, Task 2 / Task 3 connector implementation, contract validation, fallback behaviour, live integration evidence, safety rules, done-when traceability |
 | `docs/Hexaverse_Milestone_2_Task_4_Subtask_3.md` / `.docx` | Subtask 3 report — visible source/refresh labels beside each measure, automatic vs manual refresh, last refreshed/uploaded timestamps, API provenance, tests, evidence, screenshots, done-when traceability |
@@ -128,7 +138,7 @@ The D2 strip states that the dashboard does not pull from Flodesk automatically,
 | `docs/screenshots/07–14-*.png` | Eight real Chrome screenshots of the current working dashboard screen: fallback full page and connection cards; live-connected full page (real local Task 2 + Task 3 services), connection cards, D1 panel, D2 panel, deferred measures, safety rules |
 | `docs/screenshots/15–18-*.png` | Four focused Chrome screenshots of the visible source/refresh strips: D1 and D2 in fallback mode, D1 and D2 connected to the real local Task 2 / Task 3 services |
 | `docs/screenshots/19–21-*.png` | Three real Chrome screenshots of the Subtask 4 sensitive-data check: focused TS2559 panel, full safety section with DS-01 to DS-12, and full fallback page with the new section |
-| `docs/screenshots/22–29-*.png` | Eight real Chrome screenshots of the Subtask 5 walkthrough fixes: desktop top/nav, D2 manual guide, A-04 KPI, connection cards, walkthrough record, mobile top, mobile D2 chart containment, mobile walkthrough record |
+| `docs/screenshots/22–29-*.png` | Eight real Chrome screenshots of the Subtask 5 walkthrough fixes: desktop top/nav, D2 manual guide, A-04 KPI, connection cards, human + walkthrough record, mobile top, mobile D2 chart containment, mobile human + walkthrough record |
 | `coding/dashboard-key-information.js` | Subtask 1 key information register: agreed measure set, selection criteria, D1/D2 display specs, users, understanding, guardrails, deferred list, data safety rules |
 | `coding/preview-data.js` | CSV parser, validators, and Aggregators for the two November 2026 snapshots; computes verified figures for preview, fallback, and connectors |
 | `coding/build-preview.js` | Generates `coding/public/key-information-preview.html` (Subtask 1 planning preview) |
@@ -136,7 +146,7 @@ The D2 strip states that the dashboard does not pull from Flodesk automatically,
 | `coding/dashboard-connectors.js` | Subtask 2 connectors to the Task 2 and Task 3 HTTP APIs, strict response-contract parsers, labelled fallback loaders, and dashboard data model with Subtask 3 source/refresh summary |
 | `coding/dashboard-source-refresh.js` | Subtask 3 source/refresh model: D1 automatic GA4 route, D2 manual Flodesk upload, refresh timestamps, batch/file provenance, and done-when statement |
 | `coding/dashboard-data-safety.js` | Subtask 4 sensitive-data audit: TS2559 summary, chart review list, aggregate CSV/HTML/JSON scans, forbidden-field and email/phone-pattern detection, and in-memory negative controls |
-| `coding/dashboard-walkthrough.js` | Subtask 5 walkthrough model: TS2560 summary, reviewer profile, 10 flow tasks, 10 findings with fixes/re-test evidence, 4 unresolved gaps |
+| `coding/dashboard-walkthrough.js` | Subtask 5 walkthrough model: TS2560 summary, human teammate walkthrough record (Omkar — Tester, did not build), initial reviewer profile, 10 flow tasks, 10 findings with fixes/re-test evidence, 4 gaps (3 open, UG-04 addressed) |
 | `coding/build-dashboard.js` | Working screen HTML renderer: connection cards, title-level `Refresh type: Automatic` / `Refresh type: Manual` badges, visible D1/D2 source-and-refresh strips, D1/D2 panels, inline SVG line and bar charts, accessible tables, deferred table, TS2559 sensitive-data confirmation panel, safety rules with reader-facing On this screen notes, visible walkthrough record, skip link/sticky navigation, responsive contained tables/charts, labels, fallback notices, Reload screen control |
 | `coding/dashboard-server.js` | HTTP server: `GET /dashboard`, `/dashboard.html`, `/`, `/api/dashboard`, `/api/health`, `GET /api`, `GET /favicon.ico` (204); fresh upstream read per request; safe response headers including `X-ASIP-Source-Refresh-Task: TS2558`, `X-ASIP-Data-Safety-Task: TS2559`, and `X-ASIP-Walkthrough-Task: TS2560` |
 | `coding/build-dashboard-snapshot.js` | Writes the saved working screen `coding/public/dashboard.html` and data output `coding/public/dashboard-data.json`, including `sourceRefresh` |
@@ -150,12 +160,12 @@ The D2 strip states that the dashboard does not pull from Flodesk automatically,
 | `coding/run-key-information-evidence.js` | Subtask 1 repeatable evidence script (21 checks) |
 | `coding/run-dashboard-evidence.js` | Repeatable dashboard evidence script (18 checks: saved screen, fallback mode, connected test doubles, refresh re-read, invalid-output guard rail, source/refresh labels and timestamps) |
 | `coding/run-data-safety-evidence.js` | Repeatable Subtask 4 sensitive-data evidence script (15 checks); writes and prints `coding/data-safety-evidence.txt` |
-| `coding/run-teammate-walkthrough-evidence.js` | Repeatable Subtask 5 walkthrough evidence script (17 checks); writes and prints `coding/teammate-walkthrough-evidence.txt` |
+| `coding/run-teammate-walkthrough-evidence.js` | Repeatable Subtask 5 walkthrough evidence script (18 checks, including TW-EV-18 human walkthrough record); writes and prints `coding/teammate-walkthrough-evidence.txt` |
 | `coding/run-live-integration-evidence.js` | Optional live integration evidence script (7 checks) starting the real Task 2 Express + throwaway PostgreSQL API and real Task 3 manual upload server; skips cleanly when sibling Task 2 dependencies are not installed |
 | `coding/key-information-evidence.txt` | Captured Subtask 1 evidence output (21/21 checks passed) |
 | `coding/dashboard-evidence.txt` | Captured dashboard evidence output (18/18 checks passed) |
 | `coding/data-safety-evidence.txt` | Captured Subtask 4 sensitive-data evidence output (15/15 checks passed) |
-| `coding/teammate-walkthrough-evidence.txt` | Captured Subtask 5 walkthrough evidence output (17/17 checks passed) |
+| `coding/teammate-walkthrough-evidence.txt` | Captured Subtask 5 walkthrough evidence output (18/18 checks passed) |
 | `coding/live-integration-evidence.txt` | Captured live integration output against real local Task 2 and Task 3 services (7/7 checks passed) |
 | `coding/data/` | Two aggregate-only November 2026 snapshots with provenance, labels, and privacy notes; also used as the labelled fallback sources |
 | `coding/README.md` | Coding-folder usage instructions, endpoints, environment variables, and verification commands |
@@ -168,7 +178,7 @@ cd coding
 npm run verify
 ```
 
-Expected: preview HTML and dashboard snapshot rebuilt (`coding/public/key-information-preview.html`, `coding/public/dashboard.html`, `coding/public/dashboard-data.json`); **47/47** tests pass (17 Subtask 1 + 4 source/refresh + 10 dashboard server + 8 data safety + 8 walkthrough); **21/21** key-information checks, **18/18** dashboard evidence checks, **15/15** sensitive-data checks, and **17/17** teammate-walkthrough checks pass.
+Expected: preview HTML and dashboard snapshot rebuilt (`coding/public/key-information-preview.html`, `coding/public/dashboard.html`, `coding/public/dashboard-data.json`); **47/47** tests pass (17 Subtask 1 + 4 source/refresh + 10 dashboard server + 8 data safety + 8 walkthrough); **21/21** key-information checks, **18/18** dashboard evidence checks, **15/15** sensitive-data checks, and **18/18** teammate-walkthrough checks pass.
 
 Optional live integration evidence (requires sibling `M2/TASK_2/Task-2-Automatic-Source` with its `node_modules` installed):
 

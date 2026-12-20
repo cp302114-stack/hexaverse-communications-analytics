@@ -167,6 +167,12 @@
   .safety-card .safety-enforcement{color:var(--muted);font-size:11.5px;margin:0}
   .safety-enforcement span{font-weight:700;color:var(--green-2)}
   .sensitive-check{margin-top:16px;border:1px solid #b9d3c0;border-left:5px solid var(--green);border-radius:12px;padding:16px 18px;background:#f6fbf7}
+  .human-walkthrough{margin-top:14px;border:1px solid #9fc2aa;border-left:5px solid var(--green);border-radius:12px;padding:14px 16px;background:#eef7f0}
+  .human-walkthrough h3{margin:2px 0 6px;font-size:16px}
+  .human-walkthrough p{margin:0 0 6px;font-size:12.5px;color:#26382d}
+  .human-walkthrough ul{margin:6px 0 8px;padding-left:20px}
+  .human-walkthrough li{font-size:12.5px;color:#26382d;margin-bottom:4px}
+  .human-walkthrough .human-quote{background:#fff;border:1px solid #cfe0d4;border-radius:8px;padding:8px 10px;margin:6px 0 8px}
   .sensitive-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
   .sensitive-head h3{margin:2px 0 0}
   .sensitive-badges{display:flex;gap:7px;flex-wrap:wrap}
@@ -239,7 +245,7 @@
       <div class="conn-line"><strong>D1 refresh type:</strong> Automatic (Automatic refresh) · last refreshed 2026-12-13 00:00:00 UTC (labelled snapshot; no automatic API refresh available)</div>
       <div class="conn-line"><strong>D2 refresh type:</strong> Manual (Manual upload) · last uploaded Not available — no manual upload batch connected</div>
       <p style="margin-top:9px">Task 2 / Task 3 local APIs are not reachable on their default ports; both displays are using the labelled Task 2 export snapshot and Task 3 sample export.</p>
-      <p><strong>Screen rendered:</strong> 2026-12-19 19:34:04 UTC</p>
+      <p><strong>Screen rendered:</strong> 2026-12-20 00:26:56 UTC</p>
       <div class="refresh-row">
         <a class="refresh-btn" id="refresh-dashboard" href="/dashboard" title="Re-reads local outputs and reloads this screen; does not upload manual data">Reload screen</a>
         <a class="refresh-btn secondary" href="/api/dashboard" target="_blank" rel="noopener">Open JSON output in new tab</a>
@@ -270,7 +276,7 @@
     <dl class="connection-facts">
       <div><dt>Origin used</dt><dd>Labelled Task 2 synthetic dataset snapshot (coding/data/website-sessions-2026-11-SYNTHETIC.csv)</dd></div>
       <div><dt>Endpoint tried</dt><dd><code>http://127.0.0.1:4000/api/website-sessions?limit=366</code></dd></div>
-      <div><dt>Checked at</dt><dd>2026-12-19 19:34:04 UTC</dd></div>
+      <div><dt>Checked at</dt><dd>2026-12-20 00:26:56 UTC</dd></div>
       <div><dt>Last data refresh</dt><dd>2026-12-13 00:00:00 UTC (labelled snapshot; no automatic API refresh available)</dd></div><div><dt>Stored records used</dt><dd>30 daily rows for 30 of 30 November days</dd></div>
       <div><dt>Data label</dt><dd>SYNTHETIC DATASET. · synthetic GA4-style test source</dd></div>
       <div><dt>Live connection</dt><dd>LIVE GA4: PENDING AUTHORIZATION</dd></div>
@@ -289,7 +295,7 @@
     <dl class="connection-facts">
       <div><dt>Origin used</dt><dd>Labelled Task 3 simulated campaign sample (coding/data/flodesk-email-open-rate-2026-11-SIMULATED.csv)</dd></div>
       <div><dt>Endpoint tried</dt><dd><code>http://127.0.0.1:4100/api/dashboard/email-open-rate?reportingPeriod=2026-11</code></dd></div>
-      <div><dt>Checked at</dt><dd>2026-12-19 19:34:04 UTC</dd></div>
+      <div><dt>Checked at</dt><dd>2026-12-20 00:26:56 UTC</dd></div>
       <div><dt>Last data refresh</dt><dd>Labelled Task 3 sample export — no manual import batch connected</dd></div>
       <div><dt>Data label</dt><dd>SIMULATED · fictitious campaign sample only</dd></div>
       <div><dt>Live connection</dt><dd>LIVE FLODESK: NOT CONNECTED</dd></div>
@@ -353,12 +359,12 @@
         </div>
         <div class="kpi-usage">
           <p><strong>Source used:</strong> Labelled Task 2 synthetic dataset snapshot (coding/data/website-sessions-2026-11-SYNTHETIC.csv)</p>
-          <p><strong>Refresh type:</strong> Automatic (Automatic refresh) · <strong>Checked:</strong> 2026-12-19 19:34:04 UTC</p>
+          <p><strong>Refresh type:</strong> Automatic (Automatic refresh) · <strong>Checked:</strong> 2026-12-20 00:26:56 UTC</p>
           <p><strong>Live status:</strong> LIVE GA4: PENDING AUTHORIZATION · <strong>Label:</strong> SYNTHETIC DATASET.</p>
         </div>
         <div style="margin-top:14px">
   <dl class="facts">
-    <div class="fact"><dt>Reporting period</dt><dd>November 2026 (2026-11) · Standard calendar month in IST</dd></div><div class="fact"><dt>Period completeness</dt><dd>30 of 30 days reported — complete calendar month</dd></div><div class="fact"><dt>Collection mode</dt><dd>Automatic refresh route · Task 2 automatic source output (currently using the labelled snapshot fallback; no automatic API refresh was available)</dd></div><div class="fact"><dt>Data connection</dt><dd>FALLBACK · LABELLED TASK 2 SNAPSHOT</dd></div><div class="fact"><dt>Origin used</dt><dd>Labelled Task 2 synthetic dataset snapshot (coding/data/website-sessions-2026-11-SYNTHETIC.csv)</dd></div><div class="fact"><dt>Fallback reason</dt><dd>Task 2 automatic refresh API request failed (ECONNREFUSED).</dd></div><div class="fact"><dt>Endpoint tried</dt><dd>http://127.0.0.1:4000/api/website-sessions?limit=366</dd></div><div class="fact"><dt>Connection checked</dt><dd>2026-12-19 19:34:04 UTC</dd></div><div class="fact"><dt>Last data refresh</dt><dd>2026-12-13 00:00:00 UTC (labelled snapshot; no automatic API refresh available)</dd></div><div class="fact"><dt>Data label</dt><dd>SYNTHETIC DATASET. — synthetic GA4-style test source; not a live GA4 response</dd></div><div class="fact"><dt>Live connection</dt><dd>LIVE GA4: PENDING AUTHORIZATION</dd></div><div class="fact"><dt>Definition</dt><dd>Total user visit sessions initiated on the CWS website across all acquisition channels; sessions are not users.</dd></div>
+    <div class="fact"><dt>Reporting period</dt><dd>November 2026 (2026-11) · Standard calendar month in IST</dd></div><div class="fact"><dt>Period completeness</dt><dd>30 of 30 days reported — complete calendar month</dd></div><div class="fact"><dt>Collection mode</dt><dd>Automatic refresh route · Task 2 automatic source output (currently using the labelled snapshot fallback; no automatic API refresh was available)</dd></div><div class="fact"><dt>Data connection</dt><dd>FALLBACK · LABELLED TASK 2 SNAPSHOT</dd></div><div class="fact"><dt>Origin used</dt><dd>Labelled Task 2 synthetic dataset snapshot (coding/data/website-sessions-2026-11-SYNTHETIC.csv)</dd></div><div class="fact"><dt>Fallback reason</dt><dd>Task 2 automatic refresh API request failed (ECONNREFUSED).</dd></div><div class="fact"><dt>Endpoint tried</dt><dd>http://127.0.0.1:4000/api/website-sessions?limit=366</dd></div><div class="fact"><dt>Connection checked</dt><dd>2026-12-20 00:26:56 UTC</dd></div><div class="fact"><dt>Last data refresh</dt><dd>2026-12-13 00:00:00 UTC (labelled snapshot; no automatic API refresh available)</dd></div><div class="fact"><dt>Data label</dt><dd>SYNTHETIC DATASET. — synthetic GA4-style test source; not a live GA4 response</dd></div><div class="fact"><dt>Live connection</dt><dd>LIVE GA4: PENDING AUTHORIZATION</dd></div><div class="fact"><dt>Definition</dt><dd>Total user visit sessions initiated on the CWS website across all acquisition channels; sessions are not users.</dd></div>
   </dl></div>
       </div>
 
@@ -465,12 +471,12 @@
         </div>
         <div class="kpi-usage">
           <p><strong>Source used:</strong> Labelled Task 3 simulated campaign sample (coding/data/flodesk-email-open-rate-2026-11-SIMULATED.csv)</p>
-          <p><strong>Refresh type:</strong> Manual (Manual upload) · <strong>Checked:</strong> 2026-12-19 19:34:04 UTC</p>
+          <p><strong>Refresh type:</strong> Manual (Manual upload) · <strong>Checked:</strong> 2026-12-20 00:26:56 UTC</p>
           <p><strong>Live status:</strong> LIVE FLODESK: NOT CONNECTED · <strong>Label:</strong> SIMULATED</p>
         </div>
         <div style="margin-top:14px">
   <dl class="facts">
-    <div class="fact"><dt>Reporting period</dt><dd>November 2026 (2026-11) · Standard calendar month in IST</dd></div><div class="fact"><dt>Period completeness</dt><dd>5 campaigns sent between 2026-11-04 and 2026-11-28</dd></div><div class="fact"><dt>Collection mode</dt><dd>Manual upload · Task 3 manual CSV import route (updated only by a validated operator upload)</dd></div><div class="fact"><dt>Data connection</dt><dd>FALLBACK · LABELLED TASK 3 SAMPLE</dd></div><div class="fact"><dt>Origin used</dt><dd>Labelled Task 3 simulated campaign sample (coding/data/flodesk-email-open-rate-2026-11-SIMULATED.csv)</dd></div><div class="fact"><dt>Endpoint tried</dt><dd>http://127.0.0.1:4100/api/dashboard/email-open-rate?reportingPeriod=2026-11</dd></div><div class="fact"><dt>Connection checked</dt><dd>2026-12-19 19:34:04 UTC</dd></div><div class="fact"><dt>Fallback reason</dt><dd>Task 3 manual import API request failed (ECONNREFUSED).</dd></div><div class="fact"><dt>Last data refresh</dt><dd>Labelled Task 3 sample export — no manual import batch connected</dd></div><div class="fact"><dt>Formula status</dt><dd>SUM(unique_opens) / SUM(emails_delivered) * 100 · Pending CWS confirmation (Assumption A-04); see the review status code below, which records that official CWS confirmation is still pending</dd></div><div class="fact"><dt>Data label</dt><dd>SIMULATED — fictional aggregate sample only; not a live Flodesk response</dd></div><div class="fact"><dt>Live connection</dt><dd>LIVE FLODESK: NOT CONNECTED</dd></div><div class="fact"><dt>Privacy boundary</dt><dd>Aggregate-only campaign rows; no subscriber names, email addresses, phone numbers, or individual-level records.</dd></div><div class="fact"><dt>Definition</dt><dd>Percentage of delivered campaign emails opened by subscribers, based on Flodesk reported campaign statistics; official monthly roll-up pending CWS confirmation.</dd></div>
+    <div class="fact"><dt>Reporting period</dt><dd>November 2026 (2026-11) · Standard calendar month in IST</dd></div><div class="fact"><dt>Period completeness</dt><dd>5 campaigns sent between 2026-11-04 and 2026-11-28</dd></div><div class="fact"><dt>Collection mode</dt><dd>Manual upload · Task 3 manual CSV import route (updated only by a validated operator upload)</dd></div><div class="fact"><dt>Data connection</dt><dd>FALLBACK · LABELLED TASK 3 SAMPLE</dd></div><div class="fact"><dt>Origin used</dt><dd>Labelled Task 3 simulated campaign sample (coding/data/flodesk-email-open-rate-2026-11-SIMULATED.csv)</dd></div><div class="fact"><dt>Endpoint tried</dt><dd>http://127.0.0.1:4100/api/dashboard/email-open-rate?reportingPeriod=2026-11</dd></div><div class="fact"><dt>Connection checked</dt><dd>2026-12-20 00:26:56 UTC</dd></div><div class="fact"><dt>Fallback reason</dt><dd>Task 3 manual import API request failed (ECONNREFUSED).</dd></div><div class="fact"><dt>Last data refresh</dt><dd>Labelled Task 3 sample export — no manual import batch connected</dd></div><div class="fact"><dt>Formula status</dt><dd>SUM(unique_opens) / SUM(emails_delivered) * 100 · Pending CWS confirmation (Assumption A-04); see the review status code below, which records that official CWS confirmation is still pending</dd></div><div class="fact"><dt>Data label</dt><dd>SIMULATED — fictional aggregate sample only; not a live Flodesk response</dd></div><div class="fact"><dt>Live connection</dt><dd>LIVE FLODESK: NOT CONNECTED</dd></div><div class="fact"><dt>Privacy boundary</dt><dd>Aggregate-only campaign rows; no subscriber names, email addresses, phone numbers, or individual-level records.</dd></div><div class="fact"><dt>Definition</dt><dd>Percentage of delivered campaign emails opened by subscribers, based on Flodesk reported campaign statistics; official monthly roll-up pending CWS confirmation.</dd></div>
   </dl></div>
       </div>
 
@@ -758,16 +764,16 @@
     <div class="card-head">
       <div>
         <div class="card-kicker">Subtask 5 · Test the dashboard with a teammate · TS2560</div>
-        <h2>Teammate walkthrough — confusing labels, display problems, and unresolved gaps</h2>
-        <p class="section-intro">A teammate who did not build this view followed the dashboard flow, recorded issues, and re-tested the fixes. The findings below are shown so the review record stays visible beside the screen it describes.</p>
+        <h2>Teammate walkthrough — human teammate record and initial issue findings</h2>
+        <p class="section-intro">A human teammate who did not build this view completed the dashboard walkthrough on 2026-12-20. The earlier issue-finding walkthrough, the fixes applied, and the remaining gaps stay visible below beside the screen they describe.</p>
       </div>
     </div>
     
     <div class="sensitive-check walkthrough-record" data-task-ref="TS2560" aria-label="A teammate has followed the dashboard flow and recorded any confusing labels, display problems or unresolved gaps.">
       <div class="sensitive-head">
         <div>
-          <div class="card-kicker">Teammate walkthrough · TS2560</div>
-          <h3>Teammate walkthrough record — issues found and fixes applied</h3>
+          <div class="card-kicker">Initial issue-finding walkthrough · TS2560</div>
+          <h3>Initial teammate walkthrough record (AI reviewer) — issues found and fixes applied</h3>
         </div>
         <div class="sensitive-badges">
           <span class="sensitive-badge">WALKTHROUGH COMPLETE</span>
@@ -775,9 +781,27 @@
           <span class="sensitive-badge alt">9 FIXED · 1 PARTIAL</span>
         </div>
       </div>
+      
+    <div class="human-walkthrough" data-human-walkthrough="TS2560">
+      <div class="sensitive-head">
+        <div>
+          <div class="card-kicker">Human teammate walkthrough · TS2560</div>
+          <h3>Human teammate walkthrough record — Omkar (Tester, did not build the view)</h3>
+        </div>
+        <div class="sensitive-badges">
+          <span class="sensitive-badge">HUMAN WALKTHROUGH COMPLETE</span>
+          <span class="sensitive-badge alt">4/4 CONFIRMATIONS PASSED</span>
+          <span class="sensitive-badge alt">NO NEW ISSUES REPORTED</span>
+        </div>
+      </div>
+      <p><strong>Reviewer:</strong> Omkar · Tester · Did not build or modify the dashboard view. <strong>Completed:</strong> 2026-12-20 (Time not recorded; date recorded as 2026-12-20.)</p>
+      <ul><li><strong>Found D1 Website Sessions and D2 Email Open Rate</strong> — Yes (PASS)</li><li><strong>Understood the sources and Automatic / Manual refresh types</strong> — Yes (PASS)</li><li><strong>Understood the D2 manual update and Reload screen</strong> — Yes (PASS)</li><li><strong>Could use navigation, mobile layout, charts, and safety section</strong> — Yes (PASS)</li></ul>
+      <p class="human-quote"><strong>Human reviewer comment:</strong> “its good actually pretty much” — no new confusing labels, display problems, or unresolved gaps listed. Other comments: None provided.</p>
+      <p><strong>Outcome:</strong> Human teammate completed the dashboard walkthrough; all four grouped confirmations passed and no new confusing labels, display problems, or unresolved gaps were reported.</p>
+    </div>
       <p class="sensitive-confirmation"><strong>Done when:</strong> A teammate has followed the dashboard flow and recorded any confusing labels, display problems or unresolved gaps.</p>
-      <p class="sensitive-summary"><strong>Reviewer:</strong> Independent non-builder teammate reviewer (fresh-context walkthrough). Did not build or modify the dashboard view; followed the rendered screen and API black-box as a first-time teammate. Local dashboard server in labelled fallback mode, system Chrome via Playwright at 1440x900 desktop and 390x844 mobile viewports, plus rendered HTML and /api/dashboard.</p>
-      <p class="sensitive-summary">Recorded 10 findings (5 confusing labels, 3 display problems, 2 unresolved gaps); after fixes, 10/10 walkthrough tasks pass and 4 unresolved gaps remain listed below.</p>
+      <p class="sensitive-summary"><strong>Initial issue-finding walkthrough (historical AI reviewer):</strong> Independent non-builder teammate reviewer (fresh-context walkthrough). Did not build or modify the dashboard view; followed the rendered screen and API black-box as a first-time teammate. Local dashboard server in labelled fallback mode, system Chrome via Playwright at 1440x900 desktop and 390x844 mobile viewports, plus rendered HTML and /api/dashboard.</p>
+      <p class="sensitive-summary">Recorded 10 findings (5 confusing labels, 3 display problems, 2 unresolved gaps); after fixes, 10/10 walkthrough tasks pass. 4 gaps were recorded in the initial walkthrough; 3 remain open and 1 (UG-04) is addressed by the human walkthrough above.</p>
       <div class="two-col sensitive-cols">
         <div>
           <h3>Teammate flow after fixes (10/10 pass)</h3>
@@ -785,7 +809,7 @@
         </div>
         <div>
           <h3>Unresolved gaps recorded (4)</h3>
-          <ul><li><strong>UG-01 · No direct CSV upload control inside the dashboard</strong> (MITIGATED_ON_SCREEN) — D2 manual data is still uploaded through the Task 3 manual import console/API, not from this screen. The D2 panel now says so clearly; an integrated upload control remains out of scope for Task 4.</li><li><strong>UG-02 · Live GA4 and Flodesk access remains unavailable</strong> (OPEN_PENDING_CWS) — No live GA4 authorization or Flodesk connection is configured or claimed. The screen shows the labelled SYNTHETIC DATASET. and SIMULATED data with LIVE GA4: PENDING AUTHORIZATION and LIVE FLODESK: NOT CONNECTED.</li><li><strong>UG-03 · Official monthly Email Open Rate aggregation pending CWS</strong> (OPEN_PENDING_CWS) — The demonstration weighted headline is a measured aggregate pending CWS confirmation of the official monthly method (Assumption A-04); the simple-average alternative is disclosed on screen.</li><li><strong>UG-04 · Follow-up human teammate re-test recommended</strong> (RECOMMENDED_FOLLOW_UP) — This walkthrough used an independent non-builder AI teammate reviewer in a fresh context with headless Chrome; a short human CWS or project-staff re-test is recommended before formal sign-off.</li></ul>
+          <ul><li><strong>UG-01 · No direct CSV upload control inside the dashboard</strong> (MITIGATED_ON_SCREEN) — D2 manual data is still uploaded through the Task 3 manual import console/API, not from this screen. The D2 panel now says so clearly; an integrated upload control remains out of scope for Task 4.</li><li><strong>UG-02 · Live GA4 and Flodesk access remains unavailable</strong> (OPEN_PENDING_CWS) — No live GA4 authorization or Flodesk connection is configured or claimed. The screen shows the labelled SYNTHETIC DATASET. and SIMULATED data with LIVE GA4: PENDING AUTHORIZATION and LIVE FLODESK: NOT CONNECTED.</li><li><strong>UG-03 · Official monthly Email Open Rate aggregation pending CWS</strong> (OPEN_PENDING_CWS) — The demonstration weighted headline is a measured aggregate pending CWS confirmation of the official monthly method (Assumption A-04); the simple-average alternative is disclosed on screen.</li><li><strong>UG-04 · Human teammate walkthrough completed (initial follow-up recommendation addressed)</strong> (ADDRESSED_BY_HUMAN_WALKTHROUGH) — The initial AI walkthrough recommended a human follow-up. Omkar (Tester, did not build the dashboard view) completed the human teammate walkthrough on 2026-12-20 (time not recorded): all four grouped confirmations passed and no new confusing labels, display problems, or unresolved gaps were reported.</li></ul>
         </div>
       </div>
       <div class="table-scroll">

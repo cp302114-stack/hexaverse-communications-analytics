@@ -29,6 +29,24 @@ test('walkthrough summary carries TS2560 metadata, done-when, and complete flow 
   assert.equal(summary.findingsFixed, 9);
   assert.equal(summary.findingsPartiallyFixed, 1);
   assert.equal(summary.unresolvedGapCount, 4);
+  assert.equal(summary.unresolvedGapsRemaining, 3);
+  assert.equal(summary.unresolvedGapsAddressed, 1);
+  assert.equal(summary.humanWalkthroughCompleted, true);
+  assert.equal(summary.humanWalkthroughReviewer, 'Omkar (Tester)');
+  assert.equal(summary.humanWalkthroughDate, '2026-12-20');
+  assert.equal(summary.humanWalkthrough.reviewerName, 'Omkar');
+  assert.equal(summary.humanWalkthrough.role, 'Tester');
+  assert.equal(summary.humanWalkthrough.independence, 'Did not build or modify the dashboard view.');
+  assert.equal(summary.humanWalkthrough.date, '2026-12-20');
+  assert.equal(summary.humanWalkthrough.time, 'Not recorded');
+  assert.equal(summary.humanWalkthrough.confirmations.length, 4);
+  assert.equal(summary.humanWalkthrough.confirmations.every((item) => item.result === 'Yes' && item.passed === true), true);
+  assert.deepEqual(summary.humanWalkthrough.confusingLabels, []);
+  assert.deepEqual(summary.humanWalkthrough.displayProblems, []);
+  assert.deepEqual(summary.humanWalkthrough.unresolvedGaps, []);
+  assert.equal(summary.humanWalkthrough.issueComment, 'its good actually pretty much');
+  assert.equal(summary.humanWalkthrough.completed, true);
+  assert.equal(summary.unresolvedGaps.find((gap) => gap.id === 'UG-04').status, 'ADDRESSED_BY_HUMAN_WALKTHROUGH');
   assert.deepEqual(summary.findingCategories, {
     confusingLabels: 5,
     displayProblems: 3,
@@ -141,6 +159,20 @@ test('rendered dashboard carries Task 4 identity, wayfinding, manual guide, A-04
   assert.ok(html.includes('WALKTHROUGH COMPLETE'));
   assert.ok(html.includes('10 ISSUES RECORDED'));
   assert.ok(html.includes('9 FIXED · 1 PARTIAL'));
+  assert.ok(html.includes('data-human-walkthrough="TS2560"'));
+  assert.ok(html.includes('HUMAN WALKTHROUGH COMPLETE'));
+  assert.ok(html.includes('4/4 CONFIRMATIONS PASSED'));
+  assert.ok(html.includes('NO NEW ISSUES REPORTED'));
+  assert.ok(html.includes('Human teammate walkthrough record — Omkar (Tester, did not build the view)'));
+  assert.ok(html.includes('Did not build or modify the dashboard view.'));
+  assert.ok(html.includes('Completed:</strong> 2026-12-20 (Time not recorded; date recorded as 2026-12-20.)'));
+  assert.ok(html.includes('<strong>Found D1 Website Sessions and D2 Email Open Rate</strong> — Yes (PASS)'));
+  assert.ok(html.includes('<strong>Understood the sources and Automatic / Manual refresh types</strong> — Yes (PASS)'));
+  assert.ok(html.includes('<strong>Understood the D2 manual update and Reload screen</strong> — Yes (PASS)'));
+  assert.ok(html.includes('<strong>Could use navigation, mobile layout, charts, and safety section</strong> — Yes (PASS)'));
+  assert.ok(html.includes('its good actually pretty much'));
+  assert.ok(html.includes('Other comments: None provided.'));
+  assert.ok(html.includes('3 remain open and 1 (UG-04) is addressed by the human walkthrough'));
   assert.ok(html.includes('TW-F-01'));
   assert.ok(html.includes('TW-F-10'));
   assert.ok(html.includes('UG-01'));
@@ -195,6 +227,15 @@ test('saved dashboard HTML and JSON include the TS2560 walkthrough record and me
   assert.equal(savedJson.walkthrough.findingsFixed, 9);
   assert.equal(savedJson.walkthrough.findingsPartiallyFixed, 1);
   assert.equal(savedJson.walkthrough.unresolvedGaps.length, 4);
+  assert.equal(savedJson.walkthrough.unresolvedGapsRemaining, 3);
+  assert.equal(savedJson.walkthrough.unresolvedGapsAddressed, 1);
+  assert.equal(savedJson.walkthrough.humanWalkthroughCompleted, true);
+  assert.equal(savedJson.walkthrough.humanWalkthrough.reviewerName, 'Omkar');
+  assert.equal(savedJson.walkthrough.humanWalkthrough.role, 'Tester');
+  assert.equal(savedJson.walkthrough.humanWalkthrough.confirmations.length, 4);
+  assert.equal(savedJson.walkthrough.humanWalkthrough.issueComment, 'its good actually pretty much');
+  assert.ok(savedHtml.includes('data-human-walkthrough="TS2560"'));
+  assert.ok(savedHtml.includes('Human teammate walkthrough record — Omkar (Tester, did not build the view)'));
   assert.equal(savedJson.deferredMeasures.length, 6);
   assert.equal(savedJson.dataSafetyRules.length, 12);
 });
@@ -239,6 +280,9 @@ test('dashboard server exposes TS2560 headers, API metadata, and a 204 favicon r
   const dashboard = await (await fetch(`${started.url}/api/dashboard`)).json();
   assert.equal(dashboard.walkthroughTaskRef, 'TS2560');
   assert.equal(dashboard.walkthrough.findingsFixed, 9);
+  assert.equal(dashboard.walkthrough.humanWalkthroughCompleted, true);
+  assert.equal(dashboard.walkthrough.humanWalkthrough.reviewerName, 'Omkar');
+  assert.equal(dashboard.walkthrough.humanWalkthrough.role, 'Tester');
   assert.equal(dashboard.deferredMeasures.length, 6);
   assert.equal(dashboard.dataSafetyRules.length, 12);
   assert.equal(dashboard.dataSafety.donorPersonalDataDisplayed, false);

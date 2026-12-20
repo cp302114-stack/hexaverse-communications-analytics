@@ -295,6 +295,34 @@ function renderWalkthroughRecord(wt) {
   const findings = Array.isArray(wt.findings) ? wt.findings : [];
   const gaps = Array.isArray(wt.unresolvedGaps) ? wt.unresolvedGaps : [];
   const flow = Array.isArray(wt.flow) ? wt.flow : [];
+  const human = wt.humanWalkthrough || {};
+  const humanConfirmations = Array.isArray(human.confirmations) ? human.confirmations : [];
+  const humanPassed = humanConfirmations.filter((item) => item.passed).length;
+  const humanBlock = human.completed
+    ? `
+    <div class="human-walkthrough" data-human-walkthrough="${escapeHtml(wt.taskRef)}">
+      <div class="sensitive-head">
+        <div>
+          <div class="card-kicker">Human teammate walkthrough · ${escapeHtml(wt.taskRef)}</div>
+          <h3>Human teammate walkthrough record — ${escapeHtml(human.reviewerName)} (${escapeHtml(human.role)}, did not build the view)</h3>
+        </div>
+        <div class="sensitive-badges">
+          <span class="sensitive-badge">HUMAN WALKTHROUGH COMPLETE</span>
+          <span class="sensitive-badge alt">${humanPassed}/${humanConfirmations.length} CONFIRMATIONS PASSED</span>
+          <span class="sensitive-badge alt">NO NEW ISSUES REPORTED</span>
+        </div>
+      </div>
+      <p><strong>Reviewer:</strong> ${escapeHtml(human.reviewerName)} · ${escapeHtml(human.role)} · ${escapeHtml(human.independence)} <strong>Completed:</strong> ${escapeHtml(human.date)} (${escapeHtml(human.timeNote)})</p>
+      <ul>${humanConfirmations
+        .map(
+          (item) =>
+            `<li><strong>${escapeHtml(item.check)}</strong> — ${escapeHtml(item.result)} (${item.passed ? 'PASS' : 'REVIEW'})</li>`,
+        )
+        .join('')}</ul>
+      <p class="human-quote"><strong>Human reviewer comment:</strong> “${escapeHtml(human.issueComment)}” — no new confusing labels, display problems, or unresolved gaps listed. Other comments: ${escapeHtml(human.otherComments)}</p>
+      <p><strong>Outcome:</strong> ${escapeHtml(human.summary)}</p>
+    </div>`
+    : '';
   const findingRows = findings
     .map(
       (item) => `
@@ -311,8 +339,8 @@ function renderWalkthroughRecord(wt) {
     <div class="sensitive-check walkthrough-record" data-task-ref="${escapeHtml(wt.taskRef)}" aria-label="${escapeHtml(wt.doneWhen)}">
       <div class="sensitive-head">
         <div>
-          <div class="card-kicker">Teammate walkthrough · ${escapeHtml(wt.taskRef)}</div>
-          <h3>Teammate walkthrough record — issues found and fixes applied</h3>
+          <div class="card-kicker">Initial issue-finding walkthrough · ${escapeHtml(wt.taskRef)}</div>
+          <h3>Initial teammate walkthrough record (AI reviewer) — issues found and fixes applied</h3>
         </div>
         <div class="sensitive-badges">
           <span class="sensitive-badge">WALKTHROUGH COMPLETE</span>
@@ -320,9 +348,10 @@ function renderWalkthroughRecord(wt) {
           <span class="sensitive-badge alt">${wt.findingsFixed} FIXED · ${wt.findingsPartiallyFixed} PARTIAL</span>
         </div>
       </div>
+      ${humanBlock}
       <p class="sensitive-confirmation"><strong>Done when:</strong> ${escapeHtml(wt.doneWhen)}</p>
-      <p class="sensitive-summary"><strong>Reviewer:</strong> ${escapeHtml(wt.reviewer.roleLabel)}. ${escapeHtml(wt.reviewer.independence)} ${escapeHtml(wt.reviewer.environment)}</p>
-      <p class="sensitive-summary">Recorded ${wt.findingsRecorded} findings (${wt.findingCategories.confusingLabels} confusing labels, ${wt.findingCategories.displayProblems} display problems, ${wt.findingCategories.unresolvedGaps} unresolved gaps); after fixes, ${wt.flowStepsPassedAfterFixes}/${wt.flowStepsTotal} walkthrough tasks pass and ${wt.unresolvedGapCount} unresolved gaps remain listed below.</p>
+      <p class="sensitive-summary"><strong>Initial issue-finding walkthrough (historical AI reviewer):</strong> ${escapeHtml(wt.reviewer.roleLabel)}. ${escapeHtml(wt.reviewer.independence)} ${escapeHtml(wt.reviewer.environment)}</p>
+      <p class="sensitive-summary">Recorded ${wt.findingsRecorded} findings (${wt.findingCategories.confusingLabels} confusing labels, ${wt.findingCategories.displayProblems} display problems, ${wt.findingCategories.unresolvedGaps} unresolved gaps); after fixes, ${wt.flowStepsPassedAfterFixes}/${wt.flowStepsTotal} walkthrough tasks pass. ${wt.unresolvedGapCount} gaps were recorded in the initial walkthrough; ${wt.unresolvedGapsRemaining} remain open and ${wt.unresolvedGapsAddressed} (UG-04) is addressed by the human walkthrough above.</p>
       <div class="two-col sensitive-cols">
         <div>
           <h3>Teammate flow after fixes (${wt.flowStepsPassedAfterFixes}/${wt.flowStepsTotal} pass)</h3>
@@ -667,6 +696,12 @@ function buildDashboardHtml(data) {
   .safety-card .safety-enforcement{color:var(--muted);font-size:11.5px;margin:0}
   .safety-enforcement span{font-weight:700;color:var(--green-2)}
   .sensitive-check{margin-top:16px;border:1px solid #b9d3c0;border-left:5px solid var(--green);border-radius:12px;padding:16px 18px;background:#f6fbf7}
+  .human-walkthrough{margin-top:14px;border:1px solid #9fc2aa;border-left:5px solid var(--green);border-radius:12px;padding:14px 16px;background:#eef7f0}
+  .human-walkthrough h3{margin:2px 0 6px;font-size:16px}
+  .human-walkthrough p{margin:0 0 6px;font-size:12.5px;color:#26382d}
+  .human-walkthrough ul{margin:6px 0 8px;padding-left:20px}
+  .human-walkthrough li{font-size:12.5px;color:#26382d;margin-bottom:4px}
+  .human-walkthrough .human-quote{background:#fff;border:1px solid #cfe0d4;border-radius:8px;padding:8px 10px;margin:6px 0 8px}
   .sensitive-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
   .sensitive-head h3{margin:2px 0 0}
   .sensitive-badges{display:flex;gap:7px;flex-wrap:wrap}
@@ -995,8 +1030,8 @@ function buildDashboardHtml(data) {
     <div class="card-head">
       <div>
         <div class="card-kicker">Subtask 5 · Test the dashboard with a teammate · ${escapeHtml(wt.taskRef)}</div>
-        <h2>Teammate walkthrough — confusing labels, display problems, and unresolved gaps</h2>
-        <p class="section-intro">A teammate who did not build this view followed the dashboard flow, recorded issues, and re-tested the fixes. The findings below are shown so the review record stays visible beside the screen it describes.</p>
+        <h2>Teammate walkthrough — human teammate record and initial issue findings</h2>
+        <p class="section-intro">A human teammate who did not build this view completed the dashboard walkthrough on 2026-12-20. The earlier issue-finding walkthrough, the fixes applied, and the remaining gaps stay visible below beside the screen they describe.</p>
       </div>
     </div>
     ${renderWalkthroughRecord(wt)}
