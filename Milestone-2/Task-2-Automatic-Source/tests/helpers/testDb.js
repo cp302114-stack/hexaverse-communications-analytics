@@ -56,19 +56,26 @@ async function startTestDatabase() {
 
   await pool.query(SCHEMA_SQL);
 
+  let postgresRunning = true;
+
+  async function stopPostgres() {
+    if (!postgresRunning) {
+      return;
+    }
+    postgresRunning = false;
+    await postgres.stop().catch(() => {});
+  }
+
   return {
     pool,
     connectionString: `postgresql://postgres:${password}@127.0.0.1:${port}/asip_test`,
+    stopPostgres,
     async stop() {
+      await stopPostgres();
       try {
         await pool.end();
       } catch {
         // Ignore cleanup errors so the temporary cluster is still removed.
-      }
-      try {
-        await postgres.stop();
-      } catch {
-        // Ignore cleanup errors.
       }
       fs.rmSync(databaseDir, { recursive: true, force: true });
     },

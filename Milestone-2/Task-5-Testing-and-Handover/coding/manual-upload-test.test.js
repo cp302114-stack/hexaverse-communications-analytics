@@ -40,6 +40,7 @@ test('sensitive-data scanner does not flag manual labels, column names, or statu
 
 test('rejection message builder formats file and row error entries with fix hints', () => {
   const body = {
+    importBatchId: 'MIMP-0003',
     error: {
       code: 'VALIDATION_FAILED',
       message: 'The manual upload failed validation. No records were imported.',

@@ -2,18 +2,22 @@
   "name": "cws-asip-m2-task5-testing-and-handover",
   "version": "1.0.0",
   "private": true,
-  "description": "Milestone 2 Task 5 Testing and Handover for the CWS Communications Analytics Dashboard: Subtask 1 automated refresh route test (Task 2 API, synthetic GA4-style sample data) and Subtask 2 manual upload route test (Task 3 route, SIMULATED Flodesk Email Open Rate sample), with recorded steps, expected and actual results, validation failures, access limits, sensitive-data-free transcripts, and console screenshots.",
+  "description": "Milestone 2 Task 5 Testing and Handover for the CWS Communications Analytics Dashboard: Subtask 1 automated refresh route test (Task 2 API, synthetic GA4-style sample data), Subtask 2 manual upload route test (Task 3 route, SIMULATED Flodesk Email Open Rate sample), and Subtask 3 workflow issue review with prototype-scope fixes and an issue log, with recorded steps, expected and actual results, validation failures, access limits, sensitive-data-free transcripts, and console screenshots.",
   "scripts": {
-    "test": "node --test refresh-route-test.test.js manual-upload-test.test.js",
+    "test": "node --test refresh-route-test.test.js manual-upload-test.test.js workflow-issues.test.js",
     "test:refresh": "node --test refresh-route-test.test.js",
     "test:manual-upload": "node --test manual-upload-test.test.js",
-    "evidence": "node run-refresh-route-evidence.js && node run-manual-upload-evidence.js",
+    "test:workflow-issues": "node --test workflow-issues.test.js",
+    "evidence": "node run-refresh-route-evidence.js && node run-manual-upload-evidence.js && node run-workflow-issues-evidence.js",
     "evidence:refresh": "node run-refresh-route-evidence.js",
     "evidence:manual-upload": "node run-manual-upload-evidence.js",
-    "screenshots": "node capture-refresh-route-screenshots.js && node capture-manual-upload-screenshots.js",
+    "evidence:issues": "node run-workflow-issues-evidence.js",
+    "screenshots": "node capture-refresh-route-screenshots.js && node capture-manual-upload-screenshots.js && node capture-workflow-issue-screenshots.js",
     "screenshots:refresh": "node capture-refresh-route-screenshots.js",
     "screenshots:manual-upload": "node capture-manual-upload-screenshots.js",
-    "verify": "node run-refresh-route-evidence.js && node run-manual-upload-evidence.js && node --test refresh-route-test.test.js manual-upload-test.test.js && node capture-refresh-route-screenshots.js && node capture-manual-upload-screenshots.js"
+    "screenshots:issues": "node capture-workflow-issue-screenshots.js",
+    "verify:issues": "node run-workflow-issues-evidence.js && node --test workflow-issues.test.js && node capture-workflow-issue-screenshots.js",
+    "verify": "node run-refresh-route-evidence.js && node run-manual-upload-evidence.js && node run-workflow-issues-evidence.js && node --test refresh-route-test.test.js manual-upload-test.test.js workflow-issues.test.js && node capture-refresh-route-screenshots.js && node capture-manual-upload-screenshots.js && node capture-workflow-issue-screenshots.js"
   },
   "engines": {
     "node": ">=20"

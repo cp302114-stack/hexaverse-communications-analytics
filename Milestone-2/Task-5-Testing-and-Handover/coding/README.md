@@ -2,12 +2,13 @@
 
 Milestone 2, Task 5 (`TS2561`): **Test the workflow and write handover instructions** — rubric **Testing and handover (20)**.
 This folder holds the test harnesses, captured evidence transcripts, screenshot capture scripts, and the report builder for
-two subtasks:
+three subtasks:
 
 | Subtask | Title | Route tested | Data used | Report |
 | ------- | ----- | ------------ | --------- | ------ |
 | Subtask 1 (`TS2562`) | Test the automated refresh route | Task 2 `POST /api/refresh/website-sessions` | Bundled synthetic GA4-style dataset (`SYNTHETIC DATASET.`), live GA4 `PENDING_AUTHORIZATION` | `../docs/Hexaverse_Milestone_2_Task_5_Subtask_1.md` / `.docx` |
 | Subtask 2 (`TS2563`) | Test the manual upload route | Task 3 `POST /api/manual-imports/flodesk-email-open-rate` | Bundled **SIMULATED** Flodesk Email Open Rate sample plus altered copies, live Flodesk `NOT_CONNECTED` | `../docs/Hexaverse_Milestone_2_Task_5_Subtask_2.md` / `.docx` |
+| Subtask 3 (`TS2564`) | Record and address workflow issues | Review of both route tests; fixes verified against Task 2 and Task 3 | Same sample/simulated data; no live access claimed | `../docs/Hexaverse_Milestone_2_Task_5_Subtask_3.md` / `.docx` and the short issue log `../docs/Hexaverse_Milestone_2_Task_5_Subtask_3_Issue_Log.md` / `.docx` |
 
 ## Quick start
 
@@ -16,19 +17,24 @@ cd M2/TASK_5/Task-5-Testing-and-Handover/coding
 
 npm run evidence:refresh        # 12-step refresh route test -> refresh-route-test-evidence.txt
 npm run evidence:manual-upload  # 15-step manual upload route test -> manual-upload-test-evidence.txt
-npm test                        # both suites: 6 refresh tests + 7 manual upload tests = 13 tests
+npm run evidence:issues         # 14-step workflow issue verification -> workflow-issues-evidence.txt
+npm test                        # all suites: 6 refresh + 7 manual upload + 8 workflow issue = 21 tests
 npm run screenshots:refresh     # 6 Chrome screenshots -> ../docs/screenshots/
 npm run screenshots:manual-upload # 7 Chrome screenshots -> ../docs/screenshots/subtask-2/
-npm run evidence                # both evidence transcripts
-npm run screenshots             # both screenshot sets
-npm run verify                  # evidence, then tests, then screenshots for both subtasks
+npm run screenshots:issues      # 3 Chrome screenshots -> ../docs/screenshots/subtask-3/
+npm run evidence                # all three evidence transcripts
+npm run screenshots             # all three screenshot sets
+npm run verify:issues           # Subtask 3 only: evidence, tests, screenshots
+npm run verify                  # all subtasks: evidence, tests, screenshots
 ```
 
 To rebuild a Word report from the Markdown (needs Python with `python-docx`):
 
 ```bash
-python build-docx.py     # Subtask 1 -> ../docs/Hexaverse_Milestone_2_Task_5_Subtask_1.docx
-python build-docx.py 2   # Subtask 2 -> ../docs/Hexaverse_Milestone_2_Task_5_Subtask_2.docx
+python build-docx.py          # Subtask 1 -> ../docs/Hexaverse_Milestone_2_Task_5_Subtask_1.docx
+python build-docx.py 2        # Subtask 2 -> ../docs/Hexaverse_Milestone_2_Task_5_Subtask_2.docx
+python build-docx.py 3        # Subtask 3 -> ../docs/Hexaverse_Milestone_2_Task_5_Subtask_3.docx
+python build-docx.py 3-log    # Subtask 3 short issue log -> ../docs/Hexaverse_Milestone_2_Task_5_Subtask_3_Issue_Log.docx
 ```
 
 ## Prerequisites
@@ -104,6 +110,26 @@ The changed-column fixture in `fixtures/` is this subtask's own; the other alter
 printed in the transcript or screenshots — the transcript asserts the upload response contains no email-address value, and
 `capture-manual-upload-screenshots.js` refuses to save a screenshot if that value appears on the page.
 
+## Subtask 3 — Record and address workflow issues (`TS2564`)
+
+`workflow-issues-test.js` reviews the two route-test records, then verifies the fixes and the unresolved items against the
+real code in two phases:
+
+| Phase | Steps | What is verified |
+| ----- | ----- | ---------------- |
+| A — Task 3 manual upload | W-01 to W-09 | Baseline valid upload still works; changed/missing/unexpected/personal-data rejections keep `reportingPeriod` "2026-11" and the allowed `dataLabel` (only read from `reporting_month` / `data_label`; no personal value echoed); HTTP 413 has a `PAYLOAD_TOO_LARGE` detail with a 102400-byte Fix hint and no batch; a 120 KiB body is a 422 `FILE_TOO_LARGE` recorded as a FAILED batch (two-limit boundary); records/history/dashboard stay at 5 rows and 39.82% MATCH; console HTML uses the fixed "Not available" fallback and the importBatchId hint branch |
+| B — Task 2 automatic refresh | W-10 to W-14 | Fixed Task 2 test helper starts PostgreSQL, refreshes 30 rows, returns `404 NOT_FOUND` for an unknown route and `500 REFRESH_FAILED` with rollback message and FAILED audit run when the table is temporarily renamed; `stopPostgres()` while the pool stays open yields health 503 degraded/down and refresh 503 `DATABASE_UNAVAILABLE` (no pool-closed error); `stop()` then resolves cleanly |
+
+The run writes an issue log section (I-01 to I-10 with impact, status, action/safe next step, evidence), a secret and
+personal-data scan of the complete record, and 16 checks (WI-EV-01 to WI-EV-16). Issue statuses: **Fixed 3** (I-01, I-02,
+I-03), **Safe workaround 1** (I-04), **Open 6** (I-05 to I-10). The same issue log is delivered as the short standalone
+`../docs/Hexaverse_Milestone_2_Task_5_Subtask_3_Issue_Log.md`.
+
+Subtask 3 also fixes the Task 5 Subtask 2 rejection-message helper `describeRejection()` so it selects the history hint
+from whether an import batch exists (a 413 has no `importBatchId`, so it says the attempt was not recorded). The Subtask 1
+and Subtask 2 evidence transcripts, screenshots and reports are left as point-in-time records captured before the Subtask 3
+fixes; Subtask 3 re-verifies the fixed state in `workflow-issues-evidence.txt` and `docs/screenshots/subtask-3/`.
+
 ## Files
 
 | File | Purpose |
@@ -122,8 +148,14 @@ printed in the transcript or screenshots — the transcript asserts the upload r
 | `capture-manual-upload-screenshots.js` | Drives the Task 3 console and dashboard in Chrome; writes `../docs/screenshots/subtask-2/01–07`, its `README.md`, and `manual-upload-screenshot-log.json` |
 | `manual-upload-test-evidence.txt` | Subtask 2 captured transcript (1993 lines, 21/21 checks, 15/15 steps) |
 | `manual-upload-screenshot-log.json` | Capture log for the seven Subtask 2 screenshots |
-| `build-docx.py` | Builds the Word report for a subtask: `python build-docx.py` (Subtask 1) or `python build-docx.py 2` (Subtask 2) |
-| `package.json` | Scripts: `test`, `test:refresh`, `test:manual-upload`, `evidence`, `evidence:refresh`, `evidence:manual-upload`, `screenshots`, `screenshots:refresh`, `screenshots:manual-upload`, `verify` |
+| `build-docx.py` | Builds Word from Markdown: `python build-docx.py` (Subtask 1), `python build-docx.py 2` (Subtask 2), `python build-docx.py 3` (Subtask 3), `python build-docx.py 3-log` (Subtask 3 issue log) |
+| `workflow-issues-test.js` | Subtask 3: the 14-step review/fix-verification harness and issue log `ISSUE_LOG` (exports `runWorkflowIssuesTest`, `ISSUE_LOG`, `countStatuses`, etc.) |
+| `run-workflow-issues-evidence.js` | Runs the workflow issues harness and writes `workflow-issues-evidence.txt`; exits non-zero on failure |
+| `workflow-issues.test.js` | Eight automated tests: issue log completeness, validator metadata, personal-data handling, 413 source checks, Task 2 helper source order, rejection hint helper, live harness run, evidence-file scan |
+| `capture-workflow-issue-screenshots.js` | Drives the Task 3 console in Chrome; writes `../docs/screenshots/subtask-3/01–03`, its `README.md`, and `workflow-issue-screenshot-log.json` |
+| `workflow-issues-evidence.txt` | Subtask 3 captured transcript (14/14 steps, 16/16 checks, issue log I-01 to I-10, 0 sensitive matches) |
+| `workflow-issue-screenshot-log.json` | Capture log for the three Subtask 3 screenshots |
+| `package.json` | Scripts: `test`, `test:refresh`, `test:manual-upload`, `test:workflow-issues`, `evidence*`, `screenshots*`, `verify:issues`, `verify` |
 
 ## How to check the record without running anything
 
@@ -148,6 +180,18 @@ printed in the transcript or screenshots — the transcript asserts the upload r
 3. Open `../docs/screenshots/subtask-2/01–07` for the real Chrome captures of the Task 3 console and dashboard
    (see `../docs/screenshots/subtask-2/README.md` for what each image shows).
 
+**Subtask 3 — workflow issue review**
+
+1. Open `../docs/Hexaverse_Milestone_2_Task_5_Subtask_3_Issue_Log.md` (or `.docx`): the short issue log table lists all 10
+   issues with area, issue, impact, status (Fixed / Safe workaround / Open), action or safe next step, and evidence.
+2. Open `../docs/Hexaverse_Milestone_2_Task_5_Subtask_3.md` (or `.docx`): Sections 4–8 explain the review, each fix's
+   before/after, unresolved issues with impact and safe next step, and what still needs testing.
+3. Open `workflow-issues-evidence.txt`: W-01 to W-14 show `Request`, `Expected result`, `Actual result`; the `--- Issue log ---`
+   section repeats I-01 to I-10; the footer shows `Result: 16/16 checks passed.`, `Steps passed: 14/14.` and
+   `Matches found: 0` for the secret/personal-data scan.
+4. Open `../docs/screenshots/subtask-3/01–03` for the real Chrome captures of the fixed rejected-upload panels
+   (see `../docs/screenshots/subtask-3/README.md` for what each image shows).
+
 ## Notes
 
 - The API URLs in the transcripts (`http://127.0.0.1:<port>`) and the test stores are ephemeral and differ on every run;
@@ -158,3 +202,9 @@ printed in the transcript or screenshots — the transcript asserts the upload r
 - `findTask2Dir()` looks for `../../../TASK_2/Task-2-Automatic-Source` first (workspace layout) and then
   `../../Task-2-Automatic-Source` (repository layout, where Task folders are siblings). `findTask3Dir()` follows the same
   pattern for `TASK_3/Task-3-Manual-Import/coding` and `Task-3-Manual-Import/coding`.
+- Subtask 3 changes live in the sibling Task 2 and Task 3 folders, not in this folder: Task 2
+  `tests/helpers/testDb.js`; Task 3 `coding/validate-flodesk-email-open-rate.js`, `coding/manual-upload-server.js`, and
+  `coding/public/index.html`. Run `npm run verify:issues` from here to re-check them.
+- Subtask 1 and Subtask 2 `*.txt` transcripts and screenshots are point-in-time records from before the Subtask 3 fixes;
+  re-running `npm run verify` or `npm run evidence`/`screenshots` refreshes them with the fixed behaviour, so update the
+  quoted excerpts in those reports if you do.

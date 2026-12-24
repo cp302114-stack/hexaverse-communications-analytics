@@ -950,7 +950,7 @@
           ['Source', [payload.sourceSystem || 'Flodesk', payload.sourceLabel].filter(Boolean).join(' · ')],
           ['Metric', payload.metric || 'Email Open Rate'],
           ['Reporting period', payload.reportingPeriod || 'Not available'],
-          ['Data label', payload.dataLabel || 'Unknown'],
+          ['Data label', payload.dataLabel || 'Not available'],
           ['Import batch', payload.importBatchId || '—'],
           ['Imported at', formatTime(payload.importedAt)],
           ['File', payload.fileName || '—'],
@@ -1069,8 +1069,10 @@
           showResult(payload);
           if (payload.status === 'SUCCESS') {
             setHint('Manual upload accepted. Rows are labelled MANUAL and updated by reporting period + campaign ID.', false);
-          } else {
+          } else if (payload.importBatchId) {
             setHint('Manual upload rejected. No rows were imported; the attempt is recorded in history.', true);
+          } else {
+            setHint('Manual upload rejected. No rows were imported; the request was rejected before the import checks and was not recorded in history.', true);
           }
           await refreshData();
         } catch (error) {

@@ -127,6 +127,43 @@ function isPiiColumn(name) {
   return PII_COLUMN_PATTERNS.some((pattern) => pattern.test(normalized));
 }
 
+// Header-level failures return before the row loop, so read only the reporting
+// month and data label columns to keep the file's true metadata on the response.
+function deriveHeaderFailureMetadata(header, dataRows) {
+  const index = Object.fromEntries(header.map((name, i) => [name, i]));
+  const hasMonth = Object.prototype.hasOwnProperty.call(index, 'reporting_month');
+  const hasLabel = Object.prototype.hasOwnProperty.call(index, 'data_label');
+  const reportingMonths = new Set();
+  const labels = new Set();
+
+  if (!hasMonth && !hasLabel) {
+    return { labels, reportingMonth: null };
+  }
+
+  for (const row of dataRows) {
+    if (row.length !== header.length || row.every((cell) => cell.trim() === '')) {
+      continue;
+    }
+    if (hasMonth) {
+      const month = parseMonth(String(row[index.reporting_month] ?? '').trim());
+      if (month) {
+        reportingMonths.add(month);
+      }
+    }
+    if (hasLabel) {
+      const label = String(row[index.data_label] ?? '').trim();
+      if (ALLOWED_DATA_LABELS.has(label)) {
+        labels.add(label);
+      }
+    }
+  }
+
+  return {
+    labels,
+    reportingMonth: reportingMonths.size === 1 ? [...reportingMonths][0] : null,
+  };
+}
+
 function parseCsv(text) {
   let input = text;
   if (input.charCodeAt(0) === 0xfeff) {
@@ -375,7 +412,14 @@ function validateContent(content, options = {}) {
     extraColumns.length > 0 ||
     duplicateHeaders.length > 0
   ) {
-    return finish({ totalRows: rows.length - 1, columns: header, piiColumns });
+    const headerMeta = deriveHeaderFailureMetadata(header, rows.slice(1));
+    return finish({
+      totalRows: rows.length - 1,
+      columns: header,
+      piiColumns,
+      reportingMonth: headerMeta.reportingMonth,
+      labels: headerMeta.labels,
+    });
   }
 
   const dataRows = rows.slice(1);

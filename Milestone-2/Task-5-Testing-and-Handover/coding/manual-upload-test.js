@@ -111,13 +111,20 @@ function formatDetails(details) {
     .join(' | ');
 }
 
+function rejectHint(body) {
+  if (body && body.importBatchId) {
+    return 'Manual upload rejected. No rows were imported; the attempt is recorded in history.';
+  }
+  return 'Manual upload rejected. No rows were imported; the request was rejected before the import checks and was not recorded in history.';
+}
+
 function describeRejection(body) {
   const error = (body && body.error) || {};
   const details = Array.isArray(error.details) ? error.details : [];
   if (!details.length) {
     return `Manual upload rejected — "${error.message}" (no error list shown; no rows imported; the attempt is not added to history).`;
   }
-  return `Manual upload rejected — "${error.message}"; error list: ${formatDetails(details)}; hint "Manual upload rejected. No rows were imported; the attempt is recorded in history."`;
+  return `Manual upload rejected — "${error.message}"; error list: ${formatDetails(details)}; hint "${rejectHint(body)}"`;
 }
 
 function describeAcceptance(body) {

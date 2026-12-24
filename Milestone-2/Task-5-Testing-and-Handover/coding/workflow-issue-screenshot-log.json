@@ -1,0 +1,74 @@
+{
+  "task": "Milestone 2 Task 5 Subtask 3 (TS2564) — workflow issue fix verification screenshots",
+  "routeOrigin": "http://127.0.0.1:61763",
+  "browser": "Chrome via Playwright channel \"chrome\" (headless)",
+  "viewport": {
+    "width": 1440,
+    "height": 1024
+  },
+  "dataMode": "SIMULATED Flodesk Email Open Rate sample only; liveConnectionStatus NOT_CONNECTED",
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+    "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)",
+    "Failed to load resource: the server responded with a status of 413 (Payload Too Large)"
+  ],
+  "consoleErrorsNote": "The entries logged by the browser are the three deliberate rejected uploads (changed column, missing column, oversized 413); no script errors occurred.",
+  "unexpectedConsoleMessages": [],
+  "screenshots": [
+    {
+      "file": "docs/screenshots/subtask-3/01-changed-column-rejected-metadata.png",
+      "title": "Changed column (reported_open_rate_pct renamed to open_rate_pct): rejected panel now shows Reporting period 2026-11 and Data label SIMULATED, with UNEXPECTED_COLUMN and MISSING_COLUMN Fix hints; 5 stored rows unchanged",
+      "pageUrl": "http://127.0.0.1:61763/",
+      "resultTitle": "Manual upload rejected",
+      "resultSubtitle": "The manual upload failed validation. No records were imported.",
+      "errorList": "UNEXPECTED_COLUMN — File: Column \"open_rate_pct\" is not part of the defined import template.Fix: Remove column \"open_rate_pct\" or rename it to one of the required columns: campaign_id, campaign_name, send_date, reporting_month, emails_delivered, unique_opens, reported_open_rate_pct, data_label.MISSING_COLUMN — File: Missing required column(s): reported_open_rate_pct.Fix: Add the missing required column(s) to the header row: reported_open_rate_pct.",
+      "formHint": "Manual upload rejected. No rows were imported; the attempt is recorded in history.",
+      "resultMeta": "Import modeMANUALRoute labelMANUAL IMPORTSourceFlodesk · Flodesk campaign performance CSV (manual upload)MetricEmail Open RateReporting period2026-11Data labelSIMULATEDImport batchMIMP-0002Imported at12/24/2026, 8:43:21 PMFilechanged-column-open-rate.csvLive connectionNot connected",
+      "showsReportingPeriod": true,
+      "showsDataLabelSimulated": true,
+      "showsDataLabelNotAvailable": false,
+      "showsDataLabelUnknown": false,
+      "recordsCount": "5 records",
+      "historyRows": 2,
+      "pngBytes": 562065,
+      "capturedAt": "2026-12-24T15:13:21.303Z"
+    },
+    {
+      "file": "docs/screenshots/subtask-3/02-missing-column-rejected-metadata.png",
+      "title": "Missing column (data_label removed): rejected panel shows Reporting period 2026-11 and Data label \"Not available\" (no \"Unknown\"), with MISSING_COLUMN and a Fix hint; stored rows unchanged",
+      "pageUrl": "http://127.0.0.1:61763/",
+      "resultTitle": "Manual upload rejected",
+      "resultSubtitle": "The manual upload failed validation. No records were imported.",
+      "errorList": "MISSING_COLUMN — File: Missing required column(s): data_label.Fix: Add the missing required column(s) to the header row: data_label.",
+      "formHint": "Manual upload rejected. No rows were imported; the attempt is recorded in history.",
+      "resultMeta": "Import modeMANUALRoute labelMANUAL IMPORTSourceFlodesk · Flodesk campaign performance CSV (manual upload)MetricEmail Open RateReporting period2026-11Data labelNot availableImport batchMIMP-0003Imported at12/24/2026, 8:43:21 PMFilealtered-missing-column.csvLive connectionNot connected",
+      "showsReportingPeriod": true,
+      "showsDataLabelSimulated": false,
+      "showsDataLabelNotAvailable": true,
+      "showsDataLabelUnknown": false,
+      "recordsCount": "5 records",
+      "historyRows": 3,
+      "pngBytes": 559260,
+      "capturedAt": "2026-12-24T15:13:21.534Z"
+    },
+    {
+      "file": "docs/screenshots/subtask-3/03-oversized-413-fix-hint.png",
+      "title": "Oversized upload (300 KiB): HTTP 413 rejected panel now lists PAYLOAD_TOO_LARGE with a 102400-byte Fix hint; hint states the request was rejected before the import checks and not recorded in history; history stays at 3 rows",
+      "pageUrl": "http://127.0.0.1:61763/",
+      "resultTitle": "Manual upload rejected",
+      "resultSubtitle": "The upload body exceeds the 262144-byte request limit.",
+      "errorList": "PAYLOAD_TOO_LARGE — File: The upload body exceeds the 262144-byte request limit.Fix: Reduce the file to 102400 bytes (100 KB) or fewer, then upload again.",
+      "formHint": "Manual upload rejected. No rows were imported; the request was rejected before the import checks and was not recorded in history.",
+      "resultMeta": "Import modeMANUALRoute labelMANUAL IMPORTSourceFlodesk · Flodesk campaign performance CSV (manual upload)MetricEmail Open RateReporting periodNot availableData labelNot availableImport batch—Imported at—File—Live connectionNot connected",
+      "showsReportingPeriod": false,
+      "showsDataLabelSimulated": false,
+      "showsDataLabelNotAvailable": true,
+      "showsDataLabelUnknown": false,
+      "recordsCount": "5 records",
+      "historyRows": 3,
+      "pngBytes": 558858,
+      "capturedAt": "2026-12-24T15:13:22.394Z"
+    }
+  ],
+  "capturedAt": "2026-12-24T15:13:22.397Z"
+}

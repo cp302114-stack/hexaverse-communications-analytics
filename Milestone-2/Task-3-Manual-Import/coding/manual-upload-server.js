@@ -4,7 +4,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
-const { validateContent } = require('./validate-flodesk-email-open-rate');
+const { validateContent, MAX_FILE_BYTES } = require('./validate-flodesk-email-open-rate');
 const {
   LABELS,
   DISCLAIMERS,
@@ -29,12 +29,27 @@ const INDEX_PATH = path.join(__dirname, 'public', 'index.html');
 const DASHBOARD_HTML_PATH = path.join(__dirname, 'public', 'dashboard.html');
 
 class HttpError extends Error {
-  constructor(status, code, message) {
+  constructor(status, code, message, details) {
     super(message);
     this.name = 'HttpError';
     this.status = status;
     this.code = code;
+    if (details) {
+      this.details = details;
+    }
   }
+}
+
+function payloadTooLargeError() {
+  const message = `The upload body exceeds the ${MAX_UPLOAD_BYTES}-byte request limit.`;
+  return new HttpError(413, 'PAYLOAD_TOO_LARGE', message, [
+    {
+      scope: 'file',
+      code: 'PAYLOAD_TOO_LARGE',
+      message,
+      fix: `Reduce the file to ${MAX_FILE_BYTES} bytes (100 KB) or fewer, then upload again.`,
+    },
+  ]);
 }
 
 function routeMeta() {
@@ -117,13 +132,7 @@ function readBody(req, maxBytes) {
       total += chunk.length;
       if (total > maxBytes) {
         settled = true;
-        reject(
-          new HttpError(
-            413,
-            'PAYLOAD_TOO_LARGE',
-            `The upload body exceeds the ${maxBytes}-byte request limit.`,
-          ),
-        );
+        reject(payloadTooLargeError());
         req.resume();
         return;
       }
@@ -201,11 +210,7 @@ async function parseUploadRequest(req) {
   const declaredLength = Number(req.headers['content-length'] || 0);
   if (Number.isFinite(declaredLength) && declaredLength > MAX_UPLOAD_BYTES) {
     req.resume();
-    throw new HttpError(
-      413,
-      'PAYLOAD_TOO_LARGE',
-      `The upload body exceeds the ${MAX_UPLOAD_BYTES}-byte request limit.`,
-    );
+    throw payloadTooLargeError();
   }
 
   const body = await readBody(req, MAX_UPLOAD_BYTES);
@@ -602,6 +607,7 @@ function createRequestHandler(options = {}) {
           error: {
             code: error.code,
             message: error.message,
+            ...(error.details ? { details: error.details } : {}),
           },
         });
         return;

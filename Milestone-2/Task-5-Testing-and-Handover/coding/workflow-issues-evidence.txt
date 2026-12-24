@@ -1,0 +1,1543 @@
+Milestone 2 — Task 5 — Subtask 3 (TS2564) — Record and address workflow issues
+==============================================================================
+Task reference: TS2564
+Parent task: TS2561
+Subtask: Record and address workflow issues
+Parent task: Test the workflow and write handover instructions
+Rubric: Testing and handover
+Done when: The issue log lists each issue found, its impact, and whether it was fixed, has a safe workaround, or remains open.
+Started: 2026-12-24T15:12:13.666Z
+
+Purpose: review both route tests (Subtask 1 automated refresh route, Subtask 2 manual upload route),
+verify the prototype-scope fixes applied after that review against the real Task 2 and Task 3 code,
+and record each issue with its impact and one status: Fixed, Safe workaround, or Open.
+
+Scope rules:
+- This record never claims an untested route works; open items state their impact and a safe next step.
+- Live GA4 is PENDING_AUTHORIZATION and live Flodesk is NOT_CONNECTED; only bundled sample/simulated data is used.
+- No credential, secret, or personal data value is recorded; the personal-data fixture value is never printed.
+
+======================================================================
+PHASE A — Task 3 manual upload route (issues I-02, I-03, I-04)
+======================================================================
+
+--- W-01 — Baseline valid upload of the SIMULATED sample (manual route still works after the fixes) ---
+Request:         POST /api/manual-imports/flodesk-email-open-rate · multipart file "flodesk-email-open-rate-2026-11-SIMULATED.csv"
+Expected result: HTTP 200; status "SUCCESS"; batch MIMP-0001; 5 received, 5 inserted, 0 updated, 5 stored; labels MANUAL / MANUAL_UPLOAD / SIMULATED / NOT_CONNECTED; reporting period 2026-11
+Actual result:   HTTP 200; status "SUCCESS"; batch MIMP-0001; received 5, inserted 5, updated 0, totalStoredRecords 5; reportingPeriod "2026-11"; dataLabel "SIMULATED"; liveConnectionStatus "NOT_CONNECTED"; stored records 5
+Response/evidence:
+{
+  "status": "SUCCESS",
+  "manual": true,
+  "importMode": "MANUAL",
+  "routeType": "MANUAL_UPLOAD",
+  "importRouteLabel": "MANUAL IMPORT",
+  "sourceSystem": "Flodesk",
+  "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+  "metric": "Email Open Rate",
+  "liveConnectionStatus": "NOT_CONNECTED",
+  "reportingPeriod": "2026-11",
+  "dataLabel": "SIMULATED",
+  "simulated": true,
+  "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data.",
+  "importBatchId": "MIMP-0001",
+  "importedAt": "2026-12-24T15:12:13.818Z",
+  "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+  "summary": {
+    "received": 5,
+    "inserted": 5,
+    "updated": 0,
+    "rejected": 0,
+    "totalStoredRecords": 5
+  },
+  "manualImportNotice": "Uploaded through the manual upload route. Every imported row is labelled MANUAL and carries its source and reporting period.",
+  "rows": [
+    {
+      "campaign_id": "SIM-2026-11-01",
+      "campaign_name": "[SIMULATED] November Supporter Newsletter",
+      "send_date": "2026-11-04",
+      "reporting_month": "2026-11",
+      "reportingPeriod": "2026-11",
+      "emails_delivered": 4200,
+      "unique_opens": 1680,
+      "reported_open_rate_pct": 40,
+      "data_label": "SIMULATED",
+      "dataLabel": "SIMULATED",
+      "simulated": true,
+      "manual": true,
+      "sourceSystem": "Flodesk",
+      "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+      "metric": "Email Open Rate",
+      "importMode": "MANUAL",
+      "routeType": "MANUAL_UPLOAD",
+      "importRouteLabel": "MANUAL IMPORT",
+      "importBatchId": "MIMP-0001",
+      "importedAt": "2026-12-24T15:12:13.818Z",
+      "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+      "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+    },
+    {
+      "campaign_id": "SIM-2026-11-02",
+      "campaign_name": "[SIMULATED] Wild Seve Field Update",
+      "send_date": "2026-11-11",
+      "reporting_month": "2026-11",
+      "reportingPeriod": "2026-11",
+      "emails_delivered": 3900,
+      "unique_opens": 1404,
+      "reported_open_rate_pct": 36,
+      "data_label": "SIMULATED",
+      "dataLabel": "SIMULATED",
+      "simulated": true,
+      "manual": true,
+      "sourceSystem": "Flodesk",
+      "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+      "metric": "Email Open Rate",
+      "importMode": "MANUAL",
+      "routeType": "MANUAL_UPLOAD",
+      "importRouteLabel": "MANUAL IMPORT",
+      "importBatchId": "MIMP-0001",
+      "importedAt": "2026-12-24T15:12:13.818Z",
+      "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+      "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+    },
+    {
+      "campaign_id": "SIM-2026-11-03",
+      "campaign_name": "[SIMULATED] Year-End Appeal Preview",
+      "send_date": "2026-11-18",
+      "reporting_month": "2026-11",
+      "reportingPeriod": "2026-11",
+      "emails_delivered": 4500,
+      "unique_opens": 1935,
+      "reported_open_rate_pct": 43,
+      "data_label": "SIMULATED",
+      "dataLabel": "SIMULATED",
+      "simulated": true,
+      "manual": true,
+      "sourceSystem": "Flodesk",
+      "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+      "metric": "Email Open Rate",
+      "importMode": "MANUAL",
+      "routeType": "MANUAL_UPLOAD",
+      "importRouteLabel": "MANUAL IMPORT",
+      "importBatchId": "MIMP-0001",
+      "importedAt": "2026-12-24T15:12:13.818Z",
+      "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+      "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+    },
+    {
+      "campaign_id": "SIM-2026-11-04",
+      "campaign_name": "[SIMULATED] Giving Tuesday Reminder",
+      "send_date": "2026-11-24",
+      "reporting_month": "2026-11",
+      "reportingPeriod": "2026-11",
+      "emails_delivered": 5100,
+      "unique_opens": 2244,
+      "reported_open_rate_pct": 44,
+      "data_label": "SIMULATED",
+      "dataLabel": "SIMULATED",
+      "simulated": true,
+      "manual": true,
+      "sourceSystem": "Flodesk",
+      "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+      "metric": "Email Open Rate",
+      "importMode": "MANUAL",
+      "routeType": "MANUAL_UPLOAD",
+      "importRouteLabel": "MANUAL IMPORT",
+      "importBatchId": "MIMP-0001",
+      "importedAt": "2026-12-24T15:12:13.818Z",
+      "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+      "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+    },
+    {
+      "campaign_id": "SIM-2026-11-05",
+      "campaign_name": "[SIMULATED] November Volunteer Callout",
+      "send_date": "2026-11-28",
+      "reporting_month": "2026-11",
+      "reportingPeriod": "2026-11",
+      "emails_delivered": 2750,
+      "unique_opens": 880,
+      "reported_open_rate_pct": 32,
+      "data_label": "SIMULATED",
+      "dataLabel": "SIMULATED",
+      "simulated": true,
+      "manual": true,
+      "sourceSystem": "Flodesk",
+      "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+      "metric": "Email Open Rate",
+      "importMode": "MANUAL",
+      "routeType": "MANUAL_UPLOAD",
+      "importRouteLabel": "MANUAL IMPORT",
+      "importBatchId": "MIMP-0001",
+      "importedAt": "2026-12-24T15:12:13.818Z",
+      "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+      "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+    }
+  ],
+  "batch": {
+    "batchId": "MIMP-0001",
+    "status": "SUCCESS",
+    "manual": true,
+    "importMode": "MANUAL",
+    "routeType": "MANUAL_UPLOAD",
+    "importRouteLabel": "MANUAL IMPORT",
+    "sourceSystem": "Flodesk",
+    "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+    "metric": "Email Open Rate",
+    "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+    "reportingPeriod": "2026-11",
+    "dataLabel": "SIMULATED",
+    "simulated": true,
+    "received": 5,
+    "inserted": 5,
+    "updated": 0,
+    "rejected": 0,
+    "totalStoredRecords": 5,
+    "importedAt": "2026-12-24T15:12:13.818Z",
+    "liveConnectionStatus": "NOT_CONNECTED",
+    "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+  }
+}
+Step result:     PASS
+
+--- W-02 — Changed column (fixed I-02) — rejection now keeps reporting period and data label ---
+Request:         POST /api/manual-imports/flodesk-email-open-rate · multipart file "changed-column-open-rate.csv" (reported_open_rate_pct renamed to open_rate_pct)
+Expected result: HTTP 422 VALIDATION_FAILED; details UNEXPECTED_COLUMN and MISSING_COLUMN each with a Fix hint; response and FAILED batch MIMP-0002 both report reportingPeriod "2026-11" and dataLabel "SIMULATED"; 0 rows accepted, 5 rejected, 5 stored
+Actual result:   HTTP 422; error.code "VALIDATION_FAILED"; details UNEXPECTED_COLUMN (fix: Remove column "open_rate_pct" or rename it to one of the required columns: campaign_id, campaign_name, send_date, reporting_month, emails_delivered, unique_opens, reported_open_rate_pct, data_label.) | MISSING_COLUMN (fix: Add the missing required column(s) to the header row: reported_open_rate_pct.); reportingPeriod "2026-11"; dataLabel "SIMULATED"; simulated true; batch MIMP-0002 status "FAILED" reportingPeriod "2026-11" dataLabel "SIMULATED"; stored records 5
+Response/evidence:
+{
+  "status": "FAILED",
+  "manual": true,
+  "importMode": "MANUAL",
+  "routeType": "MANUAL_UPLOAD",
+  "importRouteLabel": "MANUAL IMPORT",
+  "sourceSystem": "Flodesk",
+  "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+  "metric": "Email Open Rate",
+  "liveConnectionStatus": "NOT_CONNECTED",
+  "reportingPeriod": "2026-11",
+  "dataLabel": "SIMULATED",
+  "simulated": true,
+  "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data.",
+  "importBatchId": "MIMP-0002",
+  "importedAt": "2026-12-24T15:12:13.827Z",
+  "fileName": "changed-column-open-rate.csv",
+  "summary": {
+    "received": 5,
+    "inserted": 0,
+    "updated": 0,
+    "rejected": 5,
+    "totalStoredRecords": 5
+  },
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "The manual upload failed validation. No records were imported.",
+    "details": [
+      {
+        "scope": "file",
+        "code": "UNEXPECTED_COLUMN",
+        "message": "Column \"open_rate_pct\" is not part of the defined import template.",
+        "fix": "Remove column \"open_rate_pct\" or rename it to one of the required columns: campaign_id, campaign_name, send_date, reporting_month, emails_delivered, unique_opens, reported_open_rate_pct, data_label."
+      },
+      {
+        "scope": "file",
+        "code": "MISSING_COLUMN",
+        "message": "Missing required column(s): reported_open_rate_pct.",
+        "fix": "Add the missing required column(s) to the header row: reported_open_rate_pct."
+      }
+    ]
+  },
+  "validation": {
+    "totalRows": 5,
+    "rowsAccepted": 0,
+    "rowsRejected": 5,
+    "privacy": {
+      "personalDataColumnsFound": [],
+      "personalDataValueMatches": 0
+    }
+  },
+  "batch": {
+    "batchId": "MIMP-0002",
+    "status": "FAILED",
+    "manual": true,
+    "importMode": "MANUAL",
+    "routeType": "MANUAL_UPLOAD",
+    "importRouteLabel": "MANUAL IMPORT",
+    "sourceSystem": "Flodesk",
+    "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+    "metric": "Email Open Rate",
+    "fileName": "changed-column-open-rate.csv",
+    "reportingPeriod": "2026-11",
+    "dataLabel": "SIMULATED",
+    "simulated": true,
+    "received": 5,
+    "inserted": 0,
+    "updated": 0,
+    "rejected": 5,
+    "totalStoredRecords": 5,
+    "errorCode": "VALIDATION_FAILED",
+    "errorCount": 2,
+    "errors": [
+      {
+        "scope": "file",
+        "code": "UNEXPECTED_COLUMN",
+        "message": "Column \"open_rate_pct\" is not part of the defined import template.",
+        "fix": "Remove column \"open_rate_pct\" or rename it to one of the required columns: campaign_id, campaign_name, send_date, reporting_month, emails_delivered, unique_opens, reported_open_rate_pct, data_label."
+      },
+      {
+        "scope": "file",
+        "code": "MISSING_COLUMN",
+        "message": "Missing required column(s): reported_open_rate_pct.",
+        "fix": "Add the missing required column(s) to the header row: reported_open_rate_pct."
+      }
+    ],
+    "importedAt": "2026-12-24T15:12:13.827Z",
+    "liveConnectionStatus": "NOT_CONNECTED",
+    "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+  }
+}
+Step result:     PASS
+
+--- W-03 — Missing column (fixed I-02) — reporting period still shown, data label stays empty when the file cannot state it ---
+Request:         POST /api/manual-imports/flodesk-email-open-rate · multipart file "altered-missing-column.csv" (data_label column removed from the header)
+Expected result: HTTP 422 VALIDATION_FAILED; one MISSING_COLUMN detail naming data_label with a Fix hint; response and FAILED batch MIMP-0003 report reportingPeriod "2026-11"; dataLabel is null because the file has no data_label column; stored rows still 5
+Actual result:   HTTP 422; error.code "VALIDATION_FAILED"; detail MISSING_COLUMN (message: Missing required column(s): data_label.; fix: Add the missing required column(s) to the header row: data_label.); reportingPeriod "2026-11"; dataLabel null; batch MIMP-0003 status "FAILED" reportingPeriod "2026-11" dataLabel null; stored records 5
+Response/evidence:
+{
+  "status": "FAILED",
+  "manual": true,
+  "importMode": "MANUAL",
+  "routeType": "MANUAL_UPLOAD",
+  "importRouteLabel": "MANUAL IMPORT",
+  "sourceSystem": "Flodesk",
+  "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+  "metric": "Email Open Rate",
+  "liveConnectionStatus": "NOT_CONNECTED",
+  "reportingPeriod": "2026-11",
+  "dataLabel": null,
+  "simulated": null,
+  "disclaimer": "MANUAL IMPORT ROUTE. Files are uploaded by hand to this local route. No live Flodesk API connection or CWS approval is claimed.",
+  "importBatchId": "MIMP-0003",
+  "importedAt": "2026-12-24T15:12:13.832Z",
+  "fileName": "altered-missing-column.csv",
+  "summary": {
+    "received": 5,
+    "inserted": 0,
+    "updated": 0,
+    "rejected": 5,
+    "totalStoredRecords": 5
+  },
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "The manual upload failed validation. No records were imported.",
+    "details": [
+      {
+        "scope": "file",
+        "code": "MISSING_COLUMN",
+        "message": "Missing required column(s): data_label.",
+        "fix": "Add the missing required column(s) to the header row: data_label."
+      }
+    ]
+  },
+  "validation": {
+    "totalRows": 5,
+    "rowsAccepted": 0,
+    "rowsRejected": 5,
+    "privacy": {
+      "personalDataColumnsFound": [],
+      "personalDataValueMatches": 0
+    }
+  },
+  "batch": {
+    "batchId": "MIMP-0003",
+    "status": "FAILED",
+    "manual": true,
+    "importMode": "MANUAL",
+    "routeType": "MANUAL_UPLOAD",
+    "importRouteLabel": "MANUAL IMPORT",
+    "sourceSystem": "Flodesk",
+    "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+    "metric": "Email Open Rate",
+    "fileName": "altered-missing-column.csv",
+    "reportingPeriod": "2026-11",
+    "dataLabel": null,
+    "simulated": null,
+    "received": 5,
+    "inserted": 0,
+    "updated": 0,
+    "rejected": 5,
+    "totalStoredRecords": 5,
+    "errorCode": "VALIDATION_FAILED",
+    "errorCount": 1,
+    "errors": [
+      {
+        "scope": "file",
+        "code": "MISSING_COLUMN",
+        "message": "Missing required column(s): data_label.",
+        "fix": "Add the missing required column(s) to the header row: data_label."
+      }
+    ],
+    "importedAt": "2026-12-24T15:12:13.832Z",
+    "liveConnectionStatus": "NOT_CONNECTED",
+    "disclaimer": "MANUAL IMPORT ROUTE. Files are uploaded by hand to this local route. No live Flodesk API connection or CWS approval is claimed."
+  }
+}
+Step result:     PASS
+
+--- W-04 — Unexpected column (fixed I-02) — rejection keeps reporting period and data label ---
+Request:         POST /api/manual-imports/flodesk-email-open-rate · multipart file "altered-unexpected-column.csv" (extra column internal_note added)
+Expected result: HTTP 422 VALIDATION_FAILED; one UNEXPECTED_COLUMN detail naming internal_note with a Fix hint; response and FAILED batch MIMP-0004 report reportingPeriod "2026-11" and dataLabel "SIMULATED"; stored rows still 5
+Actual result:   HTTP 422; error.code "VALIDATION_FAILED"; detail UNEXPECTED_COLUMN (message: Column "internal_note" is not part of the defined import template.; fix: Remove column "internal_note" or rename it to one of the required columns: campaign_id, campaign_name, send_date, reporting_month, emails_delivered, unique_opens, reported_open_rate_pct, data_label.); reportingPeriod "2026-11"; dataLabel "SIMULATED"; simulated true; batch MIMP-0004 status "FAILED" reportingPeriod "2026-11" dataLabel "SIMULATED"; stored records 5
+Response/evidence:
+{
+  "status": "FAILED",
+  "manual": true,
+  "importMode": "MANUAL",
+  "routeType": "MANUAL_UPLOAD",
+  "importRouteLabel": "MANUAL IMPORT",
+  "sourceSystem": "Flodesk",
+  "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+  "metric": "Email Open Rate",
+  "liveConnectionStatus": "NOT_CONNECTED",
+  "reportingPeriod": "2026-11",
+  "dataLabel": "SIMULATED",
+  "simulated": true,
+  "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data.",
+  "importBatchId": "MIMP-0004",
+  "importedAt": "2026-12-24T15:12:13.835Z",
+  "fileName": "altered-unexpected-column.csv",
+  "summary": {
+    "received": 5,
+    "inserted": 0,
+    "updated": 0,
+    "rejected": 5,
+    "totalStoredRecords": 5
+  },
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "The manual upload failed validation. No records were imported.",
+    "details": [
+      {
+        "scope": "file",
+        "code": "UNEXPECTED_COLUMN",
+        "message": "Column \"internal_note\" is not part of the defined import template.",
+        "fix": "Remove column \"internal_note\" or rename it to one of the required columns: campaign_id, campaign_name, send_date, reporting_month, emails_delivered, unique_opens, reported_open_rate_pct, data_label."
+      }
+    ]
+  },
+  "validation": {
+    "totalRows": 5,
+    "rowsAccepted": 0,
+    "rowsRejected": 5,
+    "privacy": {
+      "personalDataColumnsFound": [],
+      "personalDataValueMatches": 0
+    }
+  },
+  "batch": {
+    "batchId": "MIMP-0004",
+    "status": "FAILED",
+    "manual": true,
+    "importMode": "MANUAL",
+    "routeType": "MANUAL_UPLOAD",
+    "importRouteLabel": "MANUAL IMPORT",
+    "sourceSystem": "Flodesk",
+    "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+    "metric": "Email Open Rate",
+    "fileName": "altered-unexpected-column.csv",
+    "reportingPeriod": "2026-11",
+    "dataLabel": "SIMULATED",
+    "simulated": true,
+    "received": 5,
+    "inserted": 0,
+    "updated": 0,
+    "rejected": 5,
+    "totalStoredRecords": 5,
+    "errorCode": "VALIDATION_FAILED",
+    "errorCount": 1,
+    "errors": [
+      {
+        "scope": "file",
+        "code": "UNEXPECTED_COLUMN",
+        "message": "Column \"internal_note\" is not part of the defined import template.",
+        "fix": "Remove column \"internal_note\" or rename it to one of the required columns: campaign_id, campaign_name, send_date, reporting_month, emails_delivered, unique_opens, reported_open_rate_pct, data_label."
+      }
+    ],
+    "importedAt": "2026-12-24T15:12:13.835Z",
+    "liveConnectionStatus": "NOT_CONNECTED",
+    "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+  }
+}
+Step result:     PASS
+
+--- W-05 — Personal-data column rejected with no value echoed (privacy check plus fixed I-02 metadata) ---
+Request:         POST /api/manual-imports/flodesk-email-open-rate · multipart file "altered-personal-data-column.csv" (adds a subscriber_email column; the fixture value is never printed)
+Expected result: HTTP 422 VALIDATION_FAILED; PERSONAL_DATA_COLUMN detail naming subscriber_email with a Fix hint; privacy {personalDataColumnsFound: ["subscriber_email"], personalDataValueMatches: 0}; the fixture value does not appear anywhere in the response; reportingPeriod "2026-11", dataLabel "SIMULATED"; FAILED batch MIMP-0005; stored rows still 5
+Actual result:   HTTP 422; error.code "VALIDATION_FAILED"; detail codes PERSONAL_DATA_COLUMN; privacy personalDataColumnsFound [subscriber_email], personalDataValueMatches 0; fixture value present in response: false; reportingPeriod "2026-11"; dataLabel "SIMULATED"; batch MIMP-0005 status "FAILED"; stored records 5
+Response/evidence:
+{
+  "status": "FAILED",
+  "manual": true,
+  "importMode": "MANUAL",
+  "routeType": "MANUAL_UPLOAD",
+  "importRouteLabel": "MANUAL IMPORT",
+  "sourceSystem": "Flodesk",
+  "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+  "metric": "Email Open Rate",
+  "liveConnectionStatus": "NOT_CONNECTED",
+  "reportingPeriod": "2026-11",
+  "dataLabel": "SIMULATED",
+  "simulated": true,
+  "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data.",
+  "importBatchId": "MIMP-0005",
+  "importedAt": "2026-12-24T15:12:13.838Z",
+  "fileName": "altered-personal-data-column.csv",
+  "summary": {
+    "received": 5,
+    "inserted": 0,
+    "updated": 0,
+    "rejected": 5,
+    "totalStoredRecords": 5
+  },
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "The manual upload failed validation. No records were imported.",
+    "details": [
+      {
+        "scope": "file",
+        "code": "PERSONAL_DATA_COLUMN",
+        "message": "Column \"subscriber_email\" looks like personal data and is not allowed.",
+        "fix": "Remove column \"subscriber_email\" and keep only the campaign-level aggregate columns from the import template."
+      }
+    ]
+  },
+  "validation": {
+    "totalRows": 5,
+    "rowsAccepted": 0,
+    "rowsRejected": 5,
+    "privacy": {
+      "personalDataColumnsFound": [
+        "subscriber_email"
+      ],
+      "personalDataValueMatches": 0
+    }
+  },
+  "batch": {
+    "batchId": "MIMP-0005",
+    "status": "FAILED",
+    "manual": true,
+    "importMode": "MANUAL",
+    "routeType": "MANUAL_UPLOAD",
+    "importRouteLabel": "MANUAL IMPORT",
+    "sourceSystem": "Flodesk",
+    "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+    "metric": "Email Open Rate",
+    "fileName": "altered-personal-data-column.csv",
+    "reportingPeriod": "2026-11",
+    "dataLabel": "SIMULATED",
+    "simulated": true,
+    "received": 5,
+    "inserted": 0,
+    "updated": 0,
+    "rejected": 5,
+    "totalStoredRecords": 5,
+    "errorCode": "VALIDATION_FAILED",
+    "errorCount": 1,
+    "errors": [
+      {
+        "scope": "file",
+        "code": "PERSONAL_DATA_COLUMN",
+        "message": "Column \"subscriber_email\" looks like personal data and is not allowed.",
+        "fix": "Remove column \"subscriber_email\" and keep only the campaign-level aggregate columns from the import template."
+      }
+    ],
+    "importedAt": "2026-12-24T15:12:13.838Z",
+    "liveConnectionStatus": "NOT_CONNECTED",
+    "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+  }
+}
+Step result:     PASS
+
+--- W-06 — Oversized request 413 (fixed I-03) — carries Fix hint and adds no history row ---
+Request:         POST /api/manual-imports/flodesk-email-open-rate · Content-Type text/csv, X-Filename oversized-300kb.csv, body 300 KiB of padding
+Expected result: HTTP 413 PAYLOAD_TOO_LARGE; error.message names the 262144-byte request limit; error.details has one file entry with code PAYLOAD_TOO_LARGE and fix "Reduce the file to 102400 bytes (100 KB) or fewer, then upload again."; no importBatchId; history stays at 5 batches and stored rows stay 5
+Actual result:   HTTP 413; error.code "PAYLOAD_TOO_LARGE"; error.message "The upload body exceeds the 262144-byte request limit."; details file/PAYLOAD_TOO_LARGE fix: Reduce the file to 102400 bytes (100 KB) or fewer, then upload again.; importBatchId present false; batches before 5, after 5; stored records 5
+Response/evidence:
+{
+  "status": "FAILED",
+  "manual": true,
+  "importMode": "MANUAL",
+  "routeType": "MANUAL_UPLOAD",
+  "importRouteLabel": "MANUAL IMPORT",
+  "sourceSystem": "Flodesk",
+  "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+  "metric": "Email Open Rate",
+  "liveConnectionStatus": "NOT_CONNECTED",
+  "disclaimer": "MANUAL IMPORT ROUTE. Files are uploaded by hand to this local route. No live Flodesk API connection or CWS approval is claimed.",
+  "error": {
+    "code": "PAYLOAD_TOO_LARGE",
+    "message": "The upload body exceeds the 262144-byte request limit.",
+    "details": [
+      {
+        "scope": "file",
+        "code": "PAYLOAD_TOO_LARGE",
+        "message": "The upload body exceeds the 262144-byte request limit.",
+        "fix": "Reduce the file to 102400 bytes (100 KB) or fewer, then upload again."
+      }
+    ]
+  }
+}
+Step result:     PASS
+
+--- W-07 — Size between the two limits (I-04 safe workaround evidence) — 120 KiB body is a 422 FILE_TOO_LARGE validation failure ---
+Request:         POST /api/manual-imports/flodesk-email-open-rate · Content-Type text/csv, X-Filename between-limits-120kb.csv, body 120 KiB of padding (under the 262144-byte request limit, over the 102400-byte content limit)
+Expected result: HTTP 422 VALIDATION_FAILED; one FILE_TOO_LARGE detail with fix "Reduce the file to 102400 bytes (100 KB) or fewer, then upload again."; FAILED batch MIMP-0006 recorded; history count 6; stored rows stay 5
+Actual result:   HTTP 422; error.code "VALIDATION_FAILED"; detail FILE_TOO_LARGE (message: "File exceeds the 102400-byte limit."; fix: "Reduce the file to 102400 bytes (100 KB) or fewer, then upload again."); batch MIMP-0006 status "FAILED" errorCode "VALIDATION_FAILED"; history count 6; stored records 5
+Response/evidence:
+{
+  "status": "FAILED",
+  "manual": true,
+  "importMode": "MANUAL",
+  "routeType": "MANUAL_UPLOAD",
+  "importRouteLabel": "MANUAL IMPORT",
+  "sourceSystem": "Flodesk",
+  "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+  "metric": "Email Open Rate",
+  "liveConnectionStatus": "NOT_CONNECTED",
+  "reportingPeriod": null,
+  "dataLabel": null,
+  "simulated": null,
+  "disclaimer": "MANUAL IMPORT ROUTE. Files are uploaded by hand to this local route. No live Flodesk API connection or CWS approval is claimed.",
+  "importBatchId": "MIMP-0006",
+  "importedAt": "2026-12-24T15:12:13.849Z",
+  "fileName": "between-limits-120kb.csv",
+  "summary": {
+    "received": 0,
+    "inserted": 0,
+    "updated": 0,
+    "rejected": 0,
+    "totalStoredRecords": 5
+  },
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "The manual upload failed validation. No records were imported.",
+    "details": [
+      {
+        "scope": "file",
+        "code": "FILE_TOO_LARGE",
+        "message": "File exceeds the 102400-byte limit.",
+        "fix": "Reduce the file to 102400 bytes (100 KB) or fewer, then upload again."
+      }
+    ]
+  },
+  "validation": {
+    "totalRows": 0,
+    "rowsAccepted": 0,
+    "rowsRejected": 0,
+    "privacy": {
+      "personalDataColumnsFound": [],
+      "personalDataValueMatches": 0
+    }
+  },
+  "batch": {
+    "batchId": "MIMP-0006",
+    "status": "FAILED",
+    "manual": true,
+    "importMode": "MANUAL",
+    "routeType": "MANUAL_UPLOAD",
+    "importRouteLabel": "MANUAL IMPORT",
+    "sourceSystem": "Flodesk",
+    "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+    "metric": "Email Open Rate",
+    "fileName": "between-limits-120kb.csv",
+    "reportingPeriod": null,
+    "dataLabel": null,
+    "simulated": null,
+    "received": 0,
+    "inserted": 0,
+    "updated": 0,
+    "rejected": 0,
+    "totalStoredRecords": 5,
+    "errorCode": "VALIDATION_FAILED",
+    "errorCount": 1,
+    "errors": [
+      {
+        "scope": "file",
+        "code": "FILE_TOO_LARGE",
+        "message": "File exceeds the 102400-byte limit.",
+        "fix": "Reduce the file to 102400 bytes (100 KB) or fewer, then upload again."
+      }
+    ],
+    "importedAt": "2026-12-24T15:12:13.849Z",
+    "liveConnectionStatus": "NOT_CONNECTED",
+    "disclaimer": "MANUAL IMPORT ROUTE. Files are uploaded by hand to this local route. No live Flodesk API connection or CWS approval is claimed."
+  }
+}
+Step result:     PASS
+
+--- W-08 — Stored rows, history, and dashboard stay correct after the fixes ---
+Request:         GET /api/manual-imports/flodesk-email-open-rate/records?reportingPeriod=2026-11, GET /api/manual-imports?limit=20, GET /api/dashboard/email-open-rate?reportingPeriod=2026-11
+Expected result: Records: HTTP 200, count 5, all MANUAL / SIMULATED / 2026-11 / batch MIMP-0001; history: HTTP 200, count 6 — 1 SUCCESS (MIMP-0001) and 5 FAILED batches that wrote 0 rows; dashboard: Email Open Rate 39.82% MATCH, MANUALLY_REFRESHED, autoRefreshEnabled false, NOT_CONNECTED, lastManualImportBatchId MIMP-0001
+Actual result:   Records HTTP 200, count 5, rows 5; history HTTP 200, count 6 (1 SUCCESS: MIMP-0001; 5 FAILED: MIMP-0006, MIMP-0005, MIMP-0004, MIMP-0003, MIMP-0002); dashboard HTTP 200, displayValue "39.82%" vs expected "39.82%", result "MATCH", refreshStatus "MANUALLY_REFRESHED", autoRefreshEnabled false, liveConnectionStatus "NOT_CONNECTED", lastManualImportBatchId "MIMP-0001"; stored records 5
+Response/evidence:
+{
+  "records": {
+    "status": "OK",
+    "manual": true,
+    "importMode": "MANUAL",
+    "routeType": "MANUAL_UPLOAD",
+    "importRouteLabel": "MANUAL IMPORT",
+    "sourceSystem": "Flodesk",
+    "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+    "metric": "Email Open Rate",
+    "liveConnectionStatus": "NOT_CONNECTED",
+    "reportingPeriod": "2026-11",
+    "count": 5,
+    "records": [
+      {
+        "campaign_id": "SIM-2026-11-01",
+        "campaign_name": "[SIMULATED] November Supporter Newsletter",
+        "send_date": "2026-11-04",
+        "reporting_month": "2026-11",
+        "reportingPeriod": "2026-11",
+        "emails_delivered": 4200,
+        "unique_opens": 1680,
+        "reported_open_rate_pct": 40,
+        "data_label": "SIMULATED",
+        "dataLabel": "SIMULATED",
+        "simulated": true,
+        "manual": true,
+        "sourceSystem": "Flodesk",
+        "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+        "metric": "Email Open Rate",
+        "importMode": "MANUAL",
+        "routeType": "MANUAL_UPLOAD",
+        "importRouteLabel": "MANUAL IMPORT",
+        "importBatchId": "MIMP-0001",
+        "importedAt": "2026-12-24T15:12:13.818Z",
+        "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+        "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+      },
+      {
+        "campaign_id": "SIM-2026-11-02",
+        "campaign_name": "[SIMULATED] Wild Seve Field Update",
+        "send_date": "2026-11-11",
+        "reporting_month": "2026-11",
+        "reportingPeriod": "2026-11",
+        "emails_delivered": 3900,
+        "unique_opens": 1404,
+        "reported_open_rate_pct": 36,
+        "data_label": "SIMULATED",
+        "dataLabel": "SIMULATED",
+        "simulated": true,
+        "manual": true,
+        "sourceSystem": "Flodesk",
+        "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+        "metric": "Email Open Rate",
+        "importMode": "MANUAL",
+        "routeType": "MANUAL_UPLOAD",
+        "importRouteLabel": "MANUAL IMPORT",
+        "importBatchId": "MIMP-0001",
+        "importedAt": "2026-12-24T15:12:13.818Z",
+        "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+        "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+      },
+      {
+        "campaign_id": "SIM-2026-11-03",
+        "campaign_name": "[SIMULATED] Year-End Appeal Preview",
+        "send_date": "2026-11-18",
+        "reporting_month": "2026-11",
+        "reportingPeriod": "2026-11",
+        "emails_delivered": 4500,
+        "unique_opens": 1935,
+        "reported_open_rate_pct": 43,
+        "data_label": "SIMULATED",
+        "dataLabel": "SIMULATED",
+        "simulated": true,
+        "manual": true,
+        "sourceSystem": "Flodesk",
+        "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+        "metric": "Email Open Rate",
+        "importMode": "MANUAL",
+        "routeType": "MANUAL_UPLOAD",
+        "importRouteLabel": "MANUAL IMPORT",
+        "importBatchId": "MIMP-0001",
+        "importedAt": "2026-12-24T15:12:13.818Z",
+        "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+        "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+      },
+      {
+        "campaign_id": "SIM-2026-11-04",
+        "campaign_name": "[SIMULATED] Giving Tuesday Reminder",
+        "send_date": "2026-11-24",
+        "reporting_month": "2026-11",
+        "reportingPeriod": "2026-11",
+        "emails_delivered": 5100,
+        "unique_opens": 2244,
+        "reported_open_rate_pct": 44,
+        "data_label": "SIMULATED",
+        "dataLabel": "SIMULATED",
+        "simulated": true,
+        "manual": true,
+        "sourceSystem": "Flodesk",
+        "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+        "metric": "Email Open Rate",
+        "importMode": "MANUAL",
+        "routeType": "MANUAL_UPLOAD",
+        "importRouteLabel": "MANUAL IMPORT",
+        "importBatchId": "MIMP-0001",
+        "importedAt": "2026-12-24T15:12:13.818Z",
+        "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+        "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+      },
+      {
+        "campaign_id": "SIM-2026-11-05",
+        "campaign_name": "[SIMULATED] November Volunteer Callout",
+        "send_date": "2026-11-28",
+        "reporting_month": "2026-11",
+        "reportingPeriod": "2026-11",
+        "emails_delivered": 2750,
+        "unique_opens": 880,
+        "reported_open_rate_pct": 32,
+        "data_label": "SIMULATED",
+        "dataLabel": "SIMULATED",
+        "simulated": true,
+        "manual": true,
+        "sourceSystem": "Flodesk",
+        "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+        "metric": "Email Open Rate",
+        "importMode": "MANUAL",
+        "routeType": "MANUAL_UPLOAD",
+        "importRouteLabel": "MANUAL IMPORT",
+        "importBatchId": "MIMP-0001",
+        "importedAt": "2026-12-24T15:12:13.818Z",
+        "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+        "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+      }
+    ],
+    "latestImport": {
+      "batchId": "MIMP-0001",
+      "status": "SUCCESS",
+      "manual": true,
+      "importMode": "MANUAL",
+      "routeType": "MANUAL_UPLOAD",
+      "importRouteLabel": "MANUAL IMPORT",
+      "sourceSystem": "Flodesk",
+      "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+      "metric": "Email Open Rate",
+      "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+      "reportingPeriod": "2026-11",
+      "dataLabel": "SIMULATED",
+      "simulated": true,
+      "received": 5,
+      "inserted": 5,
+      "updated": 0,
+      "rejected": 0,
+      "totalStoredRecords": 5,
+      "importedAt": "2026-12-24T15:12:13.818Z",
+      "liveConnectionStatus": "NOT_CONNECTED",
+      "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+    },
+    "disclaimer": "MANUAL IMPORT ROUTE. Files are uploaded by hand to this local route. No live Flodesk API connection or CWS approval is claimed.",
+    "manualImportNotice": "Every record listed here was created through the manual upload route and is labelled MANUAL."
+  },
+  "history": {
+    "status": "OK",
+    "manual": true,
+    "importMode": "MANUAL",
+    "routeType": "MANUAL_UPLOAD",
+    "importRouteLabel": "MANUAL IMPORT",
+    "sourceSystem": "Flodesk",
+    "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+    "metric": "Email Open Rate",
+    "liveConnectionStatus": "NOT_CONNECTED",
+    "count": 6,
+    "batches": [
+      {
+        "batchId": "MIMP-0006",
+        "status": "FAILED",
+        "manual": true,
+        "importMode": "MANUAL",
+        "routeType": "MANUAL_UPLOAD",
+        "importRouteLabel": "MANUAL IMPORT",
+        "sourceSystem": "Flodesk",
+        "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+        "metric": "Email Open Rate",
+        "fileName": "between-limits-120kb.csv",
+        "reportingPeriod": null,
+        "dataLabel": null,
+        "simulated": null,
+        "received": 0,
+        "inserted": 0,
+        "updated": 0,
+        "rejected": 0,
+        "totalStoredRecords": 5,
+        "errorCode": "VALIDATION_FAILED",
+        "errorCount": 1,
+        "errors": [
+          {
+            "scope": "file",
+            "code": "FILE_TOO_LARGE",
+            "message": "File exceeds the 102400-byte limit.",
+            "fix": "Reduce the file to 102400 bytes (100 KB) or fewer, then upload again."
+          }
+        ],
+        "importedAt": "2026-12-24T15:12:13.849Z",
+        "liveConnectionStatus": "NOT_CONNECTED",
+        "disclaimer": "MANUAL IMPORT ROUTE. Files are uploaded by hand to this local route. No live Flodesk API connection or CWS approval is claimed."
+      },
+      {
+        "batchId": "MIMP-0005",
+        "status": "FAILED",
+        "manual": true,
+        "importMode": "MANUAL",
+        "routeType": "MANUAL_UPLOAD",
+        "importRouteLabel": "MANUAL IMPORT",
+        "sourceSystem": "Flodesk",
+        "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+        "metric": "Email Open Rate",
+        "fileName": "altered-personal-data-column.csv",
+        "reportingPeriod": "2026-11",
+        "dataLabel": "SIMULATED",
+        "simulated": true,
+        "received": 5,
+        "inserted": 0,
+        "updated": 0,
+        "rejected": 5,
+        "totalStoredRecords": 5,
+        "errorCode": "VALIDATION_FAILED",
+        "errorCount": 1,
+        "errors": [
+          {
+            "scope": "file",
+            "code": "PERSONAL_DATA_COLUMN",
+            "message": "Column \"subscriber_email\" looks like personal data and is not allowed.",
+            "fix": "Remove column \"subscriber_email\" and keep only the campaign-level aggregate columns from the import template."
+          }
+        ],
+        "importedAt": "2026-12-24T15:12:13.838Z",
+        "liveConnectionStatus": "NOT_CONNECTED",
+        "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+      },
+      {
+        "batchId": "MIMP-0004",
+        "status": "FAILED",
+        "manual": true,
+        "importMode": "MANUAL",
+        "routeType": "MANUAL_UPLOAD",
+        "importRouteLabel": "MANUAL IMPORT",
+        "sourceSystem": "Flodesk",
+        "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+        "metric": "Email Open Rate",
+        "fileName": "altered-unexpected-column.csv",
+        "reportingPeriod": "2026-11",
+        "dataLabel": "SIMULATED",
+        "simulated": true,
+        "received": 5,
+        "inserted": 0,
+        "updated": 0,
+        "rejected": 5,
+        "totalStoredRecords": 5,
+        "errorCode": "VALIDATION_FAILED",
+        "errorCount": 1,
+        "errors": [
+          {
+            "scope": "file",
+            "code": "UNEXPECTED_COLUMN",
+            "message": "Column \"internal_note\" is not part of the defined import template.",
+            "fix": "Remove column \"internal_note\" or rename it to one of the required columns: campaign_id, campaign_name, send_date, reporting_month, emails_delivered, unique_opens, reported_open_rate_pct, data_label."
+          }
+        ],
+        "importedAt": "2026-12-24T15:12:13.835Z",
+        "liveConnectionStatus": "NOT_CONNECTED",
+        "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+      },
+      {
+        "batchId": "MIMP-0003",
+        "status": "FAILED",
+        "manual": true,
+        "importMode": "MANUAL",
+        "routeType": "MANUAL_UPLOAD",
+        "importRouteLabel": "MANUAL IMPORT",
+        "sourceSystem": "Flodesk",
+        "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+        "metric": "Email Open Rate",
+        "fileName": "altered-missing-column.csv",
+        "reportingPeriod": "2026-11",
+        "dataLabel": null,
+        "simulated": null,
+        "received": 5,
+        "inserted": 0,
+        "updated": 0,
+        "rejected": 5,
+        "totalStoredRecords": 5,
+        "errorCode": "VALIDATION_FAILED",
+        "errorCount": 1,
+        "errors": [
+          {
+            "scope": "file",
+            "code": "MISSING_COLUMN",
+            "message": "Missing required column(s): data_label.",
+            "fix": "Add the missing required column(s) to the header row: data_label."
+          }
+        ],
+        "importedAt": "2026-12-24T15:12:13.832Z",
+        "liveConnectionStatus": "NOT_CONNECTED",
+        "disclaimer": "MANUAL IMPORT ROUTE. Files are uploaded by hand to this local route. No live Flodesk API connection or CWS approval is claimed."
+      },
+      {
+        "batchId": "MIMP-0002",
+        "status": "FAILED",
+        "manual": true,
+        "importMode": "MANUAL",
+        "routeType": "MANUAL_UPLOAD",
+        "importRouteLabel": "MANUAL IMPORT",
+        "sourceSystem": "Flodesk",
+        "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+        "metric": "Email Open Rate",
+        "fileName": "changed-column-open-rate.csv",
+        "reportingPeriod": "2026-11",
+        "dataLabel": "SIMULATED",
+        "simulated": true,
+        "received": 5,
+        "inserted": 0,
+        "updated": 0,
+        "rejected": 5,
+        "totalStoredRecords": 5,
+        "errorCode": "VALIDATION_FAILED",
+        "errorCount": 2,
+        "errors": [
+          {
+            "scope": "file",
+            "code": "UNEXPECTED_COLUMN",
+            "message": "Column \"open_rate_pct\" is not part of the defined import template.",
+            "fix": "Remove column \"open_rate_pct\" or rename it to one of the required columns: campaign_id, campaign_name, send_date, reporting_month, emails_delivered, unique_opens, reported_open_rate_pct, data_label."
+          },
+          {
+            "scope": "file",
+            "code": "MISSING_COLUMN",
+            "message": "Missing required column(s): reported_open_rate_pct.",
+            "fix": "Add the missing required column(s) to the header row: reported_open_rate_pct."
+          }
+        ],
+        "importedAt": "2026-12-24T15:12:13.827Z",
+        "liveConnectionStatus": "NOT_CONNECTED",
+        "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+      },
+      {
+        "batchId": "MIMP-0001",
+        "status": "SUCCESS",
+        "manual": true,
+        "importMode": "MANUAL",
+        "routeType": "MANUAL_UPLOAD",
+        "importRouteLabel": "MANUAL IMPORT",
+        "sourceSystem": "Flodesk",
+        "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+        "metric": "Email Open Rate",
+        "fileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+        "reportingPeriod": "2026-11",
+        "dataLabel": "SIMULATED",
+        "simulated": true,
+        "received": 5,
+        "inserted": 5,
+        "updated": 0,
+        "rejected": 0,
+        "totalStoredRecords": 5,
+        "importedAt": "2026-12-24T15:12:13.818Z",
+        "liveConnectionStatus": "NOT_CONNECTED",
+        "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data."
+      }
+    ],
+    "disclaimer": "MANUAL IMPORT ROUTE. Files are uploaded by hand to this local route. No live Flodesk API connection or CWS approval is claimed.",
+    "manualImportNotice": "Every batch listed here is a manual upload attempt recorded by this local route."
+  },
+  "dashboard": {
+    "status": "OK",
+    "view": "EMAIL_OPEN_RATE_OVERVIEW",
+    "dashboardView": "Email Open Rate overview",
+    "dashboardPath": "/dashboard",
+    "dashboardApiPath": "/api/dashboard/email-open-rate",
+    "metric": "Email Open Rate",
+    "metricUnit": "percent",
+    "reportingPeriod": "2026-11",
+    "hasData": true,
+    "manual": true,
+    "importMode": "MANUAL",
+    "routeType": "MANUAL_UPLOAD",
+    "importRouteLabel": "MANUAL IMPORT",
+    "sourceSystem": "Flodesk",
+    "sourceLabel": "Flodesk campaign performance CSV (manual upload)",
+    "dataLabel": "SIMULATED",
+    "simulated": true,
+    "liveConnectionStatus": "NOT_CONNECTED",
+    "metricCard": {
+      "metric": "Email Open Rate",
+      "displayValue": "39.82%",
+      "valuePct": 39.82,
+      "expectedValuePct": 39.82,
+      "expectedDisplayValue": "39.82%",
+      "matchesExpected": true,
+      "comparison": {
+        "expression": "8,143 / 20,450 * 100",
+        "inputTotals": {
+          "campaigns": 5,
+          "emailsDelivered": 20450,
+          "uniqueOpens": 8143
+        },
+        "displayedValue": "39.82%",
+        "expectedValue": "39.82%",
+        "differencePctPoints": 0,
+        "matchesExpected": true,
+        "result": "MATCH",
+        "explanation": "The displayed Email Open Rate is calculated directly from the input campaign totals: total unique opens divided by total emails delivered, multiplied by 100 and rounded to two decimal places."
+      },
+      "formula": "SUM(unique_opens) / SUM(emails_delivered) * 100",
+      "formulaDescription": "Demonstration aggregation only. The official monthly Email Open Rate aggregation method (weighted total opens / total delivered versus simple average of campaign rates) has not been confirmed by CWS (Subtask 1 Assumption A-04).",
+      "formulaStatus": "DEMONSTRATION_ONLY_PENDING_CWS_CONFIRMATION",
+      "officialAggregationConfirmed": false,
+      "alternativeAggregation": {
+        "method": "SIMPLE_AVERAGE_OF_REPORTED_CAMPAIGN_RATES",
+        "valuePct": 39,
+        "displayValue": "39.00%",
+        "differenceVsDisplayedPctPoints": 0.82,
+        "note": "A simple average of the five campaign reported rates is shown for transparency only. It is not the value displayed in the metric card because the official CWS monthly aggregation method is still pending confirmation."
+      }
+    },
+    "source": {
+      "system": "Flodesk",
+      "label": "Flodesk campaign performance CSV (manual upload)",
+      "importRouteLabel": "MANUAL IMPORT",
+      "liveConnectionStatus": "NOT_CONNECTED",
+      "connectionLabel": "LIVE FLODESK: NOT CONNECTED"
+    },
+    "refresh": {
+      "mode": "MANUAL",
+      "refreshMode": "MANUAL",
+      "refreshLabel": "MANUAL REFRESH",
+      "refreshStatus": "MANUALLY_REFRESHED",
+      "manualRefreshRequired": true,
+      "autoRefreshEnabled": false,
+      "liveConnectionStatus": "NOT_CONNECTED",
+      "lastManualImportBatchId": "MIMP-0001",
+      "lastManualImportAt": "2026-12-24T15:12:13.818Z",
+      "lastManualImportFileName": "flodesk-email-open-rate-2026-11-SIMULATED.csv",
+      "message": "This dashboard view updates only when a CSV file is uploaded through the manual upload route. No automatic refresh or live Flodesk API connection is active."
+    },
+    "totals": {
+      "campaigns": 5,
+      "emailsDelivered": 20450,
+      "uniqueOpens": 8143
+    },
+    "campaigns": [
+      {
+        "campaignId": "SIM-2026-11-01",
+        "campaignName": "[SIMULATED] November Supporter Newsletter",
+        "sendDate": "2026-11-04",
+        "reportingPeriod": "2026-11",
+        "dataLabel": "SIMULATED",
+        "manual": true,
+        "importMode": "MANUAL",
+        "routeType": "MANUAL_UPLOAD",
+        "importRouteLabel": "MANUAL IMPORT",
+        "sourceSystem": "Flodesk",
+        "importedAt": "2026-12-24T15:12:13.818Z",
+        "importBatchId": "MIMP-0001",
+        "input": {
+          "emailsDelivered": 4200,
+          "uniqueOpens": 1680,
+          "reportedOpenRatePct": 40,
+          "reportedOpenRateDisplay": "40.00%"
+        },
+        "displayed": {
+          "computedOpenRatePct": 40,
+          "computedOpenRateDisplay": "40.00%"
+        },
+        "comparison": {
+          "differencePctPoints": 0,
+          "matchesInput": true,
+          "note": "Displayed campaign rate matches the input reported rate within the 0.5 percentage-point validation tolerance."
+        }
+      },
+      {
+        "campaignId": "SIM-2026-11-02",
+        "campaignName": "[SIMULATED] Wild Seve Field Update",
+        "sendDate": "2026-11-11",
+        "reportingPeriod": "2026-11",
+        "dataLabel": "SIMULATED",
+        "manual": true,
+        "importMode": "MANUAL",
+        "routeType": "MANUAL_UPLOAD",
+        "importRouteLabel": "MANUAL IMPORT",
+        "sourceSystem": "Flodesk",
+        "importedAt": "2026-12-24T15:12:13.818Z",
+        "importBatchId": "MIMP-0001",
+        "input": {
+          "emailsDelivered": 3900,
+          "uniqueOpens": 1404,
+          "reportedOpenRatePct": 36,
+          "reportedOpenRateDisplay": "36.00%"
+        },
+        "displayed": {
+          "computedOpenRatePct": 36,
+          "computedOpenRateDisplay": "36.00%"
+        },
+        "comparison": {
+          "differencePctPoints": 0,
+          "matchesInput": true,
+          "note": "Displayed campaign rate matches the input reported rate within the 0.5 percentage-point validation tolerance."
+        }
+      },
+      {
+        "campaignId": "SIM-2026-11-03",
+        "campaignName": "[SIMULATED] Year-End Appeal Preview",
+        "sendDate": "2026-11-18",
+        "reportingPeriod": "2026-11",
+        "dataLabel": "SIMULATED",
+        "manual": true,
+        "importMode": "MANUAL",
+        "routeType": "MANUAL_UPLOAD",
+        "importRouteLabel": "MANUAL IMPORT",
+        "sourceSystem": "Flodesk",
+        "importedAt": "2026-12-24T15:12:13.818Z",
+        "importBatchId": "MIMP-0001",
+        "input": {
+          "emailsDelivered": 4500,
+          "uniqueOpens": 1935,
+          "reportedOpenRatePct": 43,
+          "reportedOpenRateDisplay": "43.00%"
+        },
+        "displayed": {
+          "computedOpenRatePct": 43,
+          "computedOpenRateDisplay": "43.00%"
+        },
+        "comparison": {
+          "differencePctPoints": 0,
+          "matchesInput": true,
+          "note": "Displayed campaign rate matches the input reported rate within the 0.5 percentage-point validation tolerance."
+        }
+      },
+      {
+        "campaignId": "SIM-2026-11-04",
+        "campaignName": "[SIMULATED] Giving Tuesday Reminder",
+        "sendDate": "2026-11-24",
+        "reportingPeriod": "2026-11",
+        "dataLabel": "SIMULATED",
+        "manual": true,
+        "importMode": "MANUAL",
+        "routeType": "MANUAL_UPLOAD",
+        "importRouteLabel": "MANUAL IMPORT",
+        "sourceSystem": "Flodesk",
+        "importedAt": "2026-12-24T15:12:13.818Z",
+        "importBatchId": "MIMP-0001",
+        "input": {
+          "emailsDelivered": 5100,
+          "uniqueOpens": 2244,
+          "reportedOpenRatePct": 44,
+          "reportedOpenRateDisplay": "44.00%"
+        },
+        "displayed": {
+          "computedOpenRatePct": 44,
+          "computedOpenRateDisplay": "44.00%"
+        },
+        "comparison": {
+          "differencePctPoints": 0,
+          "matchesInput": true,
+          "note": "Displayed campaign rate matches the input reported rate within the 0.5 percentage-point validation tolerance."
+        }
+      },
+      {
+        "campaignId": "SIM-2026-11-05",
+        "campaignName": "[SIMULATED] November Volunteer Callout",
+        "sendDate": "2026-11-28",
+        "reportingPeriod": "2026-11",
+        "dataLabel": "SIMULATED",
+        "manual": true,
+        "importMode": "MANUAL",
+        "routeType": "MANUAL_UPLOAD",
+        "importRouteLabel": "MANUAL IMPORT",
+        "sourceSystem": "Flodesk",
+        "importedAt": "2026-12-24T15:12:13.818Z",
+        "importBatchId": "MIMP-0001",
+        "input": {
+          "emailsDelivered": 2750,
+          "uniqueOpens": 880,
+          "reportedOpenRatePct": 32,
+          "reportedOpenRateDisplay": "32.00%"
+        },
+        "displayed": {
+          "computedOpenRatePct": 32,
+          "computedOpenRateDisplay": "32.00%"
+        },
+        "comparison": {
+          "differencePctPoints": 0,
+          "matchesInput": true,
+          "note": "Displayed campaign rate matches the input reported rate within the 0.5 percentage-point validation tolerance."
+        }
+      }
+    ],
+    "limitations": [
+      "Official monthly aggregation method pending CWS confirmation (Subtask 1 Assumption A-04): the 39.82% card uses a demonstration weighted formula, while a simple average of campaign rates would be 39.00%.",
+      "Data is SIMULATED fictional campaign-level sample data only. It is not real CWS Flodesk data and no CWS account, credential, API response, or written approval is claimed.",
+      "Manual refresh only: the dashboard reads the local in-memory manual import store, has no automatic refresh or live Flodesk connection, and resets when the local server stops.",
+      "Campaign-level validation uses a ±0.5 percentage-point tolerance between the reported rate and unique opens / emails delivered; the per-campaign comparison table shows both values."
+    ],
+    "disclaimer": "SIMULATED SAMPLE. These campaign-level email metrics are fictional and are not real CWS Flodesk data or live platform data.",
+    "generatedAt": "2026-12-24T15:12:13.869Z",
+    "dashboard": {
+      "view": "EMAIL_OPEN_RATE_OVERVIEW",
+      "dashboardView": "Email Open Rate overview",
+      "path": "/dashboard"
+    },
+    "manualImportNotice": "This dashboard view reads stored manual import rows only. Values change only after a manual CSV upload through the manual upload route."
+  }
+}
+Step result:     PASS
+
+--- W-09 — Console page shows the fixed data-label fallback and the 413-aware hint branch ---
+Request:         GET / (Task 3 console HTML served by the real server)
+Expected result: HTTP 200; HTML contains dataLabel fallback "Not available"; no "payload.dataLabel || 'Unknown'"; a hint branch chosen by payload.importBatchId; both rejected hint strings; Fix: label rendering
+Actual result:   HTTP 200; ok=true; notAvailableFallback=true; noUnknownFallback=true; recordedHint=true; notRecordedHint=true; batchBranch=true; fixRender=true
+Step result:     PASS
+
+======================================================================
+PHASE B — Task 2 automatic refresh route (issue I-01; 404/500 paths)
+======================================================================
+
+--- W-10 — Refresh route runs through the fixed Task 2 test helper (I-01 baseline) ---
+Request:         GET /api/health; POST /api/refresh/website-sessions body {}; GET /api/website-sessions?limit=31 — SQLite/PostgreSQL cluster started by tests/helpers/testDb.js
+Expected result: HTTP 200 health (database up, dataMode "SYNTHETIC", sourceLabel "SYNTHETIC DATASET.", liveIntegrationStatus "PENDING_AUTHORIZATION"); refresh HTTP 200 SUCCESS with 30 received, 30 inserted, 0 updated; sessions HTTP 200 count 30
+Actual result:   Health HTTP 200 status "ok" database "up"; refresh HTTP 200 status "SUCCESS" received 30, inserted 30, updated 0, totalStoredRecords 30; labels "SYNTHETIC DATASET." / "PENDING_AUTHORIZATION"; sessions HTTP 200 count 30
+Response/evidence:
+{
+  "health": {
+    "status": "ok",
+    "database": "up",
+    "sourceSystem": "GA4",
+    "sourceSystemLabel": "Google Analytics 4",
+    "metric": "website_sessions",
+    "metricLabel": "Website Sessions",
+    "dataMode": "SYNTHETIC",
+    "sourceLabel": "SYNTHETIC DATASET.",
+    "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+    "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+    "uptimeSeconds": 3
+  },
+  "refresh": {
+    "status": "SUCCESS",
+    "sourceSystem": "GA4",
+    "sourceSystemLabel": "Google Analytics 4",
+    "metric": "website_sessions",
+    "metricLabel": "Website Sessions",
+    "dataMode": "SYNTHETIC",
+    "sourceLabel": "SYNTHETIC DATASET.",
+    "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+    "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+    "refreshRunId": 1,
+    "refreshTimestamp": "2026-12-24T15:12:16.851Z",
+    "inputMode": "SYNTHETIC_DATASET",
+    "dateRange": {
+      "from": "2026-11-13",
+      "to": "2026-12-12"
+    },
+    "summary": {
+      "received": 30,
+      "inserted": 30,
+      "updated": 0,
+      "rejected": 0,
+      "totalStoredRecords": 30
+    },
+    "durationMs": 13
+  },
+  "sessionsCount": 30
+}
+Step result:     PASS
+
+--- W-11 — Task 2 404 NOT_FOUND path (listed as untested in Subtask 1) — verified without code change ---
+Request:         GET /api/no-such-route
+Expected result: HTTP 404; error.code "NOT_FOUND"; error.message "No API route matches GET /api/no-such-route."; response keeps dataMode "SYNTHETIC", sourceLabel "SYNTHETIC DATASET.", liveIntegrationStatus "PENDING_AUTHORIZATION"
+Actual result:   HTTP 404; error.code "NOT_FOUND"; error.message "No API route matches GET /api/no-such-route."; dataMode "SYNTHETIC"; sourceLabel "SYNTHETIC DATASET."; liveIntegrationStatus "PENDING_AUTHORIZATION"
+Response/evidence:
+{
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "error": {
+    "code": "NOT_FOUND",
+    "message": "No API route matches GET /api/no-such-route."
+  }
+}
+Step result:     PASS
+
+--- W-12 — Task 2 500 REFRESH_FAILED path (listed as untested in Subtask 1) — verified with table temporarily renamed ---
+Request:         ALTER TABLE analytics.website_sessions RENAME; POST /api/refresh/website-sessions body {records:[{reportingDate:"2026-11-20", sessions:100}]}; RENAME back; GET /api/health
+Expected result: HTTP 500; error.code "REFRESH_FAILED" with a rollback message; labels kept; audit run FAILED/REFRESH_FAILED; stored rows stay 30; after rename-back health HTTP 200 database up
+Actual result:   HTTP 500; error.code "REFRESH_FAILED"; error.message "The refresh failed while saving records. The transaction was rolled back and no partial refresh is kept."; dataMode "SYNTHETIC"; sourceLabel "SYNTHETIC DATASET."; latest audit run FAILED/REFRESH_FAILED; stored rows 30; health after restore HTTP 200 status "ok" database "up"
+Response/evidence:
+{
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "error": {
+    "code": "REFRESH_FAILED",
+    "message": "The refresh failed while saving records. The transaction was rolled back and no partial refresh is kept."
+  }
+}
+Step result:     PASS
+
+--- W-13 — Real database outage through the fixed Task 2 helper (fixed I-01) — stopPostgres() while pool stays open ---
+Request:         await db.stopPostgres(); GET /api/health; POST /api/refresh/website-sessions body {}
+Expected result: db.stopPostgres() resolves without error; health HTTP 503 status "degraded" database "down"; refresh HTTP 503 error.code "DATABASE_UNAVAILABLE" with the database-unavailable message (not a pool-closed client error); labels kept
+Actual result:   stopPostgres available true; stop error none; stopped in 264 ms; health HTTP 503 status "degraded" database "down"; refresh HTTP 503 error.code "DATABASE_UNAVAILABLE" error.message "The database is unavailable, so the refresh was not applied. Try again once PostgreSQL is reachable."; pool-closed error present: false; labels "SYNTHETIC DATASET." / "PENDING_AUTHORIZATION"
+Response/evidence:
+{
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "error": {
+    "code": "DATABASE_UNAVAILABLE",
+    "message": "The database is unavailable, so the refresh was not applied. Try again once PostgreSQL is reachable."
+  }
+}
+Step result:     PASS
+
+--- W-14 — Task 2 helper cleanup after outage (fixed I-01) — stop() resolves and the temporary cluster is removed ---
+Request:         await db.stop() after db.stopPostgres() was already called
+Expected result: stop() resolves (idempotent stopPostgres, pool end, temporary data folder removed) within 15 seconds with no error
+Actual result:   cleanup resolved: true; timed out: false; duration 0 ms; error: none
+Step result:     PASS
+
+--- Issue log ---
+Issues found: 10 — Fixed 3, Safe workaround 1, Open 6
+
+I-01 [Fixed] Task 2 test helper (environment supporting the refresh route test)
+  Issue:   tests/helpers/testDb.js ended the pg pool before stopping PostgreSQL and had no stop-only method, so a database outage simulated through the helper surfaced a client-side "pool already ended" error instead of the real database-unavailable path.
+  Impact:  A teammate using the shared helper could not reproduce the real outage path, and the 503 DATABASE_UNAVAILABLE response could be mistaken for verified when it was only simulated by the custom Subtask 1 harness (Subtask 1 environment note).
+  Action:  Added stopPostgres() to Task 2 tests/helpers/testDb.js and made stop() stop PostgreSQL before ending the pool. Verified in W-13/W-14: with the helper, stopped PostgreSQL returned HTTP 503 DATABASE_UNAVAILABLE and health reported database "down"; cleanup resolved. Task 2 integration tests pass 11/11.
+  Evidence: W-13, W-14; Task 2 npm run test:integration 11/11
+
+I-02 [Fixed] Task 3 validator and console (manual upload route)
+  Issue:   Header-level rejections (missing column, changed column, unexpected column, personal-data column) returned before the row loop, so reportingPeriod was missing and dataLabel was JSON null even when the file carried reporting_month and data_label; the console showed "Not available" and "Unknown".
+  Impact:  After a rejected file the user could not confirm which reporting month or data label the rejected file belonged to, and the console showed a misleading "Unknown" label (Subtask 2 observation).
+  Action:  validate-flodesk-email-open-rate.js now derives reportingMonth and allowed data labels from the header rows of reporting_month and data_label on header-level failures (other columns are not read, personal-data columns are not echoed); public/index.html shows "Not available" instead of "Unknown". Verified in W-02, W-03, W-04, W-05, W-07 and W-09.
+  Evidence: W-02 to W-05, W-07, W-09; changed/missing/unexpected/personal fixtures; screenshots 01–02
+
+I-03 [Fixed] Task 3 server and console (manual upload route) — HTTP 413 oversized request
+  Issue:   The 413 PAYLOAD_TOO_LARGE response carried no error details or Fix hint (Subtask 2 said "no fix field"), and the console hint always said the attempt was recorded in history although a 413 body is rejected before an import batch is created.
+  Impact:  A user uploading a file over the request limit was not told the safe upload size, and was told the attempt was in history when the history table had no such row.
+  Action:  manual-upload-server.js returns payloadTooLargeError() with one detail (scope file, code PAYLOAD_TOO_LARGE, fix: reduce the file to 102400 bytes (100 KB) or fewer); public/index.html chooses the hint by whether importBatchId is present. Verified in W-06 and W-09: 413 has the Fix hint, history stays at 5, stored rows stay 5.
+  Evidence: W-06, W-09; screenshot 03
+
+I-04 [Safe workaround] Task 3 upload size limits (manual upload route)
+  Issue:   Two size limits apply: the request body limit is 256 KiB (262144 bytes) and the CSV content limit inside the validator is 100 KiB (102400 bytes). A file between the two limits is accepted by the request reader and rejected by the validator as HTTP 422 FILE_TOO_LARGE.
+  Impact:  A user with a CSV between 100 KiB and 256 KiB receives a 422 validation rejection (recorded in history) rather than a 413 request rejection, which can look inconsistent unless the two limits are known (Subtask 2 AL-05).
+  Action:  Keep upload CSV files at or under 102400 bytes (100 KB); both rejection paths now state that limit and give the same Fix hint. Verified in W-06 (300 KiB → 413) and W-07 (120 KiB → 422 FILE_TOO_LARGE recorded as FAILED batch MIMP-0006).
+  Evidence: W-06, W-07; Subtask 2 AL-05
+
+I-05 [Open] Task 3 store (manual upload route)
+  Issue:   Imported rows and import history are held in an in-memory store and reset whenever the Task 3 server stops or restarts (Subtask 2 AL-02).
+  Impact:  Rows and batch history are lost on restart; the dashboard falls back to no data until the sample is uploaded again. Persistence across restarts is not implemented or claimed.
+  Action:  Keep the Task 3 server running for the whole review session, or upload the sample again after a restart. Safe next step: add a persistent store (database or file) behind the same routes, then test upload, restart, and confirm rows and history remain with in-place updates. Do not claim persistence across restarts works.
+  Evidence: Subtask 2 AL-02; Section 8 item 4
+
+I-06 [Open] Task 3 live source (manual upload route)
+  Issue:   Live Flodesk is not connected (liveConnectionStatus NOT_CONNECTED) and the validator rejects the MANUAL_EXPORT label unless the route is started with --allow-manual-export, which requires written CWS approval that is not recorded.
+  Impact:  Only the bundled SIMULATED sample and its altered copies have been uploaded; a real Flodesk export has not been uploaded or verified, and no figure shown is real CWS Flodesk data.
+  Action:  Continue using only the SIMULATED sample and label it as such. Safe next step: ask the mentor or programme staff for written CWS approval, start the route with --allow-manual-export for the approved export, upload it, and confirm the real data label and values. Do not claim live or real-export upload works.
+  Evidence: Subtask 2 AL-01, AL-06; W-01 labels
+
+I-07 [Open] Task 2 live source (automatic refresh route)
+  Issue:   Live GA4 access is not approved or configured (GA4_PROPERTY_ID, GA4_CLIENT_ID, GA4_CLIENT_SECRET, GA4_REFRESH_TOKEN are NOT SET); every response reports liveIntegrationStatus PENDING_AUTHORIZATION and refreshes use the bundled synthetic GA4-style dataset.
+  Impact:  The automatic refresh route has only been exercised with synthetic sample data; live GA4 traffic has not been fetched or verified and no figure is presented as real CWS website traffic.
+  Action:  Continue using the synthetic dataset with its SYNTHETIC DATASET. label. Safe next step: request approved GA4 read access through the mentor or programme staff, configure credentials outside the repository, run a live refresh, and confirm liveIntegrationStatus changes. Do not claim live GA4 refresh works.
+  Evidence: Subtask 1 AL-01, AL-05; W-10 labels
+
+I-08 [Open] Task 2 and Task 3 servers (both routes)
+  Issue:   Neither route implements authentication, authorization, or rate limiting; both are local prototype servers bound to loopback (Task 2 AL-03, Subtask 2 AL-04).
+  Impact:  Anyone who can reach the local server can trigger a refresh or upload a file. The workflow is safe for local prototype review only and must not be exposed on a public network as-is.
+  Action:  Run both routes on 127.0.0.1 for local review only and never expose them publicly. Safe next step: add authentication, request rate limiting, TLS/reverse proxy, and access logging before any shared or hosted deployment, then retest both routes.
+  Evidence: Subtask 1 AL-03; Subtask 2 AL-04
+
+I-09 [Open] Task 2 and Task 3 workflow (both routes)
+  Issue:   There is no scheduler or unattended refresh: the Task 2 refresh runs only when POST /api/refresh/website-sessions is called, and the Task 3 dashboard reports autoRefreshEnabled false / MANUALLY_REFRESHED (Subtask 1 AL-04, Subtask 2 AL-05).
+  Impact:  Updates are manual only; data does not refresh on a timetable and the dashboard will not change until someone runs a refresh or upload.
+  Action:  Follow the documented manual steps when a refresh or upload is needed and keep the dashboard labels visible. Safe next step: after authentication, live access, and a persistent store exist, add a scheduled job or task runner, verify it does not overlap runs, and record the result. Do not claim scheduling works.
+  Evidence: Subtask 1 AL-04; Subtask 2 dashboard step; W-08
+
+I-10 [Open] Task 2 automatic refresh route — recovery after database restart
+  Issue:   Subtask 1 exercised the database-unavailable failure (HTTP 503) but not the restart-and-retry half; retry after PostgreSQL is restarted remains unverified.
+  Impact:  The route is expected to recover once PostgreSQL is reachable again (the upsert is idempotent), but recovery after a real restart has not been observed in a recorded run.
+  Action:  After a 503, start PostgreSQL, confirm GET /api/health returns HTTP 200 with database "up", then retry POST /api/refresh/website-sessions and compare the upsert result. Safe next step: with a local persistent PostgreSQL service, stop it, confirm 503, start it again, confirm health 200, retry, and confirm 30 updated and 0 inserted. Do not claim post-restart retry has been tested.
+  Evidence: Subtask 1 Section 7 item 4; W-13 (failure half only)
+
+--- Untested-path closure from the Subtask 1 review ---
+Closed in this Subtask 3 run (verified, no product code change needed):
+  - Task 2 404 NOT_FOUND — W-11
+  - Task 2 500 REFRESH_FAILED — W-12
+  - Task 2 real database outage via shared helper — W-13, W-14
+Still open after this run (see issue log):
+  - Post-restart retry after a database outage (I-10)
+  - Live GA4 refresh (I-07), live Flodesk / approved real export upload (I-06)
+  - Persistence across Task 3 restarts (I-05), authentication/rate limiting (I-08), scheduling (I-09)
+
+--- Step results (expected vs actual) ---
+STEP    Result  What was verified
+W-01    PASS    Baseline valid upload of the SIMULATED sample (manual route still works after the fixes)
+W-02    PASS    Changed column (fixed I-02) — rejection now keeps reporting period and data label
+W-03    PASS    Missing column (fixed I-02) — reporting period still shown, data label stays empty when the file cannot state it
+W-04    PASS    Unexpected column (fixed I-02) — rejection keeps reporting period and data label
+W-05    PASS    Personal-data column rejected with no value echoed (privacy check plus fixed I-02 metadata)
+W-06    PASS    Oversized request 413 (fixed I-03) — carries Fix hint and adds no history row
+W-07    PASS    Size between the two limits (I-04 safe workaround evidence) — 120 KiB body is a 422 FILE_TOO_LARGE validation failure
+W-08    PASS    Stored rows, history, and dashboard stay correct after the fixes
+W-09    PASS    Console page shows the fixed data-label fallback and the 413-aware hint branch
+W-10    PASS    Refresh route runs through the fixed Task 2 test helper (I-01 baseline)
+W-11    PASS    Task 2 404 NOT_FOUND path (listed as untested in Subtask 1) — verified without code change
+W-12    PASS    Task 2 500 REFRESH_FAILED path (listed as untested in Subtask 1) — verified with table temporarily renamed
+W-13    PASS    Real database outage through the fixed Task 2 helper (fixed I-01) — stopPostgres() while pool stays open
+W-14    PASS    Task 2 helper cleanup after outage (fixed I-01) — stop() resolves and the temporary cluster is removed
+
+--- Sensitive-data scan ---
+Scanned the complete record for: runtime test database password, connection URI, and host:port;
+API key / OAuth token / private key / GitHub token / AWS key / bearer token patterns; assigned secret literals;
+email addresses and the synthetic personal-data fixture value used in the privacy test.
+Secret matches: 0
+Personal-data matches: 0
+Matches found: 0
+Result: PASS — the record contains no secrets or personal data values.
+
+--- Checks ---
+PASS  WI-EV-01 Valid SIMULATED sample upload still accepted after the fixes (MIMP-0001, 5 inserted, 5 stored, labels kept)
+PASS  WI-EV-02 Changed-column rejection reports reportingPeriod 2026-11 and dataLabel SIMULATED on the response and FAILED batch, with both Fix hints
+PASS  WI-EV-03 Missing-column rejection still reports reportingPeriod 2026-11 while dataLabel stays null (no data_label column to read)
+PASS  WI-EV-04 Unexpected-column rejection reports reportingPeriod 2026-11 and dataLabel SIMULATED with an internal_note Fix hint
+PASS  WI-EV-05 Personal-data column rejection names subscriber_email, reports 0 value matches, echoes no value, and keeps reportingPeriod 2026-11 + dataLabel SIMULATED
+PASS  WI-EV-06 Oversized 413 response now includes a PAYLOAD_TOO_LARGE detail with a 102400-byte Fix hint, no importBatchId, and no batch/history change
+PASS  WI-EV-07 120 KiB body produced HTTP 422 FILE_TOO_LARGE with the 102400-byte Fix hint and a recorded FAILED batch (two-limit boundary confirmed)
+PASS  WI-EV-08 After all fixed paths, 5 stored rows and 39.82% MATCH stay unchanged; history lists 1 SUCCESS and 5 FAILED batches (413/422 metadata corrected)
+PASS  WI-EV-09 Console HTML uses the "Not available" data-label fallback, no "Unknown" fallback, and selects the rejected hint by payload.importBatchId
+PASS  WI-EV-10 Task 2 helper starts PostgreSQL, health is up, refresh inserts 30 rows, and labels stay SYNTHETIC DATASET. / PENDING_AUTHORIZATION
+PASS  WI-EV-11 Unknown API path returned HTTP 404 NOT_FOUND with safe labels (closes a Subtask 1 untested path)
+PASS  WI-EV-12 Induced save failure returned HTTP 500 REFRESH_FAILED with rollback message, FAILED audit run, no partial rows, and health recovered (closes a Subtask 1 untested path)
+PASS  WI-EV-13 Task 2 helper stopPostgres() produced a real database outage: health 503 degraded/down and refresh 503 DATABASE_UNAVAILABLE (no pool-closed error)
+PASS  WI-EV-14 Task 2 helper stop() resolved cleanly after stopPostgres() (idempotent outage teardown, temporary cluster removed)
+PASS  WI-EV-15 Complete record secret and personal-data scan found 0 matches
+PASS  WI-EV-16 Every issue in the log lists its impact and a status of Fixed, Safe workaround, or Open; every step recorded expected and actual results
+
+Result: 16/16 checks passed.
+Steps passed: 14/14.
+Issues: 10 (Fixed 3, Safe workaround 1, Open 6).
+Finished: 2026-12-24T15:12:17.144Z

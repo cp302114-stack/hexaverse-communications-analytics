@@ -1,8 +1,10 @@
 """Build a Task 5 Subtask Word report from its Markdown source.
 
 Usage (from the coding/ folder):
-    python build-docx.py      # builds Subtask 1
-    python build-docx.py 2    # builds Subtask 2
+    python build-docx.py          # builds Subtask 1
+    python build-docx.py 2        # builds Subtask 2
+    python build-docx.py 3        # builds Subtask 3
+    python build-docx.py 3-log    # builds the standalone Subtask 3 issue log
 """
 
 import os
@@ -20,8 +22,12 @@ SUBTASK = sys.argv[1] if len(sys.argv) > 1 else '1'
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DOCS_DIR = os.path.normpath(os.path.join(HERE, '..', 'docs'))
-SRC_MD = os.path.join(DOCS_DIR, f'Hexaverse_Milestone_2_Task_5_Subtask_{SUBTASK}.md')
-OUT_DOCX = os.path.join(DOCS_DIR, f'Hexaverse_Milestone_2_Task_5_Subtask_{SUBTASK}.docx')
+if SUBTASK == '3-log':
+    SRC_MD = os.path.join(DOCS_DIR, 'Hexaverse_Milestone_2_Task_5_Subtask_3_Issue_Log.md')
+    OUT_DOCX = os.path.join(DOCS_DIR, 'Hexaverse_Milestone_2_Task_5_Subtask_3_Issue_Log.docx')
+else:
+    SRC_MD = os.path.join(DOCS_DIR, f'Hexaverse_Milestone_2_Task_5_Subtask_{SUBTASK}.md')
+    OUT_DOCX = os.path.join(DOCS_DIR, f'Hexaverse_Milestone_2_Task_5_Subtask_{SUBTASK}.docx')
 
 GREEN_DARK = RGBColor(0x1F, 0x4E, 0x3D)
 GREEN_MED = RGBColor(0x2E, 0x5E, 0x4E)
