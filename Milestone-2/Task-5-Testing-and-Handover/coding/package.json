@@ -1,0 +1,15 @@
+{
+  "name": "cws-asip-m2-task5-testing-and-handover",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Milestone 2 Task 5 Testing and Handover for the CWS Communications Analytics Dashboard: Subtask 1 automated refresh route test against the Task 2 API using the bundled synthetic GA4-style sample data, with recorded steps, expected and actual results, errors, access limits, secret-free transcript, and console screenshots.",
+  "scripts": {
+    "test": "node --test refresh-route-test.test.js",
+    "evidence": "node run-refresh-route-evidence.js",
+    "screenshots": "node capture-refresh-route-screenshots.js",
+    "verify": "node run-refresh-route-evidence.js && node --test refresh-route-test.test.js && node capture-refresh-route-screenshots.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,495 @@
+=== CWS ASIP — Milestone 2 Task 5 Subtask 1 — Automated Refresh Route Test ===
+Task reference: TS2562 — Subtask 1: Test the automated refresh route
+Parent task: TS2561 — Task 5: Test the workflow and write handover instructions
+Rubric: Testing and handover (20)
+Command: npm run evidence
+Started: 2026-12-24T14:40:29.951Z
+Node version: v24.16.0
+Done when: A teammate can check the refresh test steps and see the result and any failure recorded.
+
+--- Access, sample data, and test environment ---
+API under test: Task 2 automatic refresh API at http://127.0.0.1:61529 (started for this run)
+Live GA4 access: NOT APPROVED OR CONFIGURED — every response reports liveIntegrationStatus PENDING_AUTHORIZATION
+Data source used for this test: SAMPLE DATA — bundled synthetic GA4-style dataset (SYNTHETIC DATASET.)
+Sample dataset: data/synthetic-ga4-website-sessions.json · 60 daily records · 2026-10-14 to 2026-12-12 · dataset generated 2026-12-13T00:00:00.000Z
+Default refresh window used by body {}: latest 30 records (2026-11-13 to 2026-12-12)
+Database for this test: temporary local PostgreSQL 18 cluster (ephemeral); no external or CWS database is used
+Credential status (status labels only; credential values are never printed):
+  DATABASE_URL       CONFIGURED   required=yes  PostgreSQL connection string required by the refresh workflow
+  GA4_PROPERTY_ID    NOT SET      required=no  Future authorized GA4 integration only; pending CWS authorization
+  GA4_CLIENT_ID      NOT SET      required=no  Future authorized GA4 OAuth only; pending CWS authorization
+  GA4_CLIENT_SECRET  NOT SET      required=no  Future authorized GA4 OAuth only; pending CWS authorization
+  GA4_REFRESH_TOKEN  NOT SET      required=no  Future authorized GA4 OAuth only; pending CWS authorization
+Note: the CONFIGURED database entry is the runtime-generated throwaway test cluster; its connection string is held in memory only.
+Access limit recorded: live GA4 access is not approved or configured, so this test runs on sample data only.
+
+--- STEP 1 — Check API and database health before refresh ---
+Request:         GET /api/health
+Expected result: HTTP 200; status "ok"; database "up"; dataMode "SYNTHETIC"; sourceLabel "SYNTHETIC DATASET."; liveIntegrationStatus "PENDING_AUTHORIZATION"
+Actual result:   HTTP 200; status "ok"; database "up"; dataMode "SYNTHETIC"; sourceLabel "SYNTHETIC DATASET."; liveIntegrationStatus "PENDING_AUTHORIZATION"
+Step result:     PASS
+
+--- STEP 2 — First automated refresh with sample data ---
+Request:         POST /api/refresh/website-sessions · body {} (uses the default 30-day sample window)
+Expected result: HTTP 200; status "SUCCESS"; inputMode "SYNTHETIC_DATASET"; summary received 30, inserted 30, updated 0, rejected 0, totalStoredRecords 30; dateRange 2026-11-13 to 2026-12-12; dataMode "SYNTHETIC"; sourceLabel "SYNTHETIC DATASET."; liveIntegrationStatus "PENDING_AUTHORIZATION"; refreshRunId 1; refreshTimestamp and durationMs recorded; stored rows 30 for 30 distinct dates, all labelled SYNTHETIC DATASET., linked to run 1
+Actual result:   HTTP 200; status "SUCCESS"; inputMode "SYNTHETIC_DATASET"; summary received 30, inserted 30, updated 0, rejected 0, totalStoredRecords 30; dateRange 2026-11-13 to 2026-12-12; dataMode "SYNTHETIC"; sourceLabel "SYNTHETIC DATASET."; liveIntegrationStatus "PENDING_AUTHORIZATION"; refreshRunId 1; refreshTimestamp 2026-12-24T14:40:32.733Z; durationMs 13; stored rows 30 for 30 distinct dates (2026-11-13 to 2026-12-12), 30 SYNTHETIC rows, 30 labelled rows, latest refresh run 1
+Response/evidence:
+{
+  "status": "SUCCESS",
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "refreshRunId": 1,
+  "refreshTimestamp": "2026-12-24T14:40:32.733Z",
+  "inputMode": "SYNTHETIC_DATASET",
+  "dateRange": {
+    "from": "2026-11-13",
+    "to": "2026-12-12"
+  },
+  "summary": {
+    "received": 30,
+    "inserted": 30,
+    "updated": 0,
+    "rejected": 0,
+    "totalStoredRecords": 30
+  },
+  "durationMs": 13
+}
+Step result:     PASS
+
+--- STEP 3 — Repeated automated refresh (upsert, no duplicate dates) ---
+Request:         POST /api/refresh/website-sessions · body {} (same sample window, second run)
+Expected result: HTTP 200; status "SUCCESS"; inputMode "SYNTHETIC_DATASET"; summary received 30, inserted 0, updated 30, rejected 0, totalStoredRecords 30; dateRange 2026-11-13 to 2026-12-12; refreshRunId 2; stored rows still 30 for 30 distinct dates (no duplicates), linked to run 2
+Actual result:   HTTP 200; status "SUCCESS"; inputMode "SYNTHETIC_DATASET"; summary received 30, inserted 0, updated 30, rejected 0, totalStoredRecords 30; dateRange 2026-11-13 to 2026-12-12; dataMode "SYNTHETIC"; sourceLabel "SYNTHETIC DATASET."; liveIntegrationStatus "PENDING_AUTHORIZATION"; refreshRunId 2; stored rows 30 for 30 distinct dates, latest refresh run 2
+Response/evidence:
+{
+  "status": "SUCCESS",
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "refreshRunId": 2,
+  "refreshTimestamp": "2026-12-24T14:40:32.749Z",
+  "inputMode": "SYNTHETIC_DATASET",
+  "dateRange": {
+    "from": "2026-11-13",
+    "to": "2026-12-12"
+  },
+  "summary": {
+    "received": 30,
+    "inserted": 0,
+    "updated": 30,
+    "rejected": 0,
+    "totalStoredRecords": 30
+  },
+  "durationMs": 10
+}
+Step result:     PASS
+
+--- STEP 4 — Read stored website sessions through the API ---
+Request:         GET /api/website-sessions?limit=3
+Expected result: HTTP 200; count 3; every returned record has an integer sessions value, sourceSystem "GA4", dataMode "SYNTHETIC", sourceLabel "SYNTHETIC DATASET.", and an ISO refreshedAt timestamp
+Actual result:   HTTP 200; count 3; records 2026-12-12=452, 2026-12-11=588, 2026-12-10=614; sourceSystem "GA4"; dataMode "SYNTHETIC"; sourceLabel "SYNTHETIC DATASET."; refreshedAt 2026-12-24T14:40:32.749Z
+Response/evidence:
+{
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "count": 3,
+  "records": [
+    {
+      "reportingDate": "2026-12-12",
+      "sessions": 452,
+      "sourceSystem": "GA4",
+      "dataMode": "SYNTHETIC",
+      "sourceLabel": "SYNTHETIC DATASET.",
+      "refreshedAt": "2026-12-24T14:40:32.749Z"
+    },
+    {
+      "reportingDate": "2026-12-11",
+      "sessions": 588,
+      "sourceSystem": "GA4",
+      "dataMode": "SYNTHETIC",
+      "sourceLabel": "SYNTHETIC DATASET.",
+      "refreshedAt": "2026-12-24T14:40:32.749Z"
+    },
+    {
+      "reportingDate": "2026-12-10",
+      "sessions": 614,
+      "sourceSystem": "GA4",
+      "dataMode": "SYNTHETIC",
+      "sourceLabel": "SYNTHETIC DATASET.",
+      "refreshedAt": "2026-12-24T14:40:32.749Z"
+    }
+  ]
+}
+Step result:     PASS
+
+--- STEP 5 — Read refresh run history after the two successful refreshes ---
+Request:         GET /api/refresh/runs?limit=5
+Expected result: HTTP 200; count 2; run 1 "SUCCESS" with 30 inserted and 0 updated; run 2 "SUCCESS" with 0 inserted and 30 updated; both inputMode "SYNTHETIC_DATASET" and dataMode "SYNTHETIC"
+Actual result:   HTTP 200; count 2; run 2: status "SUCCESS", inserted 0, updated 30, inputMode "SYNTHETIC_DATASET"; run 1: status "SUCCESS", inserted 30, updated 0, inputMode "SYNTHETIC_DATASET"
+Response/evidence:
+{
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "count": 2,
+  "runs": [
+    {
+      "refreshRunId": 2,
+      "sourceSystem": "GA4",
+      "dataMode": "SYNTHETIC",
+      "status": "SUCCESS",
+      "inputMode": "SYNTHETIC_DATASET",
+      "refreshTimestamp": "2026-12-24T14:40:32.749Z",
+      "completedAt": "2026-12-24T14:40:32.751Z",
+      "recordsReceived": 30,
+      "recordsInserted": 0,
+      "recordsUpdated": 30,
+      "recordsRejected": 0,
+      "errorCode": null,
+      "errorMessage": null
+    },
+    {
+      "refreshRunId": 1,
+      "sourceSystem": "GA4",
+      "dataMode": "SYNTHETIC",
+      "status": "SUCCESS",
+      "inputMode": "SYNTHETIC_DATASET",
+      "refreshTimestamp": "2026-12-24T14:40:32.733Z",
+      "completedAt": "2026-12-24T14:40:32.738Z",
+      "recordsReceived": 30,
+      "recordsInserted": 30,
+      "recordsUpdated": 0,
+      "recordsRejected": 0,
+      "errorCode": null,
+      "errorMessage": null
+    }
+  ]
+}
+Step result:     PASS
+
+--- STEP 6 — Error test — invalid calendar date ---
+Request:         POST /api/refresh/website-sessions · body {"records":[{"reportingDate":"2026-02-30","sessions":120}]}
+Expected result: HTTP 422; error.code "VALIDATION_FAILED"; error.details names reportingDate; stored session rows unchanged at 30; a FAILED audit run recorded with errorCode "VALIDATION_FAILED"
+Actual result:   HTTP 422; error.code "VALIDATION_FAILED"; detail record[0].reportingDate: must be a real calendar date in YYYY-MM-DD format (for example 2026-12-01).; stored session rows 30; latest audit run id 3, status FAILED, errorCode VALIDATION_FAILED
+Response/evidence:
+{
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "The refresh payload failed validation. No records were saved.",
+    "details": [
+      {
+        "index": 0,
+        "field": "reportingDate",
+        "message": "must be a real calendar date in YYYY-MM-DD format (for example 2026-12-01)."
+      }
+    ]
+  }
+}
+Step result:     PASS
+
+--- STEP 7 — Error test — negative sessions value ---
+Request:         POST /api/refresh/website-sessions · body {"records":[{"reportingDate":"2026-12-01","sessions":-5}]}
+Expected result: HTTP 422; error.code "VALIDATION_FAILED"; error.details names sessions; stored session rows unchanged at 30; a FAILED audit run recorded with errorCode "VALIDATION_FAILED"
+Actual result:   HTTP 422; error.code "VALIDATION_FAILED"; detail record[0].sessions: cannot be negative.; stored session rows 30; latest audit run id 4, status FAILED, errorCode VALIDATION_FAILED
+Response/evidence:
+{
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "The refresh payload failed validation. No records were saved.",
+    "details": [
+      {
+        "index": 0,
+        "field": "sessions",
+        "message": "cannot be negative."
+      }
+    ]
+  }
+}
+Step result:     PASS
+
+--- STEP 8 — Error test — empty records list ---
+Request:         POST /api/refresh/website-sessions · body {"records":[]}
+Expected result: HTTP 422; error.code "VALIDATION_FAILED"; error.details names records; stored session rows unchanged at 30; a FAILED audit run recorded with errorCode "VALIDATION_FAILED"
+Actual result:   HTTP 422; error.code "VALIDATION_FAILED"; detail records: must contain at least one daily session object.; stored session rows 30; latest audit run id 5, status FAILED, errorCode VALIDATION_FAILED
+Response/evidence:
+{
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "The refresh payload failed validation. No records were saved.",
+    "details": [
+      {
+        "index": null,
+        "field": "records",
+        "message": "must contain at least one daily session object."
+      }
+    ]
+  }
+}
+Step result:     PASS
+
+--- STEP 9 — Read refresh run history after the three validation errors ---
+Request:         GET /api/refresh/runs?limit=10
+Expected result: HTTP 200; count 5; 2 runs "SUCCESS" (runs 1 and 2) and 3 runs "FAILED" with errorCode "VALIDATION_FAILED" (runs 3, 4, 5); stored session rows still 30
+Actual result:   HTTP 200; count 5; 2 SUCCESS runs and 3 FAILED/VALIDATION_FAILED runs; run list 1:SUCCESS, 2:SUCCESS, 3:FAILED/VALIDATION_FAILED, 4:FAILED/VALIDATION_FAILED, 5:FAILED/VALIDATION_FAILED
+Response/evidence:
+{
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "count": 5,
+  "runs": [
+    {
+      "refreshRunId": 5,
+      "sourceSystem": "GA4",
+      "dataMode": "SYNTHETIC",
+      "status": "FAILED",
+      "inputMode": "INJECTED_TEST_PAYLOAD",
+      "refreshTimestamp": "2026-12-24T14:40:32.774Z",
+      "completedAt": "2026-12-24T14:40:32.774Z",
+      "recordsReceived": 0,
+      "recordsInserted": 0,
+      "recordsUpdated": 0,
+      "recordsRejected": 0,
+      "errorCode": "VALIDATION_FAILED",
+      "errorMessage": "records: must contain at least one daily session object."
+    },
+    {
+      "refreshRunId": 4,
+      "sourceSystem": "GA4",
+      "dataMode": "SYNTHETIC",
+      "status": "FAILED",
+      "inputMode": "INJECTED_TEST_PAYLOAD",
+      "refreshTimestamp": "2026-12-24T14:40:32.771Z",
+      "completedAt": "2026-12-24T14:40:32.771Z",
+      "recordsReceived": 1,
+      "recordsInserted": 0,
+      "recordsUpdated": 0,
+      "recordsRejected": 1,
+      "errorCode": "VALIDATION_FAILED",
+      "errorMessage": "record[0].sessions: cannot be negative."
+    },
+    {
+      "refreshRunId": 3,
+      "sourceSystem": "GA4",
+      "dataMode": "SYNTHETIC",
+      "status": "FAILED",
+      "inputMode": "INJECTED_TEST_PAYLOAD",
+      "refreshTimestamp": "2026-12-24T14:40:32.767Z",
+      "completedAt": "2026-12-24T14:40:32.767Z",
+      "recordsReceived": 1,
+      "recordsInserted": 0,
+      "recordsUpdated": 0,
+      "recordsRejected": 1,
+      "errorCode": "VALIDATION_FAILED",
+      "errorMessage": "record[0].reportingDate: must be a real calendar date in YYYY-MM-DD format (for example 2026-12-01)."
+    },
+    {
+      "refreshRunId": 2,
+      "sourceSystem": "GA4",
+      "dataMode": "SYNTHETIC",
+      "status": "SUCCESS",
+      "inputMode": "SYNTHETIC_DATASET",
+      "refreshTimestamp": "2026-12-24T14:40:32.749Z",
+      "completedAt": "2026-12-24T14:40:32.751Z",
+      "recordsReceived": 30,
+      "recordsInserted": 0,
+      "recordsUpdated": 30,
+      "recordsRejected": 0,
+      "errorCode": null,
+      "errorMessage": null
+    },
+    {
+      "refreshRunId": 1,
+      "sourceSystem": "GA4",
+      "dataMode": "SYNTHETIC",
+      "status": "SUCCESS",
+      "inputMode": "SYNTHETIC_DATASET",
+      "refreshTimestamp": "2026-12-24T14:40:32.733Z",
+      "completedAt": "2026-12-24T14:40:32.738Z",
+      "recordsReceived": 30,
+      "recordsInserted": 30,
+      "recordsUpdated": 0,
+      "recordsRejected": 0,
+      "errorCode": null,
+      "errorMessage": null
+    }
+  ]
+}
+Step result:     PASS
+
+--- STEP 10 — Error test — malformed JSON body ---
+Request:         POST /api/refresh/website-sessions · raw body {"records": [{"reportingDate": "2026-11-20", "sessions": 500} (invalid JSON, missing closing braces)
+Expected result: HTTP 400; error.code "INVALID_JSON"; request rejected before the refresh runs; stored session rows unchanged at 30; refresh run count unchanged at 5
+Actual result:   HTTP 400; error.code "INVALID_JSON"; error.message "Request body must be valid JSON."; stored session rows 30; refresh runs 5
+Response/evidence:
+{
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "error": {
+    "code": "INVALID_JSON",
+    "message": "Request body must be valid JSON."
+  }
+}
+Step result:     PASS
+
+--- STEP 11 — Error test — request body larger than 100 KB ---
+Request:         POST /api/refresh/website-sessions · body 117 KB (one daily record plus 120,000 characters of padding)
+Expected result: HTTP 413; error.code "PAYLOAD_TOO_LARGE"; response stays labelled dataMode "SYNTHETIC", sourceLabel "SYNTHETIC DATASET."; stored session rows unchanged at 30; refresh run count unchanged at 5
+Actual result:   HTTP 413; error.code "PAYLOAD_TOO_LARGE"; error.message "Request body cannot exceed 100 KB."; dataMode "SYNTHETIC"; sourceLabel "SYNTHETIC DATASET."; stored session rows 30; refresh runs 5
+Response/evidence:
+{
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "error": {
+    "code": "PAYLOAD_TOO_LARGE",
+    "message": "Request body cannot exceed 100 KB."
+  }
+}
+Step result:     PASS
+
+Stopping the local PostgreSQL cluster to test the database-unavailable path...
+
+--- STEP 12 — Error and access limit — local PostgreSQL cluster stopped ---
+Request:         POST /api/refresh/website-sessions · body {} after the local PostgreSQL cluster was stopped
+Expected result: HTTP 503; error.code "DATABASE_UNAVAILABLE"; response stays labelled dataMode "SYNTHETIC", sourceLabel "SYNTHETIC DATASET.", liveIntegrationStatus "PENDING_AUTHORIZATION"; GET /api/health returns HTTP 503 with status "degraded" and database "down"
+Actual result:   HTTP 503; error.code "DATABASE_UNAVAILABLE"; error.message "The database is unavailable, so the refresh was not applied. Try again once PostgreSQL is reachable."; dataMode "SYNTHETIC"; sourceLabel "SYNTHETIC DATASET."; liveIntegrationStatus "PENDING_AUTHORIZATION"; GET /api/health HTTP 503; status "degraded"; database "down"
+Response/evidence:
+{
+  "sourceSystem": "GA4",
+  "sourceSystemLabel": "Google Analytics 4",
+  "metric": "website_sessions",
+  "metricLabel": "Website Sessions",
+  "dataMode": "SYNTHETIC",
+  "sourceLabel": "SYNTHETIC DATASET.",
+  "disclaimer": "SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.",
+  "liveIntegrationStatus": "PENDING_AUTHORIZATION",
+  "error": {
+    "code": "DATABASE_UNAVAILABLE",
+    "message": "The database is unavailable, so the refresh was not applied. Try again once PostgreSQL is reachable."
+  }
+}
+Step result:     PASS
+
+--- Errors recorded ---
+E-01  STEP 6   Invalid calendar date "2026-02-30"      HTTP 422 VALIDATION_FAILED · rejected before any write · FAILED audit run recorded · recovery: correct the date and resend
+E-02  STEP 7   Negative sessions value -5              HTTP 422 VALIDATION_FAILED · rejected before any write · FAILED audit run recorded · recovery: send a non-negative whole number
+E-03  STEP 8   Empty records list                      HTTP 422 VALIDATION_FAILED · rejected before any write · FAILED audit run recorded · recovery: send at least one daily record or {} for the sample window
+E-04  STEP 10  Malformed JSON body                     HTTP 400 INVALID_JSON · rejected at the JSON parser · no rows or audit runs written · recovery: send valid JSON
+E-05  STEP 11  Request body larger than 100 KB         HTTP 413 PAYLOAD_TOO_LARGE · rejected before the refresh runs · no rows or audit runs written · recovery: send a payload of 100 KB or less
+E-06  STEP 12  Local PostgreSQL cluster stopped        HTTP 503 DATABASE_UNAVAILABLE · refresh not applied · health reports database down · recovery: start PostgreSQL, confirm GET /api/health returns 200, retry (upsert makes retry safe)
+
+--- Access limits recorded ---
+AL-01  Live GA4 access is not approved or configured — GA4_PROPERTY_ID, GA4_CLIENT_ID, GA4_CLIENT_SECRET, and GA4_REFRESH_TOKEN are NOT SET; every response reports liveIntegrationStatus PENDING_AUTHORIZATION; sample data (bundled synthetic GA4-style dataset, label SYNTHETIC DATASET.) is used instead; no live GA4 API is called
+AL-02  Refresh requires a reachable PostgreSQL database — when the database is stopped the route returns HTTP 503 DATABASE_UNAVAILABLE and writes nothing (STEP 12)
+AL-03  Local test route only — no API authentication or rate limiting is implemented (Task 2 limitation)
+AL-04  Triggered on request — no scheduler; the refresh runs when POST /api/refresh/website-sessions is called (Task 2 limitation)
+AL-05  Synthetic data only — live GA4 data needs CWS approval and an authorized GA4 adapter before it can replace the sample source
+
+--- Step results (expected vs actual) ---
+STEP    Result  What was tested
+STEP 1  PASS    Check API and database health before refresh
+STEP 2  PASS    First automated refresh with sample data
+STEP 3  PASS    Repeated automated refresh (upsert, no duplicate dates)
+STEP 4  PASS    Read stored website sessions through the API
+STEP 5  PASS    Read refresh run history after the two successful refreshes
+STEP 6  PASS    Error test — invalid calendar date
+STEP 7  PASS    Error test — negative sessions value
+STEP 8  PASS    Error test — empty records list
+STEP 9  PASS    Read refresh run history after the three validation errors
+STEP 10 PASS    Error test — malformed JSON body
+STEP 11 PASS    Error test — request body larger than 100 KB
+STEP 12 PASS    Error and access limit — local PostgreSQL cluster stopped
+
+--- Secrets in this record ---
+Scanned the complete record for: the runtime-generated test database password, any database connection URI with an
+embedded password, the test database host:port, API key / OAuth token / private key / GitHub token / AWS key patterns,
+bearer tokens, and assigned secret literals.
+Matches found: 0
+Result: PASS — the record contains no secrets.
+
+--- Checks ---
+PASS  RT-EV-01 Health check before refresh returned HTTP 200 with database up and synthetic label
+PASS  RT-EV-02 First refresh returned HTTP 200 SUCCESS with 30 received, 30 inserted, 0 updated, 0 rejected, 30 stored
+PASS  RT-EV-03 First refresh stayed labelled SYNTHETIC DATASET. / SYNTHETIC / PENDING_AUTHORIZATION with inputMode SYNTHETIC_DATASET
+PASS  RT-EV-04 First refresh saved 30 rows for 30 distinct dates, all synthetic and labelled, linked to refresh run 1
+PASS  RT-EV-05 Repeated refresh returned HTTP 200 SUCCESS with 0 inserted, 30 updated, 30 total stored, run 2
+PASS  RT-EV-06 Repeated refresh kept 30 rows for 30 distinct dates (no duplicates) and linked them to refresh run 2
+PASS  RT-EV-07 Stored sessions read API returned 3 labelled daily rows with refreshedAt timestamps
+PASS  RT-EV-08 Refresh runs API listed both SUCCESS runs with insert and update counts
+PASS  RT-EV-09 Invalid date returned HTTP 422 VALIDATION_FAILED, wrote no session rows, and recorded a FAILED audit run
+PASS  RT-EV-10 Negative sessions returned HTTP 422 VALIDATION_FAILED, wrote no session rows, and recorded a FAILED audit run
+PASS  RT-EV-11 Empty records returned HTTP 422 VALIDATION_FAILED, wrote no session rows, and recorded a FAILED audit run
+PASS  RT-EV-12 Run history recorded 2 SUCCESS and 3 FAILED/VALIDATION_FAILED runs with no lost session rows
+PASS  RT-EV-13 Malformed JSON returned HTTP 400 INVALID_JSON without touching stored rows or audit runs
+PASS  RT-EV-14 Oversized payload returned HTTP 413 PAYLOAD_TOO_LARGE without touching stored rows or audit runs
+PASS  RT-EV-15 Stopped database returned HTTP 503 DATABASE_UNAVAILABLE and health reported HTTP 503 database down
+PASS  RT-EV-16 No recorded response exposes the test database password, connection string, or host:port
+PASS  RT-EV-17 Full record secret scan found 0 matches (no password, connection string, token, or key)
+PASS  RT-EV-18 All steps recorded an expected result and an actual result, with errors and access limits listed
+
+Result: 18/18 checks passed.
+Steps passed: 12/12.
+Finished: 2026-12-24T14:40:33.039Z
