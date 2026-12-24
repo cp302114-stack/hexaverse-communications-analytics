@@ -25,7 +25,7 @@
 | Data source used | **Sample data only** — bundled synthetic GA4-style dataset (`SYNTHETIC DATASET.`, live GA4 `PENDING_AUTHORIZATION`) and bundled **SIMULATED** Flodesk Email Open Rate sample (`SIMULATED`, live Flodesk `NOT_CONNECTED`) |
 | Basis | Task 2 and Task 3 READMEs, configuration and limitation records; Task 5 Subtask 1–3 route tests and issue log; Task 4 teammate walkthrough format; first-pass trial and revision record in `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` |
 | Done when | A teammate who did not write the guide follows it to run or simulate both routes and can find the owner, column-change steps and credential-safety instructions. |
-| Result | **Complete and trialled.** The guide answers all 18 trial answer checks; the independent non-builder trial runner executed 14/14 route steps on the real Task 2 and Task 3 code with sample data, recorded 7 first-pass stuck points, revised the guide from v1.0 to v1.1, and re-tested every stuck point to PASS. 0 credentials or personal values appear in the guide or trial record. |
+| Result | **Complete and trialled.** The guide answers all 18 trial answer checks; the independent non-builder trial runner executed 14/14 route steps on the real Task 2 and Task 3 code with sample data, recorded 7 first-pass stuck points, revised the guide from v1.0 to v1.1, and re-tested every stuck point to PASS. A human teammate who did not write the guide — **Omkar (Task 4 tester)** — then followed v1.1 on both routes with sample data on 24 December 2026, confirmed the owner, column-change steps and credential-safety instructions, and reported no blocking stuck points. 0 credentials or personal values appear in the guide or trial record. |
 
 > **SAMPLE DATA ONLY — LIVE ACCESS IS NOT APPROVED OR CONNECTED.** No live GA4 refresh and no live Flodesk or approved `MANUAL_EXPORT` upload has been tested. This guide does not claim any untested route works. No credential, secret, subscriber value, or donor personal data appears in this guide. Never put credentials or donor/subscriber personal data in code, screenshots, or shared documents.
 
@@ -524,7 +524,7 @@ Do not claim any item below works. These limits are carried from the Task 5 Subt
 
 **Other not-claimed items:** live GA4 refresh, live Flodesk upload, approved `MANUAL_EXPORT` upload, persistence across Task 3 restarts, post-restart retry, authentication or rate limiting, scheduling, cross-browser or concurrent use, and the official monthly Email Open Rate method (Assumption A-04, pending CWS confirmation; 39.82% demonstration weighted vs 39.00% simple average).
 
-**Human trial note:** the recorded trial in this delivery is by an independent non-builder, guide-only trial runner (scripted, not a human teammate). A blank human countersign sheet is included in the trial record for a teammate to repeat the walkthrough; no human sign-off is claimed until it is filled in.
+**Human trial note:** the scripted trial in this delivery was run by an independent non-builder, guide-only trial runner. After the scripted re-test on v1.1, a human teammate who did not write the guide — **Omkar (Task 4 tester)** — followed the final guide on **both routes** with sample data on **24 December 2026**, confirmed the **owner**, **column-change steps** and **credential-safety instructions**, and reported **no blocking stuck points**. The completed walkthrough record and findings HW-01 to HW-04 are in the trial record Section 8; no further guide revision was required.
 
 ---
 
@@ -635,7 +635,7 @@ Copy this checklist into your notes and tick each line.
 - Task 5 `docs/Hexaverse_Milestone_2_Task_5_Subtask_1.md` — automatic refresh route test record.
 - Task 5 `docs/Hexaverse_Milestone_2_Task_5_Subtask_2.md` — manual upload route test record.
 - Task 5 `docs/Hexaverse_Milestone_2_Task_5_Subtask_3_Issue_Log.md` — issue log with I-01 to I-10 and fixed/safe workaround/open status.
-- Task 5 `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` — teammate trial method, first-pass stuck points, revisions, re-test and blank human countersign sheet.
+- Task 5 `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` — teammate trial method, first-pass stuck points, revisions, re-test and completed human teammate walkthrough record (Omkar, 24 December 2026, findings HW-01 to HW-04).
 - Task 4 `TEAMMATE_WALKTHROUGH.md` — example teammate walkthrough record and unresolved gaps.
 
 ---
@@ -645,4 +645,4 @@ Copy this checklist into your notes and tick each line.
 | Version | Date | Change | Evidence |
 |---|---|---|---|
 | 1.0 draft | 24 December 2026 | First plain-language draft with basic route steps, sample/live labels, and short sections for owners, cadence, columns, failures and credentials | `coding/fixtures/handover-guide-v1.0-draft.md`; `coding/handover-trial-first-pass.txt` |
-| 1.1 | 24 December 2026 | Revised after the first-pass trial recorded 7 stuck points: added owner names and escalation table; cadence table; eight-column template, column-change steps and size limits; safe failure report fields and never-include list; approved credential storage, checks and exposure steps; in-memory reset warning; I-05 to I-10 limits; quick reference, checklist and glossary | `coding/handover-trial-evidence.txt`; `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md`; screenshots `docs/screenshots/subtask-4/01–05` |
+| 1.1 | 24 December 2026 | Revised after the first-pass trial recorded 7 stuck points: added owner names and escalation table; cadence table; eight-column template, column-change steps and size limits; safe failure report fields and never-include list; approved credential storage, checks and exposure steps; in-memory reset warning; I-05 to I-10 limits; quick reference, checklist and glossary. After the v1.1 re-test, a completed human teammate walkthrough by Omkar (Task 4 tester, 24 December 2026) confirmed the required answers and both routes with no blocking stuck points; no further guide text change was needed | `coding/handover-trial-evidence.txt`; `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` (including Section 8); screenshots `docs/screenshots/subtask-4/01–05` |

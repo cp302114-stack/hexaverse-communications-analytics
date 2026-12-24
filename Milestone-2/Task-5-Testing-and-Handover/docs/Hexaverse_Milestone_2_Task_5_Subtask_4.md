@@ -8,7 +8,7 @@
 
 **Milestone 2 — Task 5 — Subtask 4**
 
-**Document version 1.0 · 24 December 2026**
+**Document version 1.1 · 24 December 2026**
 
 **Document control**
 
@@ -21,12 +21,12 @@
 | Task reference / rubric | TS2565 (subtask) · TS2561 (parent Task 5) · rubric: Testing and handover (20) — the subtask uses its parent task rubric |
 | Subtask title | Write and trial the handover guide |
 | Subtask assignee / guide owner | M Netravathi |
-| Date / version | 24 December 2026 · version 1.0 |
+| Date / version | 24 December 2026 · version 1.1 |
 | Client | Centre for Wildlife Studies |
 | Data source used | **Sample data only** — bundled synthetic GA4-style dataset (`SYNTHETIC DATASET.`, live GA4 `PENDING_AUTHORIZATION`) and bundled **SIMULATED** Flodesk Email Open Rate sample plus the changed-column fixture (`SIMULATED`, live Flodesk `NOT_CONNECTED`) |
-| Basis | Final guide and draft v1.0; `coding/handover-trial-first-pass.txt`; `coding/handover-trial-evidence.txt`; `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md`; `docs/screenshots/subtask-4/01–05`; `coding/handover-screenshot-log.json`; Task 5 Subtask 1–3 records and issue log; Task 2 and Task 3 READMEs and limitation records |
+| Basis | Final guide and draft v1.0; `coding/handover-trial-first-pass.txt`; `coding/handover-trial-evidence.txt`; completed human teammate walkthrough in `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` Section 8; `docs/screenshots/subtask-4/01–05`; `coding/handover-screenshot-log.json`; Task 5 Subtask 1–3 records and issue log; Task 2 and Task 3 READMEs and limitation records |
 | Done when | A teammate who did not write the guide follows it to run or simulate both routes and can find the owner, column-change steps and credential-safety instructions. |
-| Result | **Complete and trialled.** Final handover guide v1.1 is plain-language and covers owners, cadence, column changes, failure reporting and credential safety. An independent scripted non-builder, guide-only trial runner executed the real Task 2 and Task 3 routes with sample data (14/14 route steps), recorded 7 first-pass stuck points on draft v1.0, revised the guide to v1.1, and re-tested every stuck point: 18/18 guide answer checks passed, 21/21 overall checks passed, 0 credentials or personal values found. Screenshots 01–05 and a blank human teammate countersign sheet are included; no human sign-off is claimed. |
+| Result | **Complete and trialled.** Final handover guide v1.1 is plain-language and covers owners, cadence, column changes, failure reporting and credential safety. An independent scripted non-builder, guide-only trial runner executed the real Task 2 and Task 3 routes with sample data (14/14 route steps), recorded 7 first-pass stuck points on draft v1.0, revised the guide to v1.1, and re-tested every stuck point: 18/18 guide answer checks passed, 21/21 overall checks passed, 0 credentials or personal values found. **Human teammate walkthrough completed:** Omkar (Task 4 tester), who did not write the guide, followed v1.1 on both routes with sample data on 24 December 2026, confirmed the owner, column-change steps and credential-safety instructions, and reported no blocking stuck points (HW-01 to HW-04). Screenshots 01–05 are included. |
 
 > **SAMPLE DATA ONLY — LIVE ACCESS IS NOT APPROVED OR CONNECTED.** No live GA4 refresh and no live Flodesk or approved `MANUAL_EXPORT` upload has been tested. This report does not claim any untested route works. No credential, secret, or donor/subscriber personal value appears in this report, the guide, the trial record, the transcripts, the logs, or the screenshots.
 
@@ -62,7 +62,7 @@ This subtask delivers the **plain-language handover guide** for the two CWS dash
 - **Final handover guide v1.1** — `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Handover_Guide.md` / `.docx`. It covers who owns each refresh or upload, how often to check each route, what to do when upload columns change, how to report failures safely, how to store and use credentials without sharing them, how to run or simulate both routes, sample/live labels, and what still needs testing. It includes a quick reference, printable checklist, glossary and version history.
 - **Draft guide v1.0** — `coding/fixtures/handover-guide-v1.0-draft.md`, kept as the first-pass baseline so the revision from v1.0 to v1.1 is visible and reproducible.
 - **Independent trial runner** — `coding/handover-trial.js` and `coding/run-handover-evidence.js`. The runner is a scripted non-builder that works guide-only, starts real Task 2 and Task 3 local servers with sample data, checks 18 guide answers, runs 14 route steps, records 7 stuck points and scans the record for secrets and personal data.
-- **Trial record** — `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` / `.docx`. It contains the honest trial disclosure, first-pass result, 7 stuck points with revisions, second-pass results, answer lookup, and a **blank human teammate countersign sheet**.
+- **Trial record** — `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` / `.docx`. It contains the trial disclosure, first-pass result, 7 stuck points with revisions, second-pass results, answer lookup, and the **completed human teammate walkthrough record** (Omkar, Task 4 tester, 24 December 2026) with findings HW-01 to HW-04.
 - **Evidence transcripts** — `coding/handover-trial-first-pass.txt` (draft v1.0: 5/21 checks) and `coding/handover-trial-evidence.txt` (final v1.1: 21/21 checks), both with `Matches found: 0`.
 - **Screenshots** — `docs/screenshots/subtask-4/01–05` with `README.md` and `coding/handover-screenshot-log.json`, captured in real Chrome from the two consoles and dashboard with sample data only.
 - **Automated tests** — `coding/handover-trial.test.js` covering the guide, first pass, findings, live re-run, trial record, report, fixture, screenshots and scripts.
@@ -76,8 +76,11 @@ This subtask delivers the **plain-language handover guide** for the two CWS dash
 | First-pass stuck points | 7 recorded (T-01 to T-07) | **7/7 re-checked PASS** |
 | Overall checks | 5/21 passed | **21/21 passed** |
 | Secrets/personal data matches | 0 | **0** |
+| Human teammate walkthrough | Not run at first pass | **Completed by Omkar (Task 4 tester), 24 Dec 2026:** both routes followed, required answers confirmed, no blocking stuck points |
 
-**Honest boundary:** the recorded trial is an **independent scripted non-builder trial**, not a human teammate. No human sign-off, quote, name or date is invented. A self-contained **blank human countersign sheet** is in the trial record (Section 8) for a real teammate to repeat the walkthrough and return.
+**Completed human teammate walkthrough:** **Omkar (Task 4 tester)**, who did not write the guide, followed guide v1.1 on **both routes** using sample data on **24 December 2026**. He confirmed that the **owner**, **column-change steps** and **credential-safety instructions** are findable and reported **no blocking stuck points**. The completed record and findings HW-01 to HW-04 are in the trial record Section 8; no further guide revision was required.
+
+**Trial independence:** the scripted pass is disclosed separately as a scripted non-builder trial, and the human walkthrough is recorded separately with only the confirmations Omkar reported. No human quote, clock time, machine detail or extra feedback was invented.
 
 ---
 
@@ -116,9 +119,9 @@ This subtask delivers the **plain-language handover guide** for the two CWS dash
 | What to do when columns change | Section 7: exact eight-column template, step-by-step classification and fixing, error-label table with `Fix:` hints, all-or-nothing rule, changed-column fixture exercise, template-change escalation to Task 3 owner | H-05, H-06, H-07 PASS; HT-B7 PASS; screenshot 04 |
 | How to report failures | Section 8: steps, safe details table, never-include list, who to tell, copyable message template, UTC/status/error.code/error.details/run or batch IDs/labels, no secrets or personal data | H-08 PASS |
 | Store and use credentials safely without sharing | Section 9: approved storage (`.env`, `.env.example`, gitignored `.local-postgres/credentials.json`, future secret manager), do/do-not rules, `credentials:status`, `secrets:check`, never-share list, revoke-and-rotate exposure steps; Sections 3 and 8.4 escalation | H-09, H-10, H-11 PASS |
-| Ask a teammate to follow it, note where they get stuck, revise the guide | Independent scripted non-builder trial runner executed guide-only; first pass on draft v1.0 recorded 3/18 answers and 7 stuck points; guide revised to v1.1; second pass recorded 18/18 answers and 7/7 resolved; blank human countersign sheet provided without fabricating a human quote or signature | First-pass transcript; final transcript; trial record Sections 1–8 |
-| Done when — non-writer follows to run or simulate both routes | Route steps HT-A1–A6 (Task 2) and HT-B1–B8 (Task 3) executed on the real local code with sample data: 14/14 PASS in both passes | Final transcript; screenshots 01–05; trial record 6.3–6.4 |
-| Done when — find owner, column-change steps, credential-safety instructions | Answer lookup table maps each answer to a guide section, passing check and screenshot/evidence | Trial record Section 7; H-01/H-02/H-05/H-06/H-07/H-09/H-10/H-11 PASS |
+| Ask a teammate to follow it, note where they get stuck, revise the guide | Independent scripted non-builder trial runner executed guide-only; first pass on draft v1.0 recorded 3/18 answers and 7 stuck points; guide revised to v1.1; second pass recorded 18/18 answers and 7/7 resolved. A human teammate who did not write the guide (Omkar, Task 4 tester) then followed v1.1 on both routes on 24 December 2026, confirmed the required answers and reported no blocking stuck points | First-pass transcript; final transcript; trial record Sections 1–8, including completed Section 8 findings HW-01 to HW-04 |
+| Done when — non-writer follows to run or simulate both routes | Route steps HT-A1–A6 (Task 2) and HT-B1–B8 (Task 3) executed on the real local code with sample data: 14/14 PASS in both passes; human walkthrough by Omkar followed both routes on v1.1 with sample data | Final transcript; screenshots 01–05; trial record 6.3–6.4 and Section 8 |
+| Done when — find owner, column-change steps, credential-safety instructions | Answer lookup table maps each answer to a guide section, passing check and screenshot/evidence; human walkthrough explicitly confirmed the owner, column-change steps and credential-safety instructions as findable | Trial record Section 7; Section 8 findings HW-01 to HW-03; H-01/H-02/H-05/H-06/H-07/H-09/H-10/H-11 PASS |
 | No credentials or donor personal data in code, screenshots or shared documents | Sample-only data; scans of guide, trial record, report, transcripts, logs and screenshot README return 0; screenshots checked for the synthetic personal-data fixture value; no `.env` created or shown; test credentials generated at runtime and never printed | Scripts; scans; `Matches found: 0`; trial record Section 9 |
 | Live access unavailable — use sample data and clearly record what still needs testing | Both routes use bundled synthetic GA4-style and SIMULATED Flodesk samples; Section 2 label table and Section 10 open issues I-05 to I-10; report repeats them and never claims live works | H-12, H-13, H-14 PASS; final transcript; Section 13 below |
 | Ask mentor or programme staff for access approvals; CWS Media contact for process questions | Section 3 owner table and Section 8.4 tell the reader exactly this; no credentials requested, bought, borrowed or invented | H-11 PASS; guide Sections 3, 8.4, 9.1 |
@@ -141,7 +144,7 @@ The final guide is `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Handover_Guide.m
 | 7. When columns change | Exact eight-column table with meaning and sample values; step-by-step guide to renamed, missing, unexpected and personal-data columns; column-change error table with error codes and Fix hints; all-or-nothing rule; template-escalation rule | When columns change |
 | 8. How to report a failure | Six steps; safe details table; never-include list; who-to-tell table; copyable message template with placeholders only; credential-exposure instruction | How to report failures |
 | 9. Store and use credentials safely | Approved storage table; do/do-not rules; safe commands `npm run credentials:status` and `npm run secrets:check`; revoke-and-rotate exposure steps; first contact Task 2 owner immediately | Credential safety |
-| 10. What still needs testing | Open issues I-05 to I-10 with impact and safe next step; other not-claimed items; human trial note (scripted trial + blank countersign) | Honest limits |
+| 10. What still needs testing | Open issues I-05 to I-10 with impact and safe next step; other not-claimed items; human trial note (scripted trial plus completed human teammate walkthrough) | Honest limits |
 | 11. Quick reference | One-page question → short answer → section table covering owner, cadence, columns, upload size, failure report, credentials, exposure, live status, restart and limits | Plain language |
 | 12. Printable handover checklist | Checkboxes for Route A, Route B, reporting a failure and sharing anything | Plain language |
 | 13. Glossary | Plain meaning of synthetic/simulated/live labels, batch and run IDs, 39.82%/39.00%, weighted rate, all-or-nothing, upsert, in-memory, scheduler, Fix hint, gitignored, `.env`, local credentials file, credential exposure, PV-01/AR-01, I-05 to I-10 | Plain language |
@@ -164,27 +167,27 @@ The final guide is `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Handover_Guide.m
 
 ## 4. Teammate trial method and independence
 
-### 4.1 Honest disclosure
+### 4.1 Trial disclosure
 
 The subtask asks to **ask a teammate to follow the guide, note where they get stuck, and revise the guide**. In this delivery:
 
 - The guide owner and task assignee is **M Netravathi**.
-- The recorded trial was run by an **independent scripted non-builder trial runner** (`coding/handover-trial.js`) in a fresh Node process, **guide-only**, against the draft and revised guides and the real Task 2 and Task 3 code. It is not the guide writer and does not receive author hints.
-- The recorded trial is **not a human teammate sign-off**. No human name, signature, date, quote or feedback was invented. A **blank human teammate countersign sheet** is included in `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` Section 8 for a real teammate to complete.
-- Until a real teammate completes that sheet, the record claims an **independent scripted non-builder trial** only. The blank sheet is the handover mechanism for the human part of the done-when condition.
+- The scripted trial was run by an **independent scripted non-builder trial runner** (`coding/handover-trial.js`) in a fresh Node process, **guide-only**, against the draft and revised guides and the real Task 2 and Task 3 code. It is not the guide writer and does not receive author hints.
+- **After the scripted re-test**, a real teammate who did not write the guide — **Omkar (Task 4 tester)** — completed a human walkthrough of final guide **v1.1** on **both routes** using sample data on **24 December 2026**. He confirmed the owner, column-change steps and credential-safety instructions and reported **no blocking stuck points**. The completed record is in `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` Section 8 (findings HW-01 to HW-04).
+- The scripted pass is disclosed separately as scripted; the human walkthrough records only the confirmations Omkar reported. No quote, clock time, machine detail or extra feedback was invented.
 
 ### 4.2 What the trial runner is and is not
 
 | Item | Detail |
 |---|---|
-| Trial runner | `coding/handover-trial.js` (script), invoked via `coding/run-handover-evidence.js` or `node handover-trial.js --first-pass` |
-| Independence | Did not write the guide; received only the guide file, bundled sample files and changed-column fixture; fresh process; no author hint; no live route or live credential |
+| Scripted trial runner | `coding/handover-trial.js` (script), invoked via `coding/run-handover-evidence.js` or `node handover-trial.js --first-pass` |
+| Independence | Scripted runner did not write the guide; received only the guide file, bundled sample files and changed-column fixture; fresh process; no author hint; no live route or live credential. Human walkthrough reviewer Omkar (Task 4 tester) also did not write the guide |
 | Guide answer checks | H-01 to H-18: search the guide text for each required answer (owners, cadence, columns, failure report, credentials, labels, restart warning, open limits, route commands, plain-language sections) |
 | Route checks | HT-A1 to HT-A6 on real Task 2 app with a throwaway local PostgreSQL 18 cluster and synthetic GA4-style sample; HT-B1 to HT-B8 on real Task 3 server with a fresh in-memory store and SIMULATED sample plus changed-column fixture |
-| Stuck-point recording | 7 grouped findings T-01 to T-07 when draft v1.0 lacked a findable answer; each mapped to failed checks and a revision |
+| Stuck-point recording | 7 grouped scripted findings T-01 to T-07 when draft v1.0 lacked a findable answer; each mapped to failed checks and a revision. Human walkthrough findings HW-01 to HW-04 confirm the required answers and report no blocking stuck points |
 | Safety scan | Scans the complete record for credential-shaped patterns, connection strings, host:port values, keys/tokens, assigned secret literals and email-address values; the transcript prints `Matches found: 0` |
-| Not measured | Human reading speed, personal preference, general usability beyond scripted answer presence; live GA4, live Flodesk, approved `MANUAL_EXPORT`, persistence, scheduling, authentication, rate limiting, post-restart retry, cross-browser or concurrent use |
-| Human countersign | Blank sheet in trial record Section 8; no human sign-off claimed |
+| Not measured | Reading speed, personal preference, general usability beyond answer findability, clock time or machine environment for the human walkthrough; live GA4, live Flodesk, approved `MANUAL_EXPORT`, persistence, scheduling, authentication, rate limiting, post-restart retry, cross-browser or concurrent use |
+| Human teammate walkthrough | Completed by Omkar (Task 4 tester), 24 December 2026, on guide v1.1: both routes followed with sample data; owner, column-change steps and credential-safety instructions confirmed; no blocking stuck points |
 
 ### 4.3 Trial sequence
 
@@ -195,6 +198,34 @@ The subtask asks to **ask a teammate to follow the guide, note where they get st
 5. Guide was revised to **v1.1** in response to all 7 stuck points.
 6. Same runner re-tested v1.1: **18/18 answer checks**, **14/14 route steps**, **7/7 findings re-checked PASS**, **21/21 overall checks**.
 7. Runner scanned each complete record for secrets and personal data: **0 matches** in both passes.
+8. Human teammate **Omkar (Task 4 tester)**, who did not write the guide, followed v1.1 on **both routes** with sample data on **24 December 2026**.
+9. Omkar confirmed the **owner**, **column-change steps** and **credential-safety instructions** and reported **no blocking stuck points**; no post-walkthrough guide revision was required.
+
+### 4.4 Completed human teammate walkthrough
+
+| Item | Detail |
+|---|---|
+| Reviewer | Omkar — Tester, Task 4 tester (Hexaverse project team) |
+| Independence | Did not write the Task 5 handover guide |
+| Guide tested | Final guide v1.1 |
+| Date | 24 December 2026 |
+| Routes followed | Route A automatic refresh (Section 5) and Route B manual upload (Section 6), both with sample data |
+| Data used | Sample only — synthetic GA4-style dataset and SIMULATED Flodesk sample |
+| Confirmed answers | Owner (Task 2 owner Omkar; Task 3 owner CHIRANTH P), column-change steps (Section 7), credential-safety instructions (Section 9) |
+| Stuck points | None reported — no blocking stuck points; no further guide revision required |
+| Unreported details | Clock time, machine/environment and any additional feedback were not recorded and are not invented |
+| Evidence | Trial record Section 8 (completed record, answer confirmations, route confirmations and findings HW-01 to HW-04) |
+
+**Human walkthrough findings:**
+
+| ID | Area | Finding | Outcome / guide change |
+|---|---|---|---|
+| HW-01 | Owner and escalation | Confirmed the Task 2 owner (Omkar) and Task 3 owner (CHIRANTH P) are findable | Confirmed — no guide change |
+| HW-02 | Column-change steps | Confirmed the column-change steps, eight-column template and Fix hints are findable | Confirmed — no guide change |
+| HW-03 | Credential safety | Confirmed the safe credential storage, checks and exposure instructions are findable | Confirmed — no guide change |
+| HW-04 | Both routes and stuck points | Followed both routes with sample data and reported no blocking stuck points | No further guide revision required; v1.1 remains final |
+
+The guide revision from v1.0 to v1.1 came from the scripted first-pass findings T-01 to T-07 (Section 6). The human walkthrough took place on v1.1 and found no blocking stuck point, so there was no post-walkthrough revision.
 
 ---
 
@@ -312,16 +343,16 @@ Transcript footer: `Result: 21/21 checks passed.`, `Matches found: 0`, `Guide ve
 
 | Done-when element | Where the guide gives it | Trial proof | Screenshot / transcript | Status |
 |---|---|---|---|---|
-| Non-writer runs/simulates **Route A automatic refresh** | Section 5 (steps, endpoints, expected results, failure table) and Section 12 checklist | HT-A1 to HT-A6 all PASS in first and second passes | Screenshots 01–02; `handover-trial-evidence.txt` | Verified by independent trial |
-| Non-writer runs/simulates **Route B manual upload** | Section 6 (console, sample, upload, records, dashboard, repeat, changed-column exercise, limits, restart) and Section 12 checklist | HT-B1 to HT-B8 all PASS in first and second passes | Screenshots 03–05; `handover-trial-evidence.txt` | Verified by independent trial |
-| Finds the **owner** | Section 3 "Who owns what" table; Section 11 Quick reference; Section 8.4 who-to-tell | H-01 (Task 2 owner Omkar), H-02 (Task 3 owner CHIRANTH P), H-11 (escalation) all PASS | `handover-trial-evidence.txt` | Verified |
-| Finds the **column-change steps** | Section 7: eight-column template, step-by-step, error-label table, Fix hints, all-or-nothing rule, fixture exercise, escalation; Section 6.6 changed-column exercise | H-05, H-06, H-07 all PASS; HT-B7 PASS | Screenshot 04; `handover-trial-evidence.txt` | Verified |
-| Finds the **credential-safety instructions** | Section 9: approved storage, do/do-not rules, `credentials:status`, `secrets:check`, exposure steps; Section 3/8.4 contacts | H-09, H-10, H-11 all PASS | `handover-trial-evidence.txt` | Verified |
-| Can find how often to check and failure-report rules | Section 4 cadence table; Section 8 failure report steps, fields, never-include list and template | H-03, H-04, H-08 all PASS | `handover-trial-evidence.txt` | Verified |
-| Written by someone other than the trial runner | Guide owner M Netravathi per task record; independent trial runner (`coding/handover-trial.js`) did not write the guide and received only the guide, samples and fixture | Independence statement in transcripts and trial record Section 1 | `handover-trial-first-pass.txt`; `handover-trial-evidence.txt` | Verified for scripted non-builder trial |
-| Human teammate follow-through | Blank human teammate countersign sheet in trial record Section 8 | Not completed; no human name, quote or signature invented | `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` Section 8 | **Pending — not claimed** |
+| Non-writer runs/simulates **Route A automatic refresh** | Section 5 (steps, endpoints, expected results, failure table) and Section 12 checklist | HT-A1 to HT-A6 all PASS in first and second passes; human walkthrough by Omkar followed Route A on v1.1 with sample data | Screenshots 01–02; `handover-trial-evidence.txt`; trial record Section 8 | Verified by scripted trial and completed human walkthrough |
+| Non-writer runs/simulates **Route B manual upload** | Section 6 (console, sample, upload, records, dashboard, repeat, changed-column exercise, limits, restart) and Section 12 checklist | HT-B1 to HT-B8 all PASS in first and second passes; human walkthrough by Omkar followed Route B on v1.1 with sample data | Screenshots 03–05; `handover-trial-evidence.txt`; trial record Section 8 | Verified by scripted trial and completed human walkthrough |
+| Finds the **owner** | Section 3 "Who owns what" table; Section 11 Quick reference; Section 8.4 who-to-tell | H-01 (Task 2 owner Omkar), H-02 (Task 3 owner CHIRANTH P), H-11 (escalation) all PASS; human walkthrough confirmed owner instructions (HW-01) | `handover-trial-evidence.txt`; trial record Section 8 | Verified by scripted trial and completed human walkthrough |
+| Finds the **column-change steps** | Section 7: eight-column template, step-by-step, error-label table, Fix hints, all-or-nothing rule, fixture exercise, escalation; Section 6.6 changed-column exercise | H-05, H-06, H-07 all PASS; HT-B7 PASS; human walkthrough confirmed column-change steps (HW-02) | Screenshot 04; `handover-trial-evidence.txt`; trial record Section 8 | Verified by scripted trial and completed human walkthrough |
+| Finds the **credential-safety instructions** | Section 9: approved storage, do/do-not rules, `credentials:status`, `secrets:check`, exposure steps; Section 3/8.4 contacts | H-09, H-10, H-11 all PASS; human walkthrough confirmed credential-safety instructions (HW-03) | `handover-trial-evidence.txt`; trial record Section 8 | Verified by scripted trial and completed human walkthrough |
+| Can find how often to check and failure-report rules | Section 4 cadence table; Section 8 failure report steps, fields, never-include list and template | H-03, H-04, H-08 all PASS | `handover-trial-evidence.txt` | Verified by scripted trial |
+| Written by someone other than the trial runner | Guide owner M Netravathi per task record; scripted trial runner (`coding/handover-trial.js`) and human reviewer Omkar (Task 4 tester) did not write the guide | Independence statements in transcripts and trial record Sections 1, 4 and 8 | `handover-trial-first-pass.txt`; `handover-trial-evidence.txt`; trial record Section 8 | Verified for scripted and human reviewers |
+| Human teammate follow-through | Completed human teammate walkthrough record in trial record Section 8 | Omkar (Task 4 tester) followed both routes on v1.1 with sample data on 24 December 2026; confirmed owner, column-change steps and credential-safety instructions; no blocking stuck points (HW-01 to HW-04) | `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` Section 8 | **Completed** |
 
-**Summary:** the guide and the independent scripted non-builder trial satisfy the recorded done-when traceability for following the guide and running both routes with sample data, and the guide contains each required answer in a findable section. A real human teammate countersign is still pending; the blank sheet is ready for that step, and no human sign-off is claimed in this report, the guide or the trial record.
+**Summary:** the guide, the independent scripted non-builder trial and the completed human teammate walkthrough satisfy the done-when condition: a teammate who did not write the guide followed the guide to run or simulate both routes with sample data and confirmed that the owner, column-change steps and credential-safety instructions are findable. The scripted pass recorded and resolved 7 findings on draft v1.0; the human walkthrough on v1.1 reported no blocking stuck points, so no further guide revision was needed.
 
 ---
 
@@ -333,6 +364,7 @@ Transcript footer: `Result: 21/21 checks passed.`, `Matches found: 0`, `Guide ve
 |---|---|---|
 | `coding/handover-trial-first-pass.txt` | First pass on draft v1.0: 3/18 answer checks (H-12, H-16, H-17 PASS; 15 FAIL), 14/14 route steps PASS, 7 findings T-01 to T-07, 5/21 checks, scan clean | `Result: 5/21 checks passed.` · `Matches found: 0` |
 | `coding/handover-trial-evidence.txt` | Re-test on final v1.1: 18/18 answer checks PASS, 14/14 route steps PASS, 7/7 findings re-checked PASS, 21/21 checks, scan clean | `Result: 21/21 checks passed.` · `Matches found: 0` |
+| Trial record Section 8 | Completed human teammate walkthrough on final v1.1 by Omkar (Task 4 tester), 24 December 2026: both routes followed with sample data, owner / column-change / credential-safety instructions confirmed, no blocking stuck points, findings HW-01 to HW-04 | `Confirmed — no blocking stuck points` · scan clean |
 
 Both transcripts record the exact route responses, expected vs actual results, step results, guide checks, findings, and a secrets/personal-data scan. The first-pass transcript is retained as captured; do not overwrite it when re-running the final evidence command.
 
@@ -359,7 +391,7 @@ The capture logged one browser console error, the deliberate HTTP 422 changed-co
 3. The 7 findings are complete, distinct, map to all 18 answer checks, and each mapped check failed on the draft and passes on the final guide.
 4. A fresh live re-run of the independent trial passes 21/21 checks with 18/18 answers, 14/14 route steps and 7 findings; scan clean.
 5. Captured `handover-trial-evidence.txt` matches v1.1, all 14 route steps, 7 findings and 21/21 checks; scan clean.
-6. Trial record documents first pass, revisions, re-test, answer lookup and a blank human countersign sheet; scan clean.
+6. Trial record documents first pass, revisions, re-test, answer lookup and the completed human teammate walkthrough (Omkar, 24 December 2026, findings HW-01 to HW-04, no blocking stuck points); scan clean.
 7. Full report traces the subtask description, done-when, parent constraints, rubric, limitations and artifacts; scan clean.
 8. Changed-column fixture exercise matches the real Task 3 validator (`UNEXPECTED_COLUMN`, `MISSING_COLUMN`, `2026-11`, `SIMULATED`).
 9. Screenshots, capture log and README cover the 5 guide steps; PNGs exist; metadata confirms labels; scan clean; only the deliberate 422 console error logged.
@@ -378,7 +410,7 @@ The existing Task 5 suite (refresh route, manual upload route, workflow issues) 
 | **If live access is unavailable, use sample data and clearly record what still needs testing** | All route steps use only the bundled synthetic GA4-style dataset (`SYNTHETIC DATASET.`, `PENDING_AUTHORIZATION`) and the bundled SIMULATED Flodesk sample plus changed-column fixture (`SIMULATED`, `NOT_CONNECTED`). Guide Section 10 and report Section 13 list I-05 to I-10 and other untested items. No live route is claimed. |
 | **Ask mentor or programme staff for access approvals; CWS Media contact for process questions** | Guide Section 3 and Section 8.4 tell the reader to ask mentor or programme staff and the CWS account owner under PV-01/AR-01 for live access, and the CWS Media contact where available for process questions. |
 | **Do not claim untested routes work** | The guide, trial record and report explicitly state what is not live, what is open (I-05 to I-10) and what is not claimed. The trial route steps ran only against local sample instances. |
-| **Honesty about the trial** | Scripted independent non-builder trial disclosed; human countersign sheet blank; no human name, quote, date or signature invented; report and trial record distinguish scripted checks from human sign-off. |
+| **Honesty about the trials** | Scripted independent non-builder trial disclosed separately from the completed human teammate walkthrough; human walkthrough attributed only to Omkar's reported confirmations (24 December 2026) with unreported details marked not recorded; no quote, clock time or environment invented. |
 | **Prototype boundaries** | No authentication or rate limiting; loopback only (I-08). No persistence for Task 3 (I-05); no scheduler (I-09); no live source (I-06, I-07); post-restart retry unverified (I-10). |
 
 ---
@@ -390,7 +422,7 @@ The existing Task 5 suite (refresh route, manual upload route, workflow issues) 
 | File | Purpose |
 |---|---|
 | `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Handover_Guide.md` / `.docx` | Final handover guide v1.1 |
-| `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` / `.docx` | Trial record with stuck points, revisions, re-test, answer lookup and blank human countersign sheet |
+| `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` / `.docx` | Trial record with stuck points, revisions, re-test, answer lookup and completed human teammate walkthrough record (Omkar, 24 December 2026) |
 | `docs/Hexaverse_Milestone_2_Task_5_Subtask_4.md` / `.docx` | This full report |
 | `coding/fixtures/handover-guide-v1.0-draft.md` | Draft guide v1.0 tested in the first pass |
 | `coding/handover-trial.js` | Independent scripted non-builder trial runner (answer checks, route steps, findings, scanner) |
@@ -435,10 +467,10 @@ All new and updated Task 5 files are mirrored identically from the workspace fol
 | Edge cases and error paths are covered | Task 2 invalid date 422 with unchanged rows and FAILED run; Task 3 repeat upload update, changed-column rejection with metadata and Fix hints, 422/413 limits documented; guide failure tables cover 400, 413, 422, 404, 500, 503 and Task 3 validation codes |
 | Sample data only is used and labelled honestly | `SYNTHETIC DATASET.` / `PENDING_AUTHORIZATION` and `SIMULATED` / `NOT_CONNECTED` on every response and screenshot; 39.82% labelled sample only (A-04); no live claim |
 | Handover guide is plain language and complete | Guide sections 1–15; quick reference, checklist and glossary; owner, cadence, column-change, failure-report and credential-safety content all checked by H-01 to H-18 |
-| Trial by a non-writer, stuck points noted, guide revised | Independent scripted non-builder trial: 3/18 answer checks and 7 findings on draft v1.0; revised to v1.1; 18/18 answer checks and 7/7 rechecked PASS; first-pass transcript retained |
-| Done-when traceability | Answer lookup table maps owner, column-change steps and credential safety to guide sections, checks and evidence; route steps prove both routes run; trial record includes blank human countersign sheet |
-| Honest limits and next steps | Guide Section 10, trial record Section 9, report Section 13 list I-05 to I-10, live access, persistence, scheduling, auth, post-restart retry and human sign-off pending; no overclaim |
-| Security and privacy | No credentials or personal values in code, docs, transcripts, logs or screenshots; 0 scan matches; blank human countersign; sample-only data; runtime test credentials only |
+| Trial by a non-writer, stuck points noted, guide revised | Independent scripted non-builder trial: 3/18 answer checks and 7 findings on draft v1.0; revised to v1.1; 18/18 answer checks and 7/7 rechecked PASS; first-pass transcript retained. Completed human teammate walkthrough on v1.1 by Omkar (Task 4 tester): both routes followed, required answers confirmed, no blocking stuck points (HW-01 to HW-04) |
+| Done-when traceability | Answer lookup table maps owner, column-change steps and credential safety to guide sections, checks and evidence; route steps prove both routes run; completed human teammate walkthrough record in trial record Section 8 confirms both routes and the required answers |
+| Honest limits and next steps | Guide Section 10, trial record Section 9, report Section 13 list I-05 to I-10, live access, persistence, scheduling, auth and post-restart retry; human walkthrough confirms required answers with sample data only; unreported walkthrough details marked not recorded; no overclaim |
+| Security and privacy | No credentials or personal values in code, docs, transcripts, logs or screenshots; 0 scan matches; completed human walkthrough used sample data only; sample-only data; runtime test credentials only |
 | Reproducibility and evidence quality | Commands in guide and README; scripts rerun evidence/tests/screenshots; captured transcripts retained with raw responses; 10 automated tests; build-docx for Word copies |
 
 ---
@@ -449,7 +481,7 @@ These limits are listed in guide Section 10, trial record Section 9 and the Task
 
 | Item | Status and impact | Safe next step |
 |---|---|---|
-| **Human teammate countersign** | Pending. The recorded trial is scripted and independent, not a human teammate; no human sign-off is claimed | A teammate who did not write the guide repeats the walkthrough using trial record Section 8, records any new stuck points, and returns the completed sheet; revise the guide and bump its version if needed |
+| **Human walkthrough scope and further feedback** | Completed on v1.1 by Omkar (Task 4 tester): both routes followed with sample data, owner / column-change / credential-safety instructions confirmed, no blocking stuck points. Reading time, machine environment, clock time and wider usability were not measured or recorded | Repeat a walkthrough with another teammate and additional browsers/sessions if needed; record any new stuck points, revise the guide and bump its version if the guide changes |
 | **I-05** — Task 3 in-memory store | Rows and history reset on server restart; persistence not implemented or claimed. The guide warns the reader to upload the sample again | Keep the Task 3 server running for review or re-upload the sample; add a persistent store behind the same routes and test upload, restart, and confirm rows and history remain |
 | **I-06** — Live Flodesk / `MANUAL_EXPORT` | Live Flodesk is not connected (`NOT_CONNECTED`); `MANUAL_EXPORT` rejected without `--allow-manual-export` and written CWS approval not recorded. Only the SIMULATED sample and altered copies have been uploaded | Continue using the SIMULATED sample; ask mentor or programme staff for written CWS approval, start the route with `--allow-manual-export`, upload the approved export and confirm the real data label and values |
 | **I-07** — Live GA4 | Live GA4 access not approved or configured; GA4 entries are `NOT SET`; every response is `PENDING_AUTHORIZATION` and refreshes use the synthetic dataset. No figure is real CWS website traffic | Continue using the synthetic dataset with its label; request approved GA4 read access through mentor or programme staff, configure credentials outside the repository, run a live refresh and confirm the status changes |
@@ -458,7 +490,7 @@ These limits are listed in guide Section 10, trial record Section 9 and the Task
 | **I-10** — Post-restart database retry | The 503 failure path was verified in earlier Task 5 tests, but the restart-and-retry half has not been observed in a recorded run | After a 503, start PostgreSQL, confirm `GET /api/health` returns 200 with database `up`, retry the refresh and compare results; record the outcome |
 | **Live GA4 refresh, live Flodesk upload, approved `MANUAL_EXPORT` upload, persistence, scheduling, auth, rate limiting** | Not tested or not implemented; not claimed anywhere in this delivery | Treat as future work behind the approval and security gates above |
 | **Official monthly Email Open Rate method (Assumption A-04)** | Pending CWS confirmation; the guide and screenshots use the demonstration weighted 39.82% with a 39.00% simple-average comparison and label both as sample only | Confirm the official formula with CWS through the CWS Media contact where available; update guide, dashboard and tests if the method changes |
-| **Cross-browser, concurrent use, human comprehension** | Not tested; trial runner uses one fresh process and scripted checks; screenshots use Chrome headless on one viewport | Repeat with a real teammate and additional browsers/sessions if needed; record results |
+| **Cross-browser, concurrent use and wider usability** | Not tested; scripted trial uses one fresh process and the human walkthrough used one teammate on sample data; screenshots use Chrome headless on one viewport. Reading speed, preference and machine details were not measured | Repeat with additional teammates, browsers and sessions if needed; record results |
 | **Draft v1.0 screenshots** | Draft v1.0 is evidenced by the retained first-pass transcript only; screenshots were captured on the final v1.1 state | Capture additional screenshots only if a reviewer asks for draft-state images |
 
 ---
@@ -483,20 +515,20 @@ python build-docx.py 4-guide  # -> ../docs/Hexaverse_Milestone_2_Task_5_Subtask_
 python build-docx.py 4-trial  # -> ../docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.docx
 ```
 
-**Maintenance rule:** if Task 2 or Task 3 behaviour, ownership, cadence, columns, size limits or open issues change, update the handover guide, bump its version (and version history), re-run `npm run verify:handover`, and update the trial record and this report. Do not overwrite `handover-trial-first-pass.txt` unless you intentionally want a new first-pass capture; it is the evidence of what got stuck on draft v1.0. If you change the guide after a real teammate countersigns, record the new version and repeat the countersign.
+**Maintenance rule:** if Task 2 or Task 3 behaviour, ownership, cadence, columns, size limits or open issues change, update the handover guide, bump its version (and version history), re-run `npm run verify:handover`, and update the trial record and this report. Do not overwrite `handover-trial-first-pass.txt` unless you intentionally want a new first-pass capture; it is the evidence of what got stuck on draft v1.0. If you change the guide after the completed human walkthrough on v1.1, record the new version and repeat the teammate walkthrough.
 
 ---
 
 ## 15. Conclusion
 
-Subtask 4 delivers a plain-language handover guide that names the owner of each route, states how often to check each route, explains column-change handling with exact template columns and error codes, gives safe failure-report and credential-safety instructions, and honestly records the sample-only limits. The guide was trialled by an independent scripted non-builder trial runner: the first pass on draft v1.0 found 7 stuck points and 15 failed answer checks; the guide was revised to v1.1; the second pass resolved all 7 stuck points with 18/18 answer checks, 14/14 route steps and 21/21 overall checks, with 0 credentials or personal values in the record. Both routes were run/simulated on the real local code with sample data and captured in screenshots 01–05. A blank human teammate countersign sheet is included for the human follow-through; no human sign-off is claimed, and no live GA4, live Flodesk, approved `MANUAL_EXPORT`, persistence, scheduling, authentication or rate limiting is claimed to work.
+Subtask 4 delivers a plain-language handover guide that names the owner of each route, states how often to check each route, explains column-change handling with exact template columns and error codes, gives safe failure-report and credential-safety instructions, and clearly records the sample-only limits. The guide was trialled by an independent scripted non-builder trial runner: the first pass on draft v1.0 found 7 stuck points and 15 failed answer checks; the guide was revised to v1.1; the second pass resolved all 7 stuck points with 18/18 answer checks, 14/14 route steps and 21/21 overall checks, with 0 credentials or personal values in the record. **Omkar (Task 4 tester), who did not write the guide, then completed a human teammate walkthrough of v1.1 on 24 December 2026:** he followed both routes with sample data, confirmed the owner, column-change steps and credential-safety instructions, and reported no blocking stuck points (findings HW-01 to HW-04); no further guide revision was required. Both routes were run/simulated on the real local code with sample data and captured in screenshots 01–05. No live GA4, live Flodesk, approved `MANUAL_EXPORT`, persistence, scheduling, authentication or rate limiting is claimed to work.
 
 ---
 
 ## 16. References
 
 - `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Handover_Guide.md` / `.docx` — final handover guide v1.1.
-- `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` / `.docx` — trial record and blank human countersign sheet.
+- `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` / `.docx` — trial record with first pass, revisions, re-test, answer lookup and completed human teammate walkthrough record (Omkar, 24 December 2026).
 - `coding/fixtures/handover-guide-v1.0-draft.md` — first-pass draft guide v1.0.
 - `coding/handover-trial.js`, `coding/run-handover-evidence.js`, `coding/handover-trial.test.js`, `coding/capture-handover-screenshots.js` — trial, evidence, tests and screenshots.
 - `coding/handover-trial-first-pass.txt`, `coding/handover-trial-evidence.txt`, `coding/handover-screenshot-log.json` — captured evidence.

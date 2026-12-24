@@ -6,7 +6,7 @@
 
 # Teammate Trial Record — Handover Guide
 
-**Independent non-builder, guide-only trial · first pass on draft v1.0 and re-test on revised v1.1 · 24 December 2026**
+**Independent scripted non-builder trial and completed human teammate walkthrough · first pass on draft v1.0 and re-test on revised v1.1 · 24 December 2026**
 
 **Document control**
 
@@ -18,13 +18,13 @@
 | Subtask | Subtask 4 — Write and trial the handover guide |
 | Task reference / rubric | TS2565 (subtask) · TS2561 (parent Task 5) · rubric: Testing and handover (20) — the subtask uses its parent task rubric |
 | Subtask assignee / guide owner | M Netravathi |
-| Trial runner | Independent scripted non-builder trial runner (`coding/handover-trial.js`), guide-only, fresh process |
+| Trial runners | Scripted trial: independent non-builder trial runner (`coding/handover-trial.js`), guide-only, fresh process. Human walkthrough: **Omkar (Task 4 tester)**, who did not write the handover guide |
 | Guide versions trialled | Draft v1.0 (`coding/fixtures/handover-guide-v1.0-draft.md`) → revised v1.1 (`docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Handover_Guide.md`) |
 | Date | 24 December 2026 |
 | Data used | **Sample data only** — bundled synthetic GA4-style dataset (`SYNTHETIC DATASET.`, live GA4 `PENDING_AUTHORIZATION`) and bundled **SIMULATED** Flodesk Email Open Rate sample plus the changed-column fixture (`SIMULATED`, live Flodesk `NOT_CONNECTED`) |
-| Basis | `coding/handover-trial-first-pass.txt` (draft v1.0 first pass); `coding/handover-trial-evidence.txt` (v1.1 re-test); `docs/screenshots/subtask-4/01–05`; `coding/handover-screenshot-log.json`; full report `docs/Hexaverse_Milestone_2_Task_5_Subtask_4.md` |
+| Basis | `coding/handover-trial-first-pass.txt` (draft v1.0 first pass); `coding/handover-trial-evidence.txt` (v1.1 re-test); completed human teammate walkthrough in Section 8; `docs/screenshots/subtask-4/01–05`; `coding/handover-screenshot-log.json`; full report `docs/Hexaverse_Milestone_2_Task_5_Subtask_4.md` |
 | Done when | A teammate who did not write the guide follows it to run or simulate both routes and can find the owner, column-change steps and credential-safety instructions. |
-| Result | **Trial complete.** First pass on draft v1.0: 3/18 guide answer checks passed, 14/14 route steps passed, 7 stuck points recorded, 5/21 checks passed, 0 secrets/personal values. Revised to v1.1: 18/18 guide answer checks passed, 14/14 route steps passed, all 7 stuck points re-checked PASS, 21/21 checks passed, 0 secrets/personal values. Human teammate countersign sheet left blank in Section 8; no human sign-off is claimed until it is filled in. |
+| Result | **Trial complete.** First pass on draft v1.0: 3/18 guide answer checks passed, 14/14 route steps passed, 7 stuck points recorded, 5/21 checks passed, 0 secrets/personal values. Revised to v1.1: 18/18 guide answer checks passed, 14/14 route steps passed, all 7 stuck points re-checked PASS, 21/21 checks passed, 0 secrets/personal values. **Human teammate walkthrough:** Omkar (Task 4 tester), who did not write the guide, followed v1.1 on both routes with sample data on 24 December 2026, confirmed the owner, column-change steps and credential-safety instructions, and reported no blocking stuck points; no further guide revision was required. |
 
 > **SAMPLE DATA ONLY — LIVE ACCESS IS NOT APPROVED OR CONNECTED.** No live GA4 refresh and no live Flodesk or approved `MANUAL_EXPORT` upload was used in this trial. No credential, secret, or personal value appears in this record. Never put credentials or donor/subscriber personal data in code, screenshots, or shared documents.
 
@@ -39,7 +39,7 @@
 5. Stuck points recorded and revisions made
 6. Second pass on revised v1.1 — actual results
 7. Answer lookup for the done-when condition
-8. Human teammate countersign sheet (blank)
+8. Human teammate walkthrough record (completed)
 9. Boundaries, limitations and what is not claimed
 10. References
 
@@ -58,17 +58,18 @@ The task description also says: **ask a teammate to follow it, note where they g
 - **First pass:** the runner tested **draft v1.0** (`coding/fixtures/handover-guide-v1.0-draft.md`). It recorded **3/18 guide answer checks passed**, **14/14 route steps passed**, **7 grouped stuck points**, and **5/21 overall checks** (`coding/handover-trial-first-pass.txt`).
 - **Revision:** the guide was revised from **v1.0 to v1.1**, adding the missing owner names and escalation paths, cadence, exact eight-column template and column-change steps, size limits, failure-report fields, credential storage/checks/exposure steps, in-memory reset warning, open issues I-05 to I-10, and quick reference/checklist/glossary.
 - **Second pass:** the same independent trial runner re-tested the revised guide. It recorded **18/18 guide answer checks passed**, **14/14 route steps passed**, all 7 stuck points resolved, and **21/21 overall checks** (`coding/handover-trial-evidence.txt`).
+- **Human teammate walkthrough:** after the v1.1 re-test, **Omkar (Task 4 tester)**, who did not write the handover guide, followed the final guide on **both routes** with sample data on **24 December 2026**. He confirmed that the owner, column-change steps and credential-safety instructions are findable and reported **no blocking stuck points**. No further guide revision was required (Section 8).
 
-**What this trial is not:**
+**What the scripted trial is not:**
 
-- It is **not a human teammate sign-off**. The trial runner is a script, not a person. No human quote, name, date, or signature is invented in this record.
-- The recorded trial does not replace a real teammate walkthrough. A **blank human countersign sheet** is provided in Section 8 for a teammate who did not write the guide to complete after repeating the walkthrough.
+- The scripted pass is **not itself a human sign-off**. It is disclosed throughout as scripted. The human teammate walkthrough is recorded separately in Section 8 and is attributed only to the confirmations Omkar reported; no quote, clock time, machine detail or extra feedback is invented.
+- The human walkthrough records the teammate's confirmations for the done-when condition (both routes, owner, column-change steps, credential-safety instructions) and the absence of blocking stuck points. It does not claim live access, live data, measured reading time or untested environments.
 - The recorded trial did **not** use live GA4, live Flodesk, an approved `MANUAL_EXPORT`, live CWS data, or any live credential. It used only the bundled synthetic GA4-style dataset and the bundled SIMULATED Flodesk Email Open Rate sample plus the changed-column fixture.
-- The trial checks guide answers by searching the guide text for each required answer (`H-01` to `H-18`) and executes the documented route steps against the real local servers. It does not measure human reading speed, personal preference, or general usability beyond those checks.
+- The scripted checks test guide answers by searching the guide text for each required answer (`H-01` to `H-18`) and execute the documented route steps against the real local servers. They do not measure human reading speed, personal preference, or general usability beyond those checks and the human confirmations recorded in Section 8.
 
-**Independence statement:** the scripted trial runner did not write the guide. It received only the guide file, the bundled sample data, and the changed-column fixture; it used no author hint, no live route, and no live credential. The first-pass and second-pass transcripts were produced by the same runner with no change to the answer checks between passes.
+**Independence statement:** the scripted trial runner did not write the guide. It received only the guide file, the bundled sample data, and the changed-column fixture; it used no author hint, no live route, and no live credential. Omkar did not write the guide either; he is the Task 4 tester and reviewed the final v1.1 guide as an independent teammate walkthrough. The first-pass and second-pass transcripts were produced by the same runner with no change to the answer checks between passes.
 
-**Why the human countersign sheet is blank:** filling in a teammate name or signature without that teammate actually doing the walkthrough would be inventing evidence. A real teammate can use Section 8 to repeat the walkthrough and return the completed sheet for the Task 5 file. Until then, this record claims a scripted independent trial only.
+**How the human walkthrough is evidenced:** the teammate's confirmations were recorded on 24 December 2026 in Section 8 with the checked items, the date, the guide version and the walkthrough findings (HW-01 to HW-04). Unreported details such as clock time and machine environment are marked "Not recorded" rather than filled in. The walkthrough produced no blocking stuck point and therefore no post-walkthrough guide revision.
 
 ---
 
@@ -83,7 +84,7 @@ The task description also says: **ask a teammate to follow it, note where they g
 | 5 | The guide was revised to v1.1 in direct response to all 7 stuck points | `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Handover_Guide.md`; Section 5 below |
 | 6 | The same runner re-checked every stuck point and all 18 guide checks on v1.1 | `coding/handover-trial-evidence.txt`, `--- First-pass findings and revisions re-checked in v1.1 ---` |
 | 7 | It scanned the complete record for credential-shaped patterns, connection strings, host:port values, keys/tokens, assigned secret literals and email-address values | Both transcripts, `--- Secrets and personal data in this record ---`: `Matches found: 0` |
-| 8 | It left the human teammate countersign sheet blank for a real teammate to complete | Section 8 of this record |
+| 8 | After the v1.1 scripted re-test, a human teammate who did not write the guide — **Omkar (Task 4 tester)** — followed the final guide on both routes with sample data on 24 December 2026 and confirmed the owner, column-change steps and credential-safety instructions, with no blocking stuck points | Section 8 of this record (completed human teammate walkthrough, findings HW-01 to HW-04) |
 
 **Independence and safety controls during the trial:**
 
@@ -107,7 +108,8 @@ The task description also says: **ask a teammate to follow it, note where they g
 | Screenshot capture script | `coding/capture-handover-screenshots.js` | Drives both consoles and the dashboard in Chrome; writes `docs/screenshots/subtask-4/` and the capture log |
 | Screenshots | `docs/screenshots/subtask-4/01–05` and `README.md` | Real Chrome captures for the guide steps |
 | Screenshot log | `coding/handover-screenshot-log.json` | Capture metadata for the 5 screenshots |
-| Automated tests | `coding/handover-trial.test.js` | Checks the guide, first pass, findings, final trial, trial record, report and artifact scans |
+| Automated tests | `coding/handover-trial.test.js` | Checks the guide, first pass, findings, final trial, completed human walkthrough record, report and artifact scans |
+| Human teammate walkthrough record | Section 8 of this trial record | Completed walkthrough by Omkar (Task 4 tester), 24 December 2026: both routes followed, owner / column-change / credential-safety instructions confirmed, no blocking stuck points |
 | Full report | `docs/Hexaverse_Milestone_2_Task_5_Subtask_4.md` / `.docx` | Complete narrative, traceability and rubric alignment |
 
 **Commands (from `M2/TASK_5/Task-5-Testing-and-Handover/coding`, or the repository clone's `Milestone-2/Task-5-Testing-and-Handover/coding`):**
@@ -327,88 +329,82 @@ This table shows where a teammate can find each required answer in the final gui
 | What is live and what is sample only? | Sections 2, 6.4 and 10; label table and open issues I-05 to I-10 | H-12, H-13, H-14 | Screenshots 01–05 banners and labels |
 | Plain-language access to answers | Sections 1, 11, 12, 13 (read-first, quick reference, checklist, glossary) | H-15, H-18 | `handover-trial-evidence.txt` H-15/H-18 PASS |
 
+**Human walkthrough confirmation (Omkar, Task 4 tester, 24 December 2026):** Omkar confirmed the **owner** answers (Task 2 owner Omkar; Task 3 owner CHIRANTH P), the **column-change steps** in Section 7 and the **credential-safety instructions** in Section 9, and followed **both routes** (Sections 5 and 6) with sample data and no blocking stuck points (Section 8). The other rows in this table are verified by the scripted checks H-01 to H-18 and HT-A1 to HT-B8.
+
 ---
 
-## 8. Human teammate countersign sheet (blank)
+## 8. Human teammate walkthrough record (completed)
 
-**This sheet is intentionally blank.** No name, date, quote, or signature has been filled in, and no human teammate sign-off is claimed. A teammate who did not write the guide should repeat the walkthrough with the final guide (v1.1), tick the boxes they completed, write down where they got stuck, and return the completed sheet to the Task 5 Subtask 4 owner (M Netravathi) for the project record. If the teammate gets stuck, revise the guide, bump the version and record a new trial entry.
+**Status: completed.** A teammate who did not write this guide, **Omkar (Task 4 tester)**, followed the final guide (v1.1) on both routes using sample data on **24 December 2026**. He confirmed that the owner, column-change steps and credential-safety instructions are findable and reported **no blocking stuck points**. No further guide revision was required after this human walkthrough.
+
+Only the confirmations reported by the teammate are recorded below. Clock times, machine details and other feedback that were not reported are marked **Not recorded**. The guide text was not changed after the walkthrough.
 
 | Field | Teammate entry |
 |---|---|
-| Teammate name | |
-| Role / team | |
-| I did not write this guide | [ ] Confirmed |
+| Teammate name | Omkar |
+| Role / team | Tester — Task 4 tester (Hexaverse project team) |
+| I did not write this guide | [x] Confirmed — Omkar did not write the Task 5 handover guide |
 | Guide version tested | v1.1 (`docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Handover_Guide.md`) |
-| Date (UTC) | |
-| Machine and environment (OS, browser, Node version) | |
+| Date (UTC) | 24 December 2026 |
+| Routes followed | [x] Route A — automatic refresh (Section 5) · [x] Route B — manual upload (Section 6), both with sample data |
 | Data used | Sample only — synthetic GA4-style dataset and SIMULATED Flodesk sample |
-| Start time (UTC) | |
-| Finish time (UTC) | |
-| Help needed from the guide writer? | [ ] No [ ] Yes — describe in stuck points below |
+| Machine and environment (OS, browser, Node version) | Not recorded |
+| Start time (UTC) / Finish time (UTC) | Not recorded |
+| Help needed from the guide writer? | [x] No — no blocking help needed reported |
 
-### 8.1 Answer-finding checks
+### 8.1 Answer-finding confirmations
 
-- [ ] Found the Task 2 automatic refresh owner (Section 3 / Quick reference) — name found: __________________
-- [ ] Found the Task 3 manual upload owner (Section 3 / Quick reference) — name found: __________________
-- [ ] Found how often to check each route and that no scheduler exists (Section 4) — [ ] Yes [ ] No
-- [ ] Found what to do when columns change, including the eight columns and Fix hints (Section 7) — [ ] Yes [ ] No
-- [ ] Found how to report a failure safely and what never to include (Section 8) — [ ] Yes [ ] No
-- [ ] Found how to store and use credentials safely and what to do on exposure (Section 9) — [ ] Yes [ ] No
-- [ ] Found the sample/live labels and what still needs testing (Sections 2 and 10) — [ ] Yes [ ] No
+- [x] Found the Task 2 automatic refresh owner (Section 3 / Quick reference) — confirmed name: **Omkar (Hexaverse project team)**
+- [x] Found the Task 3 manual upload owner (Section 3 / Quick reference) — confirmed name: **CHIRANTH P**
+- [x] Found what to do when columns change, including the eight columns and Fix hints (Section 7) — [x] Yes [ ] No
+- [x] Found how to store and use credentials safely and what to do on exposure (Section 9) — [x] Yes [ ] No
 
-### 8.2 Route A — automatic refresh walkthrough (Task 2)
+The remaining guide answers (cadence, failure reporting, labels, restart warning, open limits and quick reference) are verified by the scripted checks H-03, H-04, H-08, H-12 to H-18 and were not separately re-reported in the human walkthrough.
 
-- [ ] Followed Section 5.2 setup without help from the guide writer: `npm install`, `.env` from `.env.example`, local PostgreSQL, `npm run db:init`
-- [ ] Ran `npm run credentials:status`; saw status labels only; never printed or shared a value
-- [ ] Ran `npm run secrets:check`; it passed
-- [ ] `GET /api/health` returned 200 with `SYNTHETIC DATASET.` and `PENDING_AUTHORIZATION`
-- [ ] First refresh returned 30 received, 30 inserted, 30 stored, `refreshRunId` 1
-- [ ] Repeat refresh returned 0 inserted, 30 updated, 30 stored, `refreshRunId` 2
-- [ ] Run history showed 2 SUCCESS runs; no secrets were put in a screenshot or message
-- [ ] Stopped the local server and cleaned up as described
+### 8.2 Route walkthrough confirmation
 
-### 8.3 Route B — manual upload walkthrough (Task 3)
+| Route | Guide section | Human teammate confirmation | Blocking stuck points |
+|---|---|---|---|
+| Route A — automatic refresh (Task 2) | Section 5 | [x] Followed with sample data; owner and credential-safety instructions found | None reported |
+| Route B — manual upload (Task 3) | Sections 6 and 7 | [x] Followed with sample data; owner, column-change steps and credential-safety instructions found | None reported |
 
-- [ ] Followed Section 6.2 start steps; console loaded on `http://127.0.0.1:4100`
-- [ ] `GET /api/health` returned 200 with `MANUAL`, `MANUAL_UPLOAD`, `NOT_CONNECTED` and stored records 0 on a fresh server
-- [ ] Downloaded/opened the SIMULATED sample and confirmed the 8 template columns and 5 rows
-- [ ] Uploaded the sample: accepted, batch `MIMP-0001`, 5 inserted, 5 stored
-- [ ] Read the 5 stored records for `2026-11`; labels MANUAL + SIMULATED + `MIMP-0001`
-- [ ] Opened `/dashboard`: 39.82%, `MATCH`, `MANUALLY_REFRESHED`, `autoRefreshEnabled` false, `NOT_CONNECTED`
-- [ ] Uploaded the sample again: batch `MIMP-0002`, 0 inserted, 5 updated, still 5 stored
-- [ ] Uploaded `changed-column-open-rate.csv`: rejected with `UNEXPECTED_COLUMN` and `MISSING_COLUMN`, Fix hints shown, stored rows stayed 5
-- [ ] Found and understood the restart warning (I-05) and the 100 KB safe file limit (I-04)
+### 8.3 Human walkthrough findings
 
-### 8.4 Stuck points found by the teammate
+| ID | Area | Finding | Outcome / guide change |
+|---|---|---|---|
+| HW-01 | Owner and escalation | Confirmed the Task 2 owner (Omkar) and Task 3 owner (CHIRANTH P) are findable in guide Section 3 / Quick reference | Confirmed — no guide change |
+| HW-02 | Column-change steps | Confirmed the column-change steps, eight-column template and Fix hints in Section 7 are findable | Confirmed — no guide change |
+| HW-03 | Credential safety | Confirmed the safe credential storage, checks and exposure instructions in Section 9 are findable | Confirmed — no guide change |
+| HW-04 | Both routes and stuck points | Followed both routes with sample data; reported no blocking stuck points | No further guide revision required; v1.1 remains final |
+
+The earlier revision from v1.0 to v1.1 came from the scripted first-pass stuck points T-01 to T-07 (Section 5). The human walkthrough was conducted on v1.1 and raised no blocking stuck point, so there was no post-walkthrough revision.
+
+### 8.4 Stuck points reported by the teammate
 
 | # | Where in the guide (section/step) | What was unclear or slow | What would have helped | Time lost (minutes) |
 |---|---|---|---|---|
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| None reported | — | No blocking stuck points reported during the human walkthrough | — | Not recorded |
 
-### 8.5 Attestation
+### 8.5 Confirmation record
 
-I followed the final handover guide myself, without relying on the person who wrote it. I used sample data only and did not share any credential, secret, or donor/subscriber personal value. The entries above are my own.
+Omkar followed the final handover guide without relying on the person who wrote it, used sample data only, and did not share any credential, secret or personal value. The confirmations above are the teammate's reported findings, recorded for the Task 5 Subtask 4 project file.
 
-| Signature or typed name | Date (UTC) |
-|---|---|
-| | |
+| Teammate | Role | Walkthrough result | Date (UTC) |
+|---|---|---|---|
+| Omkar | Task 4 tester | Confirmed — no blocking stuck points | 24 December 2026 |
 
 ---
 
 ## 9. Boundaries, limitations and what is not claimed
 
-- **Human teammate countersign:** not completed yet. This record contains an independent **scripted** non-builder trial plus a blank human countersign sheet. Do not claim a human teammate has signed off until Section 8 is filled in by a real teammate.
+- **Human teammate walkthrough:** completed by **Omkar (Task 4 tester)** on **24 December 2026** using guide v1.1. He followed both routes with sample data, confirmed the owner, column-change steps and credential-safety instructions, and reported no blocking stuck points. The recorded scripted trial remains disclosed separately as scripted; the human walkthrough records only what Omkar confirmed and does not claim live access, measured reading time, machine details or clock times.
 - **Live GA4 refresh (I-07):** not approved, not configured, not tested; every response is `PENDING_AUTHORIZATION` and uses the synthetic dataset. Do not claim live GA4 refresh works.
 - **Live Flodesk and approved `MANUAL_EXPORT` upload (I-06):** not connected; no approved real export or `MANUAL_EXPORT` upload was used. The validator rejects `MANUAL_EXPORT` without `--allow-manual-export` and written CWS approval. Do not claim live manual upload works.
 - **In-memory Task 3 store (I-05):** rows and history reset on server restart; no persistence is implemented or claimed. The guide tells the teammate to keep the server running or upload the sample again.
 - **No scheduler (I-09):** both routes are manual-only; the recommended cadence after live access is a recommendation, not a configured schedule.
 - **No authentication or rate limiting (I-08):** both routes are local loopback prototypes; never expose them publicly as-is.
 - **Post-restart database retry (I-10):** the 503 failure path was verified in earlier Task 5 tests, but the restart-and-retry half has not been observed in a recorded run. The guide states this and gives a safe test.
-- **Trial scope:** the trial checks whether the guide contains the required answers (`H-01` to `H-18`) and whether the documented route steps execute on the real code with sample data (`HT-A1` to `HT-B8`). It does not simulate a human reader's understanding, measure reading time, or test cross-browser or concurrent use. The human countersign sheet is the mechanism for real teammate feedback.
+- **Trial scope:** the scripted trial checks whether the guide contains the required answers (`H-01` to `H-18`) and whether the documented route steps execute on the real code with sample data (`HT-A1` to `HT-B8`). The human walkthrough confirms that the teammate could find the required answers and follow both routes. Neither measures reading time, personal preference, cross-browser or concurrent use; clock time and machine environment were not recorded for the human walkthrough.
 - **Screenshots:** screenshots were captured against the final v1.1 guide state with sample data only. Draft v1.0 is evidenced by the retained first-pass transcript, not by separate draft screenshots.
 - **Metric assumption:** the 39.82% Email Open Rate is a demonstration weighted figure and is sample only; the official monthly method is pending CWS confirmation (Assumption A-04). 39.00% is the simple average shown for comparison.
 - **Secrets and personal data:** 0 matches in both transcripts and 0 matches in `handover-screenshot-log.json`; screenshots were checked for the synthetic personal-data fixture value and do not include any credential, connection string or personal value.
@@ -422,6 +418,7 @@ I followed the final handover guide myself, without relying on the person who wr
 - `coding/handover-trial.js` — scripted independent trial runner.
 - `coding/handover-trial-first-pass.txt` — first-pass captured transcript.
 - `coding/handover-trial-evidence.txt` — post-revision re-test captured transcript.
+- Section 8 of this record — completed human teammate walkthrough by Omkar (Task 4 tester), 24 December 2026, with findings HW-01 to HW-04.
 - `docs/screenshots/subtask-4/` and `coding/handover-screenshot-log.json` — Chrome screenshots and log.
 - `docs/Hexaverse_Milestone_2_Task_5_Subtask_4.md` — full Subtask 4 report.
 - `docs/Hexaverse_Milestone_2_Task_5_Subtask_3_Issue_Log.md` — issue log with I-01 to I-10.

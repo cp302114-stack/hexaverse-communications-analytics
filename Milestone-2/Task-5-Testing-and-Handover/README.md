@@ -8,7 +8,7 @@ instructions. Four subtasks are delivered in this folder:
 | Subtask 1 — Test the automated refresh route | `TS2562` | Task 2 `POST /api/refresh/website-sessions` run with bundled synthetic GA4-style sample data (`SYNTHETIC DATASET.`, live GA4 `PENDING_AUTHORIZATION`) | 12/12 steps PASS · 18/18 checks · 6 errors · 5 access limits · 0 secrets · 6 screenshots |
 | Subtask 2 — Test the manual upload route | `TS2563` | Task 3 `POST /api/manual-imports/flodesk-email-open-rate` run with the bundled **SIMULATED** Flodesk Email Open Rate sample and altered copies (live Flodesk `NOT_CONNECTED`) | 15/15 steps PASS · 21/21 checks · 7 validation failures · 6 access limits · 0 secrets or personal values · 7 screenshots |
 | Subtask 3 — Record and address workflow issues | `TS2564` | Review of both route tests, a **short issue log** (10 issues: 3 Fixed, 1 Safe workaround, 6 Open), and prototype-scope fixes in Task 2 and Task 3 | 14/14 verification steps PASS · 16/16 checks · 8/8 automated tests · 0 secrets or personal values · 3 screenshots |
-| Subtask 4 — Write and trial the handover guide | `TS2565` | Plain-language **Handover Guide** v1.1 for both routes, an independent scripted non-builder trial (draft v1.0 first pass → 7 stuck points → v1.1 revision), trial record with blank human teammate countersign sheet, and 5 Chrome screenshots | First pass 3/18 answers · 14/14 route steps · 7 findings; re-test **18/18 answers** · **14/14 route steps** · **21/21 checks** · 10/10 automated tests · 0 secrets or personal values |
+| Subtask 4 — Write and trial the handover guide | `TS2565` | Plain-language **Handover Guide** v1.1 for both routes, an independent scripted non-builder trial (draft v1.0 first pass → 7 stuck points → v1.1 revision), a completed human teammate walkthrough by Omkar (Task 4 tester, 24 December 2026, findings HW-01 to HW-04), and 5 Chrome screenshots | First pass 3/18 answers · 14/14 route steps · 7 findings; re-test **18/18 answers** · **14/14 route steps** · **21/21 checks**; human walkthrough confirmed both routes and required answers with **no blocking stuck points** · 10/10 automated tests · 0 secrets or personal values |
 
 ## Folder layout
 
@@ -48,7 +48,7 @@ instructions. Four subtasks are delivered in this folder:
 | `docs/Hexaverse_Milestone_2_Task_5_Subtask_3_Issue_Log.md` / `.docx` | Subtask 3 short standalone issue log (Markdown / Word) |
 | `docs/Hexaverse_Milestone_2_Task_5_Subtask_3.md` / `.docx` | Subtask 3 full report (Markdown / Word) |
 | `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Handover_Guide.md` / `.docx` | Subtask 4 plain-language Handover Guide v1.1 for both routes (Markdown / Word) |
-| `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` / `.docx` | Subtask 4 trial record: first pass, 7 findings, revision, re-test, answer lookup and blank human countersign sheet (Markdown / Word) |
+| `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` / `.docx` | Subtask 4 trial record: first pass, 7 findings, revision, re-test, answer lookup and completed human teammate walkthrough record (Omkar, 24 December 2026) (Markdown / Word) |
 | `docs/Hexaverse_Milestone_2_Task_5_Subtask_4.md` / `.docx` | Subtask 4 full report (Markdown / Word) |
 | `docs/screenshots/` | 6 real Chrome screenshots of the Task 2 console + `README.md` manifest |
 | `docs/screenshots/subtask-2/` | 7 real Chrome screenshots of the Task 3 manual upload console and dashboard + `README.md` manifest |
@@ -117,22 +117,26 @@ instructions. Four subtasks are delivered in this folder:
   daily after live GA4 approval; monthly after month end for manual upload), the eight upload columns and column-change
   process, failure reporting, approved credential storage and revoke-and-rotate, what still needs testing (I-05 to I-10),
   quick reference, printable checklist and glossary.
-- **Independent trial:** a scripted non-builder trial runner (`coding/handover-trial.js`) — not a human teammate — read
-  the guide and followed both routes against the real local Task 2 and Task 3 servers using sample data only.
+- **Independent scripted trial:** a scripted non-builder trial runner (`coding/handover-trial.js`) — a script, separate
+  from the completed human walkthrough below — read the guide and followed both routes against the real local Task 2 and
+  Task 3 servers using sample data only.
   - **First pass on draft v1.0:** 3/18 guide answer checks passed (H-12, H-16, H-17), 14/14 route steps passed, 7 stuck
     points (T-01 to T-07) recorded, 5/21 checks, 0 credential/personal matches (`coding/handover-trial-first-pass.txt`).
   - **Revised to v1.1:** all seven findings addressed (clarity on owners, cadence, eight columns, size limits, failure
     details, credential storage and escalation, labels/open limits/quick reference).
   - **Re-test on v1.1:** **18/18 answer checks**, **14/14 route steps**, **7/7 findings resolved**, **21/21 checks**,
     **10/10 automated tests**, 0 credential/personal matches (`coding/handover-trial-evidence.txt`).
+- **Completed human teammate walkthrough:** **Omkar (Task 4 tester)**, who did not write the guide, followed v1.1 on both
+  routes with sample data on **24 December 2026**, confirmed the owner, column-change steps and credential-safety
+  instructions, and reported **no blocking stuck points**; findings HW-01 to HW-04 are recorded in trial record Section 8.
+  No further guide revision was required after the walkthrough.
 - **Screenshots:** 5 real Chrome captures in `docs/screenshots/subtask-4/` — before refresh, first refresh 200 (30
   inserted, `SYNTHETIC DATASET.`, `PENDING_AUTHORIZATION`), manual upload accepted (`MIMP-0001`, SIMULATED,
   `NOT_CONNECTED`), changed-column rejected (keeps reporting period 2026-11 and SIMULATED label), dashboard 39.82%
   `MANUALLY_REFRESHED` / `NOT CONNECTED`.
-- **Human countersign:** the trial record includes a **blank** human teammate countersign sheet; no human sign-off is
-  claimed. Fill it only when a real teammate has followed the guide.
 - **Not claimed as working:** I-05 to I-10 (in-memory reset, live Flodesk/`MANUAL_EXPORT`, live GA4, auth/rate limiting,
-  scheduling, post-restart retry), plus live-source runs, cross-browser/concurrent uploads and the human trial.
+  scheduling, post-restart retry), plus live-source runs, cross-browser/concurrent uploads and wider usability beyond
+  the completed walkthrough.
 
 ## Run it
 
@@ -145,5 +149,5 @@ npm run verify         # all subtasks: evidence, tests, screenshots
 ```
 
 See `coding/README.md` for prerequisites (Node 20+, sibling Task 2 folder with dependencies, sibling Task 3 folder, Chrome
-for screenshots), the retained first-pass transcript, the blank human countersign note, and the warning that Subtask 1 and
-Subtask 2 evidence/screenshots are point-in-time records from before the Subtask 3 fixes.
+for screenshots), the retained first-pass transcript, the completed human teammate walkthrough record, and the warning
+that Subtask 1 and Subtask 2 evidence/screenshots are point-in-time records from before the Subtask 3 fixes.

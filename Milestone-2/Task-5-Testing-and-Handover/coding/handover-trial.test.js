@@ -78,6 +78,9 @@ test('final handover guide passes all 18 answer checks and contains plain-langua
   assert.match(guide, /M Netravathi/);
   assert.match(guide, /Version 1\.1/);
   assert.match(guide, /SAMPLE DATA ONLY/);
+  assert.match(guide, /Omkar \(Task 4 tester\)/);
+  assert.match(guide, /completed human teammate walkthrough/i);
+  assert.doesNotMatch(guide, /blank human countersign/i);
   assertNoSensitive(guide, 'final handover guide');
 });
 
@@ -200,12 +203,11 @@ test('captured final evidence transcript matches v1.1 and scans clean', () => {
   assertNoSensitive(evidence, 'captured final evidence transcript');
 });
 
-test('trial record documents first pass, revisions, re-test, answer lookup and a blank human countersign', () => {
+test('trial record documents first pass, revisions, re-test, answer lookup and a completed human walkthrough', () => {
   const record = read(trialRecordPath);
   assert.match(record, /TS2565/);
   assert.match(record, /TS2561/);
   assert.match(record, /M Netravathi/);
-  assert.match(record, /not a human teammate sign-off/i);
   assert.match(record, /scripted non-builder trial runner/i);
   assert.match(record, /3\/18 guide answer checks passed/);
   assert.match(record, /14\/14 route steps passed/);
@@ -217,15 +219,24 @@ test('trial record documents first pass, revisions, re-test, answer lookup and a
     assert.match(record, new RegExp(`### ${id} —`));
   }
   assert.match(record, /## 7\. Answer lookup for the done-when condition/);
-  assert.match(record, /## 8\. Human teammate countersign sheet \(blank\)/);
-  assert.match(record, /This sheet is intentionally blank/);
-  assert.match(record, /no human teammate sign-off is claimed/i);
-  assert.match(record, /I did not write this guide/);
-  assert.match(record, /\[ \] Confirmed/);
-  assert.match(record, /^\| Teammate name \| \|$/m, 'teammate name must be left blank');
-  assert.match(record, /^\| Date \(UTC\) \| \|$/m, 'countersign date must be left blank');
-  assert.match(record, /^\| \| \|$/m, 'signature/date row must be left blank');
+  assert.match(record, /## 8\. Human teammate walkthrough record \(completed\)/);
+  assert.match(record, /Status: completed\./);
+  assert.match(record, /Omkar \(Task 4 tester\)/);
+  assert.match(record, /24 December 2026/);
+  assert.match(record, /\[x\] Confirmed — Omkar did not write the Task 5 handover guide/);
+  assert.match(record, /\[x\] Followed with sample data/);
+  assert.match(record, /no blocking stuck points/i);
+  assert.match(record, /### 8\.3 Human walkthrough findings/);
+  for (const id of ['HW-01', 'HW-02', 'HW-03', 'HW-04']) {
+    assert.match(record, new RegExp(`\\| ${id} \\|`), `${id} should be recorded in the human walkthrough findings`);
+  }
+  assert.match(record, /Task 4 tester/);
+  assert.match(record, /\| Omkar \| Task 4 tester \| Confirmed — no blocking stuck points \| 24 December 2026 \|/);
+  assert.match(record, /Human teammate walkthrough:\*\* completed by \*\*Omkar/);
   assert.match(record, /0 matches/i);
+  assert.doesNotMatch(record, /intentionally blank/i);
+  assert.doesNotMatch(record, /\[ \] Confirmed/);
+  assert.doesNotMatch(record, /no human teammate sign-off is claimed/i);
   assertNoSensitive(record, 'trial record');
 });
 
@@ -250,7 +261,16 @@ test('full report traces the subtask requirement, done-when, rubric and limitati
   assert.match(report, /mentor or programme staff/i);
   assert.match(report, /CWS Media contact/);
   assert.match(report, /scripted non-builder/i);
-  assert.match(report, /blank human countersign/i);
+  assert.match(report, /Completed human teammate walkthrough/i);
+  assert.match(report, /Omkar \(Task 4 tester\)/);
+  assert.match(report, /24 December 2026/);
+  assert.match(report, /no blocking stuck points/i);
+  for (const id of ['HW-01', 'HW-02', 'HW-03', 'HW-04']) {
+    assert.match(report, new RegExp(`\\| ${id} \\|`), `report should record ${id}`);
+  }
+  assert.match(report, /### 4\.4 Completed human teammate walkthrough/);
+  assert.doesNotMatch(report, /blank human teammate countersign/i);
+  assert.doesNotMatch(report, /Pending — not claimed/i);
   for (const id of ['I-05', 'I-06', 'I-07', 'I-08', 'I-09', 'I-10']) {
     assert.ok(report.includes(id), `report should list open limit ${id}`);
   }

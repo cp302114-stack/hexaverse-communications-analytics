@@ -9,7 +9,7 @@ trial runner, and the report builder for four subtasks:
 | Subtask 1 (`TS2562`) | Test the automated refresh route | Task 2 `POST /api/refresh/website-sessions` | Bundled synthetic GA4-style dataset (`SYNTHETIC DATASET.`), live GA4 `PENDING_AUTHORIZATION` | `../docs/Hexaverse_Milestone_2_Task_5_Subtask_1.md` / `.docx` |
 | Subtask 2 (`TS2563`) | Test the manual upload route | Task 3 `POST /api/manual-imports/flodesk-email-open-rate` | Bundled **SIMULATED** Flodesk Email Open Rate sample plus altered copies, live Flodesk `NOT_CONNECTED` | `../docs/Hexaverse_Milestone_2_Task_5_Subtask_2.md` / `.docx` |
 | Subtask 3 (`TS2564`) | Record and address workflow issues | Review of both route tests; fixes verified against Task 2 and Task 3 | Same sample/simulated data; no live access claimed | `../docs/Hexaverse_Milestone_2_Task_5_Subtask_3.md` / `.docx` and the short issue log `../docs/Hexaverse_Milestone_2_Task_5_Subtask_3_Issue_Log.md` / `.docx` |
-| Subtask 4 (`TS2565`) | Write and trial the handover guide | Both routes followed from the guide by an independent scripted non-builder trial runner (Task 2 refresh + Task 3 manual upload) | Same synthetic/simulated sample data; no live access claimed | `../docs/Hexaverse_Milestone_2_Task_5_Subtask_4.md` / `.docx`, the guide `../docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Handover_Guide.md` / `.docx`, and the trial record `../docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` / `.docx` |
+| Subtask 4 (`TS2565`) | Write and trial the handover guide | Both routes followed from the guide by an independent scripted non-builder trial runner (Task 2 refresh + Task 3 manual upload) and by a completed human teammate walkthrough (Omkar, Task 4 tester) | Same synthetic/simulated sample data; no live access claimed | `../docs/Hexaverse_Milestone_2_Task_5_Subtask_4.md` / `.docx`, the guide `../docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Handover_Guide.md` / `.docx`, and the trial record `../docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` / `.docx` |
 
 ## Quick start
 
@@ -148,11 +148,7 @@ The deliverables are the plain-language guide `../docs/Hexaverse_Milestone_2_Tas
 the trial record `../docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md`, the full report
 `../docs/Hexaverse_Milestone_2_Task_5_Subtask_4.md`, and five Chrome screenshots in `../docs/screenshots/subtask-4/`.
 
-`handover-trial.js` is an **independent scripted non-builder trial runner**, not a human teammate. It does not import the
-guide author's route harnesses for its assertions: it reads the guide itself for 18 answer checks (H-01 to H-18: owners,
-cadence, eight columns, column-change process, upload limits, failure reporting, credential safety, labels, open limits,
-quick reference, and both route instructions), then executes the documented Task 2 route (HT-A1 to HT-A6) and Task 3
-route (HT-B1 to HT-B8) against the real local servers using sample data only:
+`handover-trial.js` is an **independent scripted non-builder trial runner**. It does not import the guide author's route harnesses for its assertions: it reads the guide itself for 18 answer checks (H-01 to H-18: owners, cadence, eight columns, column-change process, upload limits, failure reporting, credential safety, labels, open limits, quick reference, and both route instructions), then executes the documented Task 2 route (HT-A1 to HT-A6) and Task 3 route (HT-B1 to HT-B8) against the real local servers using sample data only:
 
 | Group | Steps | What the trial follows from the guide |
 | ----- | ----- | ------------------------------------- |
@@ -164,8 +160,10 @@ route (HT-B1 to HT-B8) against the real local servers using sample data only:
 The first pass was run on the retained draft v1.0 (`fixtures/handover-guide-v1.0-draft.md`): 3/18 answer checks passed
 (H-12, H-16, H-17), 14/14 route steps passed, 7 stuck points (T-01 to T-07) were recorded, total 5/21 checks, 0 sensitive
 matches. The guide was revised to v1.1 to address all seven findings; the re-test passes 18/18 answer checks, 14/14 route
-steps, 7/7 findings resolved, and 21/21 checks. The human teammate countersign sheet in the trial record is intentionally
-blank — no human sign-off is claimed.
+steps, 7/7 findings resolved, and 21/21 checks. After that re-test, a human teammate who did not write the guide —
+**Omkar (Task 4 tester)** — followed the final guide on both routes with sample data on 24 December 2026, confirmed the
+owner, column-change steps and credential-safety instructions, and reported no blocking stuck points (trial record
+Section 8, findings HW-01 to HW-04).
 
 ## Files
 
@@ -194,7 +192,7 @@ blank — no human sign-off is claimed.
 | `workflow-issue-screenshot-log.json` | Capture log for the three Subtask 3 screenshots |
 | `handover-trial.js` | Subtask 4: guide auditor `auditGuide` (H-01 to H-18), 7 findings `TRIAL_FINDINGS`, and the independent trial runner `runHandoverTrial`; `node handover-trial.js --first-pass` reproduces the draft v1.0 trial |
 | `run-handover-evidence.js` | Runs the handover trial on the final guide and writes `handover-trial-evidence.txt`; exits non-zero on failure |
-| `handover-trial.test.js` | Ten automated tests: final guide answer checks and plain-language sections, first-pass transcript, 7 findings map to all 18 checks, live trial re-run, final evidence transcript, trial record and blank countersign, full report traceability, changed-column fixture against the real Task 3 validator, screenshots/log/README, package scripts/build-docx/READMEs |
+| `handover-trial.test.js` | Ten automated tests: final guide answer checks and plain-language sections, first-pass transcript, 7 findings map to all 18 checks, live trial re-run, final evidence transcript, trial record and completed human walkthrough, full report traceability, changed-column fixture against the real Task 3 validator, screenshots/log/README, package scripts/build-docx/READMEs |
 | `fixtures/handover-guide-v1.0-draft.md` | Retained draft v1.0 guide used for the first-pass trial (passes 3/18 answer checks, 7 stuck points) |
 | `capture-handover-screenshots.js` | Starts the local Task 2 and Task 3 servers and drives both in Chrome; writes `../docs/screenshots/subtask-4/01–05`, its `README.md`, and `handover-screenshot-log.json`; refuses to save if the personal-fixture value appears |
 | `handover-trial-first-pass.txt` | Retained first-pass transcript on draft v1.0 (3/18 guide checks, 14/14 route steps, 7 findings, 5/21 checks, 0 matches) — do not overwrite |
@@ -245,8 +243,8 @@ blank — no human sign-off is claimed.
    Section 10 what still needs testing.
 2. Open `../docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` (or `.docx`): Section 4 is the first pass on
    draft v1.0 (3/18 answers, 14/14 route steps, 7 findings), Section 5 details T-01 to T-07 with revisions, Section 6 is
-   the v1.1 re-test (18/18, 21/21), Section 7 maps the done-when answers, and Section 8 is the blank human teammate
-   countersign sheet.
+   the v1.1 re-test (18/18, 21/21), Section 7 maps the done-when answers, and Section 8 is the completed human teammate
+   walkthrough record (Omkar, Task 4 tester, 24 December 2026, findings HW-01 to HW-04, no blocking stuck points).
 3. Open `handover-trial-first-pass.txt` (draft v1.0, 5/21 checks) and `handover-trial-evidence.txt` (v1.1, 21/21 checks,
    `Matches found: 0`).
 4. Open `../docs/screenshots/subtask-4/01–05` for the real Chrome captures of both routes
@@ -268,9 +266,10 @@ blank — no human sign-off is claimed.
 - Subtask 1 and Subtask 2 `*.txt` transcripts and screenshots are point-in-time records from before the Subtask 3 fixes;
   re-running `npm run verify` or `npm run evidence`/`screenshots` refreshes them with the fixed behaviour, so update the
   quoted excerpts in those reports if you do.
-- The Subtask 4 handover trial is an **independent scripted non-builder trial runner**, not a human teammate sign-off.
-  The human teammate countersign sheet in the trial record is intentionally blank; fill it only when a real teammate has
-  followed the guide. `handover-trial-first-pass.txt` is the retained draft v1.0 first pass — do not overwrite it.
+- The Subtask 4 scripted handover trial is an **independent scripted non-builder trial runner**. The human teammate
+  walkthrough was completed separately on guide v1.1 by Omkar (Task 4 tester) on 24 December 2026, confirming both routes
+  and the owner, column-change and credential-safety instructions with no blocking stuck points. `handover-trial-first-pass.txt`
+  is the retained draft v1.0 first pass — do not overwrite it.
 - Subtask 4 evidence, screenshots and Word copies are generated from the current guide v1.1; the handover guide, trial
   record and full report contain 0 credential, secret or personal-value matches under the shared scanners. Re-running
   `npm run verify:handover` rewrites `handover-trial-evidence.txt`, `handover-screenshot-log.json` and the five
