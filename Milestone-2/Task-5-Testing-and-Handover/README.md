@@ -1,13 +1,14 @@
 # Milestone 2 — Task 5 — Testing and handover
 
 Deliverables for Task 5 (`TS2561`, rubric **Testing and handover (20)**): test the workflow and write handover
-instructions. Three subtasks are delivered in this folder so far:
+instructions. Four subtasks are delivered in this folder:
 
 | Subtask | Task reference | Deliverable | Result |
 | ------- | -------------- | ----------- | ------ |
 | Subtask 1 — Test the automated refresh route | `TS2562` | Task 2 `POST /api/refresh/website-sessions` run with bundled synthetic GA4-style sample data (`SYNTHETIC DATASET.`, live GA4 `PENDING_AUTHORIZATION`) | 12/12 steps PASS · 18/18 checks · 6 errors · 5 access limits · 0 secrets · 6 screenshots |
 | Subtask 2 — Test the manual upload route | `TS2563` | Task 3 `POST /api/manual-imports/flodesk-email-open-rate` run with the bundled **SIMULATED** Flodesk Email Open Rate sample and altered copies (live Flodesk `NOT_CONNECTED`) | 15/15 steps PASS · 21/21 checks · 7 validation failures · 6 access limits · 0 secrets or personal values · 7 screenshots |
 | Subtask 3 — Record and address workflow issues | `TS2564` | Review of both route tests, a **short issue log** (10 issues: 3 Fixed, 1 Safe workaround, 6 Open), and prototype-scope fixes in Task 2 and Task 3 | 14/14 verification steps PASS · 16/16 checks · 8/8 automated tests · 0 secrets or personal values · 3 screenshots |
+| Subtask 4 — Write and trial the handover guide | `TS2565` | Plain-language **Handover Guide** v1.1 for both routes, an independent scripted non-builder trial (draft v1.0 first pass → 7 stuck points → v1.1 revision), trial record with blank human teammate countersign sheet, and 5 Chrome screenshots | First pass 3/18 answers · 14/14 route steps · 7 findings; re-test **18/18 answers** · **14/14 route steps** · **21/21 checks** · 10/10 automated tests · 0 secrets or personal values |
 
 ## Folder layout
 
@@ -32,15 +33,27 @@ instructions. Three subtasks are delivered in this folder so far:
 | `coding/capture-workflow-issue-screenshots.js` | Captures 3 Chrome screenshots of the fixed rejected-upload console panels |
 | `coding/workflow-issues-evidence.txt` | Subtask 3 transcript: 14/14 steps, issue log I-01 to I-10, 0 secret/personal matches, 16/16 checks |
 | `coding/workflow-issue-screenshot-log.json` | Capture log for the Subtask 3 screenshots |
-| `coding/build-docx.py` | Builds Word from Markdown: `python build-docx.py` (Subtask 1), `python build-docx.py 2` (Subtask 2), `python build-docx.py 3` (Subtask 3), `python build-docx.py 3-log` (Subtask 3 issue log) |
-| `coding/README.md` | How a teammate runs and checks all three subtasks |
+| `coding/handover-trial.js` | Subtask 4: independent scripted non-builder trial runner (guide checks H-01 to H-18, Task 2 steps HT-A1 to HT-A6, Task 3 steps HT-B1 to HT-B8, findings T-01 to T-07) |
+| `coding/run-handover-evidence.js` | Runs the handover trial on guide v1.1 and writes `coding/handover-trial-evidence.txt` |
+| `coding/handover-trial.test.js` | Subtask 4: 10 automated tests (10/10 pass) covering guide answers, first pass, findings map, live re-run, trial record, report, fixture, screenshots and READMEs |
+| `coding/fixtures/handover-guide-v1.0-draft.md` | Retained draft v1.0 used for the first-pass trial (3/18 answers, 7 stuck points) |
+| `coding/capture-handover-screenshots.js` | Captures 5 Chrome screenshots of both routes for the guide steps |
+| `coding/handover-trial-first-pass.txt` | Retained draft v1.0 first-pass transcript: 3/18 guide checks, 14/14 route steps, 7 findings, 5/21 checks, 0 matches |
+| `coding/handover-trial-evidence.txt` | Subtask 4 final v1.1 transcript: 18/18 guide checks, 14/14 route steps, 7 findings resolved, 21/21 checks, 0 matches |
+| `coding/handover-screenshot-log.json` | Capture log for the Subtask 4 screenshots |
+| `coding/build-docx.py` | Builds Word from Markdown: `python build-docx.py` (Subtask 1), `2` (Subtask 2), `3` (Subtask 3), `3-log` (Subtask 3 issue log), `4` (Subtask 4 report), `4-guide` (Handover Guide), `4-trial` (Trial Record) |
+| `coding/README.md` | How a teammate runs and checks all four subtasks |
 | `docs/Hexaverse_Milestone_2_Task_5_Subtask_1.md` / `.docx` | Subtask 1 full report (Markdown / Word) |
 | `docs/Hexaverse_Milestone_2_Task_5_Subtask_2.md` / `.docx` | Subtask 2 full report (Markdown / Word) |
 | `docs/Hexaverse_Milestone_2_Task_5_Subtask_3_Issue_Log.md` / `.docx` | Subtask 3 short standalone issue log (Markdown / Word) |
 | `docs/Hexaverse_Milestone_2_Task_5_Subtask_3.md` / `.docx` | Subtask 3 full report (Markdown / Word) |
+| `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Handover_Guide.md` / `.docx` | Subtask 4 plain-language Handover Guide v1.1 for both routes (Markdown / Word) |
+| `docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md` / `.docx` | Subtask 4 trial record: first pass, 7 findings, revision, re-test, answer lookup and blank human countersign sheet (Markdown / Word) |
+| `docs/Hexaverse_Milestone_2_Task_5_Subtask_4.md` / `.docx` | Subtask 4 full report (Markdown / Word) |
 | `docs/screenshots/` | 6 real Chrome screenshots of the Task 2 console + `README.md` manifest |
 | `docs/screenshots/subtask-2/` | 7 real Chrome screenshots of the Task 3 manual upload console and dashboard + `README.md` manifest |
 | `docs/screenshots/subtask-3/` | 3 real Chrome screenshots of the fixed rejected-upload panels + `README.md` manifest |
+| `docs/screenshots/subtask-4/` | 5 real Chrome screenshots of both routes following the handover guide + `README.md` manifest |
 
 ## Subtask 1 result at a glance
 
@@ -97,15 +110,40 @@ instructions. Three subtasks are delivered in this folder so far:
   screenshots** (`docs/screenshots/subtask-3/`) · **0 secrets or personal values** (scanned).
 - **No untested route is claimed to work**; what still needs testing is listed in the report and issue log.
 
+## Subtask 4 result at a glance
+
+- **Handover Guide v1.1** (`docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Handover_Guide.md`) is plain-language and covers
+  who owns each route (Task 2: Omkar; Task 3: CHIRANTH P; guide owner: M Netravathi), how often to check (on demand now;
+  daily after live GA4 approval; monthly after month end for manual upload), the eight upload columns and column-change
+  process, failure reporting, approved credential storage and revoke-and-rotate, what still needs testing (I-05 to I-10),
+  quick reference, printable checklist and glossary.
+- **Independent trial:** a scripted non-builder trial runner (`coding/handover-trial.js`) — not a human teammate — read
+  the guide and followed both routes against the real local Task 2 and Task 3 servers using sample data only.
+  - **First pass on draft v1.0:** 3/18 guide answer checks passed (H-12, H-16, H-17), 14/14 route steps passed, 7 stuck
+    points (T-01 to T-07) recorded, 5/21 checks, 0 credential/personal matches (`coding/handover-trial-first-pass.txt`).
+  - **Revised to v1.1:** all seven findings addressed (clarity on owners, cadence, eight columns, size limits, failure
+    details, credential storage and escalation, labels/open limits/quick reference).
+  - **Re-test on v1.1:** **18/18 answer checks**, **14/14 route steps**, **7/7 findings resolved**, **21/21 checks**,
+    **10/10 automated tests**, 0 credential/personal matches (`coding/handover-trial-evidence.txt`).
+- **Screenshots:** 5 real Chrome captures in `docs/screenshots/subtask-4/` — before refresh, first refresh 200 (30
+  inserted, `SYNTHETIC DATASET.`, `PENDING_AUTHORIZATION`), manual upload accepted (`MIMP-0001`, SIMULATED,
+  `NOT_CONNECTED`), changed-column rejected (keeps reporting period 2026-11 and SIMULATED label), dashboard 39.82%
+  `MANUALLY_REFRESHED` / `NOT CONNECTED`.
+- **Human countersign:** the trial record includes a **blank** human teammate countersign sheet; no human sign-off is
+  claimed. Fill it only when a real teammate has followed the guide.
+- **Not claimed as working:** I-05 to I-10 (in-memory reset, live Flodesk/`MANUAL_EXPORT`, live GA4, auth/rate limiting,
+  scheduling, post-restart retry), plus live-source runs, cross-browser/concurrent uploads and the human trial.
+
 ## Run it
 
 ```bash
 cd coding
-npm test            # all three suites: 6 + 7 + 8 = 21 tests
-npm run verify:issues  # Subtask 3 only: evidence, tests, screenshots
-npm run verify      # all subtasks: evidence, tests, screenshots
+npm test               # all four suites: 6 + 7 + 8 + 10 = 31 tests
+npm run verify:issues    # Subtask 3 only: evidence, tests, screenshots
+npm run verify:handover  # Subtask 4 only: evidence, tests, screenshots
+npm run verify         # all subtasks: evidence, tests, screenshots
 ```
 
 See `coding/README.md` for prerequisites (Node 20+, sibling Task 2 folder with dependencies, sibling Task 3 folder, Chrome
-for screenshots) and for the note that Subtask 1 and Subtask 2 evidence/screenshots are point-in-time records from before
-the Subtask 3 fixes.
+for screenshots), the retained first-pass transcript, the blank human countersign note, and the warning that Subtask 1 and
+Subtask 2 evidence/screenshots are point-in-time records from before the Subtask 3 fixes.

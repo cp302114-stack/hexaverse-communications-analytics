@@ -5,6 +5,9 @@ Usage (from the coding/ folder):
     python build-docx.py 2        # builds Subtask 2
     python build-docx.py 3        # builds Subtask 3
     python build-docx.py 3-log    # builds the standalone Subtask 3 issue log
+    python build-docx.py 4        # builds Subtask_4 report
+    python build-docx.py 4-guide  # builds the Subtask 4 handover guide
+    python build-docx.py 4-trial  # builds the Subtask 4 trial record
 """
 
 import os
@@ -25,6 +28,12 @@ DOCS_DIR = os.path.normpath(os.path.join(HERE, '..', 'docs'))
 if SUBTASK == '3-log':
     SRC_MD = os.path.join(DOCS_DIR, 'Hexaverse_Milestone_2_Task_5_Subtask_3_Issue_Log.md')
     OUT_DOCX = os.path.join(DOCS_DIR, 'Hexaverse_Milestone_2_Task_5_Subtask_3_Issue_Log.docx')
+elif SUBTASK == '4-guide':
+    SRC_MD = os.path.join(DOCS_DIR, 'Hexaverse_Milestone_2_Task_5_Subtask_4_Handover_Guide.md')
+    OUT_DOCX = os.path.join(DOCS_DIR, 'Hexaverse_Milestone_2_Task_5_Subtask_4_Handover_Guide.docx')
+elif SUBTASK == '4-trial':
+    SRC_MD = os.path.join(DOCS_DIR, 'Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.md')
+    OUT_DOCX = os.path.join(DOCS_DIR, 'Hexaverse_Milestone_2_Task_5_Subtask_4_Trial_Record.docx')
 else:
     SRC_MD = os.path.join(DOCS_DIR, f'Hexaverse_Milestone_2_Task_5_Subtask_{SUBTASK}.md')
     OUT_DOCX = os.path.join(DOCS_DIR, f'Hexaverse_Milestone_2_Task_5_Subtask_{SUBTASK}.docx')

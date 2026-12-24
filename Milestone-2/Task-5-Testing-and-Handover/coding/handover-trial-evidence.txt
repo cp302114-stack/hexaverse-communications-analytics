@@ -1,0 +1,186 @@
+=== CWS ASIP — Milestone 2 Task 5 Subtask 4 — Handover Guide Trial ===
+Task reference: TS2565 — Subtask 4: Write and trial the handover guide
+Parent task: TS2561 — Task 5: Test the workflow and write handover instructions
+Rubric: Testing and handover (20)
+Command: npm run evidence:handover
+Started: 2026-12-24T15:45:36.480Z
+Node version: v24.16.0
+Done when: A teammate who did not write the guide follows it to run or simulate both routes and can find the owner, column-change steps and credential-safety instructions.
+Guide under trial: docs/Hexaverse_Milestone_2_Task_5_Subtask_4_Handover_Guide.md (v1.1 (post-revision re-test))
+
+--- Trial method and independence ---
+Trial runner: independent non-builder trial runner (scripted, guide-only, fresh process).
+Independence: the runner did not write the guide and follows only the handover guide plus the bundled sample files; no live route, credential, or approval is used.
+Scope: answer checks H-01 to H-18 test whether the guide states each required answer; route steps HT-A1 to HT-A6 and HT-B1 to HT-B8 execute the documented route commands against the real Task 2 and Task 3 servers using sample data only.
+Limits of this trial: this is not a human teammate sign-off. A self-contained human countersign sheet is included in the trial record so a teammate can repeat the walkthrough without the guide author.
+Data used: bundled synthetic GA4-style dataset (SYNTHETIC DATASET., live GA4 PENDING_AUTHORIZATION) and bundled SIMULATED Flodesk Email Open Rate sample plus the changed-column fixture (SIMULATED, live Flodesk NOT_CONNECTED).
+Storage: throwaway local PostgreSQL cluster for Task 2; fresh in-memory Task 3 store. No credential value, connection string, or personal value is printed.
+
+--- Guide answer checks (H-01 to H-18) ---
+  PASS  H-01  Names the Task 2 automatic refresh owner (Omkar)
+  PASS  H-02  Names the Task 3 manual upload owner (CHIRANTH P)
+  PASS  H-03  States how often to check the automatic refresh route (on demand now, once per day after live GA4 approval)
+  PASS  H-04  States how often to check the manual upload route (on demand now, once a month after the month ends)
+  PASS  H-05  Lists all eight required upload columns
+  PASS  H-06  Explains changed/missing/unexpected/personal-data columns with error codes, Fix hints, all-or-nothing rule and fixture exercise
+  PASS  H-07  States both upload size limits (100 KB safe file limit, 256 KiB request limit) and FILE_TOO_LARGE / 413
+  PASS  H-08  Explains how to report a failure with safe details and what never to include
+  PASS  H-09  Explains approved credential storage (gitignored .env, .env.example, local credentials file, not committed)
+  PASS  H-10  Explains credential checks, secret scan, revoke-and-rotate and immediate escalation
+  PASS  H-11  Names escalation routes (mentor, programme staff, CWS Media contact, repository maintainer, credential exposure)
+  PASS  H-12  Shows exact sample/live labels and the 39.82% demonstration figure as sample only
+  PASS  H-13  Warns that the Task 3 store is in-memory and resets on restart (I-05)
+  PASS  H-14  Lists what still needs testing with open issues I-05 to I-10
+  PASS  H-15  Includes a quick reference, printable checklist and glossary
+  PASS  H-16  Documents the automatic refresh route commands and expected 30 inserted / 30 updated results
+  PASS  H-17  Documents the manual upload route console, sample upload, dashboard and MIMP-0001 result
+  PASS  H-18  Uses plain-language sections for read-first, ownership, cadence, columns, failures and credentials
+
+--- First-pass findings and revisions re-checked in v1.1 ---
+T-01  Who to ask (owner names and escalation) — re-check H-01, H-02, H-11: PASS
+  Stuck point: Draft v1.0 said "report it to the owner" but did not name the Task 2 or Task 3 owner, did not say who approves live CWS access, and did not say who to tell first if a credential is exposed.
+  Revision:    Revised guide names the Task 2 owner (Omkar), the Task 3 owner (CHIRANTH P), the Task 5 handover owner (M Netravathi), the repository maintainer, the mentor / programme staff and CWS account owner route, and the CWS Media contact for process questions; adds a full contact table and credential-exposure first step.
+T-02  How often to check each route — re-check H-03, H-04: PASS
+  Stuck point: Draft v1.0 said only "check when needed" and did not give a recommended cadence for either route or distinguish the current sample-only prototype from future live operation.
+  Revision:    Revised guide adds a cadence table: automatic refresh is on demand now and once per day after live GA4 approval; manual upload is on demand now and once a month after the month ends with an approved export; it states both are manual-only and no scheduler exists (I-09).
+T-03  Column-change steps and upload limits — re-check H-05, H-06, H-07: PASS
+  Stuck point: Draft v1.0 said to "use the template columns" and rename the changed column, but did not list the eight required column names, the exact error codes, the all-or-nothing rule, the 100 KB safe upload limit, or the two size limits.
+  Revision:    Revised guide adds the exact eight-column table, a column-change checklist, the changed/missing/unexpected/personal-data error table with the Fix hint wording, the all-or-nothing rule, the changed-column fixture exercise, and the 102400-byte (100 KB) safe file limit plus the 262144-byte request limit (I-04).
+T-04  Failure report contents — re-check H-08: PASS
+  Stuck point: Draft v1.0 said "write down the error message and code" but did not list the safe fields to include, the run or batch identifiers, or the forbidden secret/personal values.
+  Revision:    Revised guide adds a safe failure report checklist (route, UTC timestamp, HTTP status, error.code, error.message, error.details, Fix hint, refreshRunId or MIMP batch ID, labels) and a never-include list, plus a copyable message template with placeholders only.
+T-05  Credential storage, checks and exposure response — re-check H-09, H-10: PASS
+  Stuck point: Draft v1.0 said "keep credentials in .env and do not share them" but did not name `.env.example`, the gitignored `.local-postgres/credentials.json`, the secret scan, the rotation steps, or what to do after exposure.
+  Revision:    Revised guide adds the approved storage table, the copy `.env.example` to `.env` setup, the gitignored local credentials file, `npm run credentials:status` and `npm run secrets:check`, the never-share list, and the revoke-and-rotate incident steps.
+T-06  Sample/live labels, in-memory reset, and open limits — re-check H-12, H-13, H-14: PASS
+  Stuck point: Draft v1.0 said the prototype uses sample data but did not name the exact labels, the 39.82% demonstration figure, the in-memory reset after a Task 3 restart, or the open issues I-05 to I-10.
+  Revision:    Revised guide adds the labels and status table (SYNTHETIC DATASET., PENDING_AUTHORIZATION, SIMULATED, NOT_CONNECTED, 39.82% MATCH), the in-memory reset warning (I-05), and a what-still-needs-testing section covering I-05 to I-10.
+T-07  Plain-language quick reference and glossary — re-check H-15, H-16, H-17, H-18: PASS
+  Stuck point: Draft v1.0 had no quick reference, printable checklist or glossary, so a non-programmer teammate had to read the whole guide to find the owner, cadence, column-change and credential-safety answers.
+  Revision:    Revised guide adds a one-page quick reference, a printable handover checklist, a glossary, and clear section titles; the guide answer checks confirm each answer is findable in its own section.
+
+--- Route A trial — automatic refresh route (Task 2) ---
+
+--- HT-A1 — Check Task 2 health before refresh ---
+Action:          GET /api/health
+Expected result: HTTP 200; status "ok"; database "up"; sourceLabel "SYNTHETIC DATASET."; liveIntegrationStatus "PENDING_AUTHORIZATION"
+Actual result:   HTTP 200; status "ok"; database "up"; sourceLabel "SYNTHETIC DATASET."; liveIntegrationStatus "PENDING_AUTHORIZATION"
+Step result:     PASS
+
+--- HT-A2 — First automatic refresh with sample data ---
+Action:          POST /api/refresh/website-sessions with body {}
+Expected result: HTTP 200; status "SUCCESS"; received 30, inserted 30, updated 0, totalStoredRecords 30; refreshRunId 1; labels SYNTHETIC DATASET. and PENDING_AUTHORIZATION
+Actual result:   HTTP 200; status "SUCCESS"; received 30, inserted 30, updated 0, totalStoredRecords 30; refreshRunId 1; sourceLabel "SYNTHETIC DATASET."; liveIntegrationStatus "PENDING_AUTHORIZATION"
+Step result:     PASS
+
+--- HT-A3 — Repeated automatic refresh updates the same 30 rows (no duplicates) ---
+Action:          POST /api/refresh/website-sessions with body {} again
+Expected result: HTTP 200; status "SUCCESS"; received 30, inserted 0, updated 30, totalStoredRecords 30; refreshRunId 2
+Actual result:   HTTP 200; status "SUCCESS"; received 30, inserted 0, updated 30, totalStoredRecords 30; refreshRunId 2
+Step result:     PASS
+
+--- HT-A4 — Failure path — invalid calendar date is rejected and stored rows stay 30 ---
+Action:          POST /api/refresh/website-sessions with reportingDate 2026-02-30
+Expected result: HTTP 422; error.code "VALIDATION_FAILED"; detail names reportingDate; stored rows still 30
+Actual result:   HTTP 422; error.code "VALIDATION_FAILED"; detail field "reportingDate"; stored rows 30
+Step result:     PASS
+
+--- HT-A5 — Read the refresh run history (two successes and one failed validation run) ---
+Action:          GET /api/refresh/runs?limit=5
+Expected result: HTTP 200; count 3; 2 SUCCESS runs and 1 FAILED validation run
+Actual result:   HTTP 200; count 3; SUCCESS 2; FAILED 1
+Step result:     PASS
+
+--- HT-A6 — Read stored website sessions and confirm the synthetic label on each row ---
+Action:          GET /api/website-sessions?limit=3
+Expected result: HTTP 200; count 3; 3 returned rows, each labelled SYNTHETIC DATASET. and dataMode SYNTHETIC
+Actual result:   HTTP 200; count 3; rows 3; labels "SYNTHETIC DATASET." / "SYNTHETIC"
+Step result:     PASS
+
+--- Route B trial — manual upload route (Task 3) ---
+
+--- HT-B1 — Check Task 3 health before upload ---
+Action:          GET /api/health
+Expected result: HTTP 200; status "OK"; importMode "MANUAL"; routeType "MANUAL_UPLOAD"; liveConnectionStatus "NOT_CONNECTED"; storedRecords 0
+Actual result:   HTTP 200; status "OK"; importMode "MANUAL"; routeType "MANUAL_UPLOAD"; liveConnectionStatus "NOT_CONNECTED"; storedRecords 0
+Step result:     PASS
+
+--- HT-B2 — Download the SIMULATED sample and inspect its columns ---
+Action:          GET /api/samples/flodesk-email-open-rate
+Expected result: HTTP 200; header equals the eight template columns; 5 rows; every row ends in SIMULATED
+Actual result:   HTTP 200; header "campaign_id,campaign_name,send_date,reporting_month,emails_delivered,unique_opens,reported_open_rate_pct,data_label"; 5 rows; 5 labelled SIMULATED
+Step result:     PASS
+
+--- HT-B3 — Upload the SIMULATED sample in the manual upload console/API ---
+Action:          POST /api/manual-imports/flodesk-email-open-rate · multipart file flodesk-email-open-rate-2026-11-SIMULATED.csv
+Expected result: HTTP 200; status "SUCCESS"; MIMP-0001; reportingPeriod 2026-11; dataLabel SIMULATED; NOT_CONNECTED; received 5, inserted 5, updated 0, totalStoredRecords 5
+Actual result:   HTTP 200; status "SUCCESS"; batch MIMP-0001; reportingPeriod "2026-11"; dataLabel "SIMULATED"; liveConnectionStatus "NOT_CONNECTED"; received 5, inserted 5, updated 0, totalStoredRecords 5
+Step result:     PASS
+
+--- HT-B4 — Read stored campaign rows for the reporting period ---
+Action:          GET /api/manual-imports/flodesk-email-open-rate/records?reportingPeriod=2026-11
+Expected result: HTTP 200; count 5; all 5 rows labelled MANUAL, SIMULATED, batch MIMP-0001, reporting period 2026-11
+Actual result:   HTTP 200; count 5; rows 5; first row labels "true" / "SIMULATED" / MIMP-0001
+Step result:     PASS
+
+--- HT-B5 — Open the dashboard view after the manual upload ---
+Action:          GET /api/dashboard/email-open-rate?reportingPeriod=2026-11
+Expected result: HTTP 200; status "OK"; hasData true; displayValue "39.82%"; comparison "MATCH"; refreshStatus "MANUALLY_REFRESHED"; autoRefreshEnabled false; dataLabel SIMULATED; liveConnectionStatus NOT_CONNECTED; last batch MIMP-0001
+Actual result:   HTTP 200; status "OK"; hasData true; displayValue "39.82%"; comparison "MATCH"; refreshStatus "MANUALLY_REFRESHED"; autoRefreshEnabled false; dataLabel "SIMULATED"; liveConnectionStatus "NOT_CONNECTED"; lastManualImportBatchId "MIMP-0001"
+Step result:     PASS
+
+--- HT-B6 — Upload the same SIMULATED sample again to confirm update without duplicates ---
+Action:          POST /api/manual-imports/flodesk-email-open-rate · same file a second time
+Expected result: HTTP 200; status "SUCCESS"; MIMP-0002; inserted 0, updated 5, totalStoredRecords 5
+Actual result:   HTTP 200; status "SUCCESS"; batch MIMP-0002; inserted 0, updated 5, totalStoredRecords 5
+Step result:     PASS
+
+--- HT-B7 — Changed-column exercise — renamed column is rejected with Fix hints and metadata kept ---
+Action:          Upload coding/fixtures/changed-column-open-rate.csv (reported_open_rate_pct renamed open_rate_pct)
+Expected result: HTTP 422; status "FAILED"; error.code "VALIDATION_FAILED"; details include UNEXPECTED_COLUMN and MISSING_COLUMN, each with a Fix hint; reportingPeriod 2026-11; dataLabel SIMULATED; stored rows still 5; FAILED batch
+Actual result:   HTTP 422; status "FAILED"; error.code "VALIDATION_FAILED"; details UNEXPECTED_COLUMN, MISSING_COLUMN; all details have Fix hints true; reportingPeriod "2026-11"; dataLabel "SIMULATED"; batch MIMP-0003 status "FAILED"; storedRecords 5
+Step result:     PASS
+
+--- HT-B8 — Read import history after the rejected changed-column file ---
+Action:          GET /api/manual-imports?limit=10
+Expected result: HTTP 200; count 3; 2 SUCCESS batches and 1 FAILED batch; stored rows still 5
+Actual result:   HTTP 200; count 3; SUCCESS 2; FAILED 1; storedRecords 5
+Step result:     PASS
+
+--- Secrets and personal data in this record ---
+Scanned the complete record for: runtime database password and connection string, database host:port, API key / OAuth token / private key / GitHub token / AWS key patterns, bearer tokens, assigned secret literals, and email-address values.
+Matches found: 0
+Result: PASS — no credential, connection string, or personal value appears in this record.
+
+--- Summary ---
+Guide answer checks: 18/18 passed.
+Route trial steps: 14/14 passed.
+Trial findings recorded: 7 (first-pass stuck points with revisions).
+Step results: HT-A1 PASS · HT-A2 PASS · HT-A3 PASS · HT-A4 PASS · HT-A5 PASS · HT-A6 PASS · HT-B1 PASS · HT-B2 PASS · HT-B3 PASS · HT-B4 PASS · HT-B5 PASS · HT-B6 PASS · HT-B7 PASS · HT-B8 PASS
+
+--- Checks ---
+PASS  H-01    Names the Task 2 automatic refresh owner (Omkar)
+PASS  H-02    Names the Task 3 manual upload owner (CHIRANTH P)
+PASS  H-03    States how often to check the automatic refresh route (on demand now, once per day after live GA4 approval)
+PASS  H-04    States how often to check the manual upload route (on demand now, once a month after the month ends)
+PASS  H-05    Lists all eight required upload columns
+PASS  H-06    Explains changed/missing/unexpected/personal-data columns with error codes, Fix hints, all-or-nothing rule and fixture exercise
+PASS  H-07    States both upload size limits (100 KB safe file limit, 256 KiB request limit) and FILE_TOO_LARGE / 413
+PASS  H-08    Explains how to report a failure with safe details and what never to include
+PASS  H-09    Explains approved credential storage (gitignored .env, .env.example, local credentials file, not committed)
+PASS  H-10    Explains credential checks, secret scan, revoke-and-rotate and immediate escalation
+PASS  H-11    Names escalation routes (mentor, programme staff, CWS Media contact, repository maintainer, credential exposure)
+PASS  H-12    Shows exact sample/live labels and the 39.82% demonstration figure as sample only
+PASS  H-13    Warns that the Task 3 store is in-memory and resets on restart (I-05)
+PASS  H-14    Lists what still needs testing with open issues I-05 to I-10
+PASS  H-15    Includes a quick reference, printable checklist and glossary
+PASS  H-16    Documents the automatic refresh route commands and expected 30 inserted / 30 updated results
+PASS  H-17    Documents the manual upload route console, sample upload, dashboard and MIMP-0001 result
+PASS  H-18    Uses plain-language sections for read-first, ownership, cadence, columns, failures and credentials
+PASS  HT-EV-19 All 14 documented route trial steps passed (6 Task 2 + 8 Task 3)
+PASS  HT-EV-20 All 7 first-pass stuck points are recorded, revised, and resolved by passing guide checks (H-01 to H-18)
+PASS  HT-EV-21 Complete trial record contains 0 credentials, connection strings, or personal values
+
+Result: 21/21 checks passed.
+Finished: 2026-12-24T15:45:38.652Z
+Guide version: v1.1 (revised guide)

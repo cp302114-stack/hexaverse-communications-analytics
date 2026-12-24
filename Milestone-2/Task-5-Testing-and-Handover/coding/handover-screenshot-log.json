@@ -1,0 +1,82 @@
+{
+  "task": "Milestone 2 Task 5 Subtask 4 (TS2565) — handover guide trial screenshots",
+  "browser": "Chrome via Playwright channel \"chrome\" (headless)",
+  "viewport": {
+    "width": 1440,
+    "height": 1024
+  },
+  "dataMode": "Task 2: synthetic GA4-style sample only (SYNTHETIC DATASET., live GA4 PENDING_AUTHORIZATION). Task 3: SIMULATED Flodesk Email Open Rate sample only (SIMULATED, live Flodesk NOT_CONNECTED).",
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)"
+  ],
+  "consoleErrorsNote": "The single browser-logged error is the deliberate HTTP 422 changed-column rejection used as the guide exercise; no script errors occurred.",
+  "screenshots": [
+    {
+      "file": "docs/screenshots/subtask-4/01-refresh-console-before.png",
+      "title": "Task 2 refresh console before any action: synthetic sample banner and pending-authorization pills",
+      "pageUrl": "http://127.0.0.1:65101/",
+      "route": "GET console page (Task 2)",
+      "responseStatus": "ready",
+      "bannerSnippet": "CWS Communications Analytics · ASIP Milestone 2 · Task 2 Automatic Source Refresh Test Console GA4 daily Website Sessions · validation · PostgreSQL upsert · refresh audit log DATA MODE: SYNTHETIC GA4 LIVE: PENDING AUTHORIZATION Actions Refresh Run refresh (30 days) Run refresh again (upsert test) Failure simulations Invalid date payload Negative sessions payload Missing input payload Read stored data Load stored sess",
+      "pngBytes": 118374,
+      "capturedAt": "2026-12-24T15:45:49.118Z"
+    },
+    {
+      "file": "docs/screenshots/subtask-4/02-refresh-first-run-200.png",
+      "title": "First refresh from the guide (Run refresh 30 days): HTTP 200, SUCCESS, 30 received, 30 inserted, run 1, SYNTHETIC DATASET.",
+      "pageUrl": "http://127.0.0.1:65101/",
+      "route": "POST /api/refresh/website-sessions body {}",
+      "responseStatus": "200",
+      "responseSnippet": "{ \"status\": \"SUCCESS\", \"sourceSystem\": \"GA4\", \"sourceSystemLabel\": \"Google Analytics 4\", \"metric\": \"website_sessions\", \"metricLabel\": \"Website Sessions\", \"dataMode\": \"SYNTHETIC\", \"sourceLabel\": \"SYNTHETIC DATASET.\", \"disclaimer\": \"SYNTHETIC DATASET. Daily website session values are generated locally by a synthetic GA4-style test source.\", \"liveIntegrationSta",
+      "showsFirstRun": true,
+      "showsSyntheticLabel": true,
+      "showsPendingAuthorization": true,
+      "pngBytes": 157715,
+      "capturedAt": "2026-12-24T15:45:49.226Z"
+    },
+    {
+      "file": "docs/screenshots/subtask-4/03-manual-upload-accepted.png",
+      "title": "Manual upload console after the guide sample upload: accepted, batch MIMP-0001, 5 rows stored, MANUAL / SIMULATED / NOT CONNECTED",
+      "pageUrl": "http://127.0.0.1:65104/",
+      "route": "POST /api/manual-imports/flodesk-email-open-rate · SIMULATED sample",
+      "resultTitle": "Manual upload accepted",
+      "resultMeta": "Import modeMANUALRoute labelMANUAL IMPORTSourceFlodesk · Flodesk campaign performance CSV (manual upload)MetricEmail Open RateReporting period2026-11Data labelSIMULATEDImport batchMIMP-0001Imported at12/24/2026, 9:15:50 PMFileflodesk-email-open-rate-2026-11-SIMULATED.csvLive connectionNot connected",
+      "formHint": "Manual upload accepted. Rows are labelled MANUAL and updated by reporting period + campaign ID.",
+      "recordsCount": "5 records",
+      "historyRows": 1,
+      "showsMimp0001": true,
+      "showsSimulated": true,
+      "showsNotConnected": true,
+      "pngBytes": 535826,
+      "capturedAt": "2026-12-24T15:45:50.733Z"
+    },
+    {
+      "file": "docs/screenshots/subtask-4/04-column-change-rejected.png",
+      "title": "Changed-column file rejected using the guide exercise: UNEXPECTED_COLUMN and MISSING_COLUMN with Fix hints; reporting period 2026-11 and data label SIMULATED kept; stored rows stay 5",
+      "pageUrl": "http://127.0.0.1:65104/",
+      "route": "POST /api/manual-imports/flodesk-email-open-rate · changed-column-open-rate.csv",
+      "resultTitle": "Manual upload rejected",
+      "resultMeta": "Import modeMANUALRoute labelMANUAL IMPORTSourceFlodesk · Flodesk campaign performance CSV (manual upload)MetricEmail Open RateReporting period2026-11Data labelSIMULATEDImport batchMIMP-0002Imported at12/24/2026, 9:15:50 PMFilechanged-column-open-rate.csvLive connectionNot connected",
+      "errorList": "UNEXPECTED_COLUMN — File: Column \"open_rate_pct\" is not part of the defined import template.Fix: Remove column \"open_rate_pct\" or rename it to one of the required columns: campaign_id, campaign_name, send_date, reporting_month, emails_delivered, unique_opens, reported_open_rate_pct, data_label.MISSING_COLUMN — File: Missing required column(s): reported_open_rate_pct.Fix: Add the missing required column(s) to the header row: reported_open_rate_pct.",
+      "formHint": "Manual upload rejected. No rows were imported; the attempt is recorded in history.",
+      "recordsCount": "5 records",
+      "historyRows": 2,
+      "showsReportingPeriod": true,
+      "showsDataLabelSimulated": true,
+      "pngBytes": 561884,
+      "capturedAt": "2026-12-24T15:45:50.958Z"
+    },
+    {
+      "file": "docs/screenshots/subtask-4/05-dashboard-after-upload.png",
+      "title": "Dashboard verification view after the upload: Email Open Rate 39.82% MATCHES INPUT, MANUAL REFRESH (manual only), LIVE FLODESK: NOT CONNECTED",
+      "pageUrl": "http://127.0.0.1:65104/dashboard",
+      "route": "GET /dashboard?reportingPeriod=2026-11",
+      "displayValue": "39.82%",
+      "refreshFact": "MANUAL REFRESH · Refreshed by manual upload",
+      "liveFact": "Live Flodesk: NOT CONNECTED",
+      "pngBytes": 489760,
+      "capturedAt": "2026-12-24T15:45:51.708Z"
+    }
+  ],
+  "capturedAt": "2026-12-24T15:45:51.822Z"
+}
