@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CWS Communications Analytics</title>
+  <meta name="description" content="A presentation-ready communications analytics console for the Centre for Wildlife Studies, with local sample data, manual CSV uploads and report building.">
+  <meta name="theme-color" content="#f2ecdf">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <svg class="icon-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-mark" viewBox="0 0 32 32">
+      <rect x="1" y="1" width="30" height="30" rx="2" fill="currentColor"/>
+      <path d="M6 22c4-1 6-4 8-8 2 4 4 6 6 5 3-1 4-5 6-9" fill="none" stroke="#fff8ed" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="22" cy="10" r="1.6" fill="#fff8ed"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+      <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.8 4 5.8 4 9s-1.3 6.2-4 9c-2.7-2.8-4-5.8-4-9s1.3-6.2 4-9Z"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24">
+      <circle cx="9" cy="8" r="3.2"/><path d="M2.8 20c.5-4 2.8-6 6.2-6s5.7 2 6.2 6"/>
+      <circle cx="17" cy="9" r="2.5"/><path d="M16 14.4c3.2-.3 5 1.5 5.4 4.6"/>
+    </symbol>
+    <symbol id="i-video" viewBox="0 0 24 24">
+      <rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="m10 9 5 3-5 3V9Z"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24">
+      <rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20.2S3.8 15.5 3.8 9.4A4.4 4.4 0 0 1 12 6.9a4.4 4.4 0 0 1 8.2 2.5c0 6.1-8.2 10.8-8.2 10.8Z"/>
+    </symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24">
+      <path d="M4 10v4l3 .8V9.2L4 10ZM7 9.2 17 5v14L7 14.8"/><path d="M10 15.5V20h3l.6-4.8M19 9.5a3.5 3.5 0 0 1 0 5"/>
+    </symbol>
+    <symbol id="i-report" viewBox="0 0 24 24">
+      <path d="M6 3h8l4 4v14H6V3Z"/><path d="M14 3v4h4M9 12h6M9 16h6M9 8h2"/>
+    </symbol>
+    <symbol id="i-database" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/>
+      <path d="M4.5 11.5v6c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3v-6"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>
+    </symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24">
+      <path d="M6 9.5a6 6 0 0 1 12 0c0 4 1.5 5.5 2 6.5H4c.5-1 2-2.5 2-6.5Z"/><path d="M10 19.5a2.2 2.2 0 0 0 4 0"/>
+    </symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24">
+      <path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v4h16v-4"/>
+    </symbol>
+    <symbol id="i-download" viewBox="0 0 24 24">
+      <path d="M12 4v12m0 0 4.5-4.5M12 16l-4.5-4.5M4 15v4h16v-4"/>
+    </symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24">
+      <path d="m7 9.5 5 5 5-5"/>
+    </symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24">
+      <path d="M10 4H4v16h6M9 12h11m0 0-4-4m4 4-4 4"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 7.5"/>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="M12 3.5 21 20H3L12 3.5Z"/><path d="M12 9v5M12 17.2v.3"/>
+    </symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24">
+      <path d="M7 8V3h10v5M7 17H4V9h16v8h-3"/><rect x="7" y="14" width="10" height="7" rx="1"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24">
+      <path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16m0 4v-4h-4"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3 4.5 6v5.5c0 4.7 3.1 7.7 7.5 9.5 4.4-1.8 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/>
+    </symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24">
+      <path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14m0 0-5-5m5 5-5 5"/>
+    </symbol>
+  </svg>
+
+  <!-- Sign-in -->
+  <section id="login-view" class="login-view" aria-labelledby="login-title">
+    <div class="login-art">
+      <div class="login-brand">
+        <span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-mark"></use></svg></span>
+        <div><strong>CWS Communications Analytics</strong><span>Centre for Wildlife Studies</span></div>
+      </div>
+      <div class="login-copy">
+        <p class="eyebrow light">Field dashboard · November 2026</p>
+        <h1 id="login-title">Every channel, one clear view.</h1>
+        <p class="login-lead">A working console for website, search, social, video, email, fundraising and campaign performance — built around aggregate reporting and careful data handling.</p>
+        <div class="login-proof" aria-hidden="true">
+          <svg viewBox="0 0 520 180" role="presentation">
+            <defs>
+              <linearGradient id="loginArea" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b53a1f" stop-opacity=".55"/>
+                <stop offset="100%" stop-color="#b53a1f" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g stroke="rgba(255,248,237,.14)" stroke-width="1">
+              <path d="M0 35h520M0 85h520M0 135h520"/>
+            </g>
+            <path d="M0 135 C40 118 55 130 85 112 S135 76 170 92 S220 124 255 104 S310 54 350 70 S405 98 440 62 S490 34 520 44 V180 H0Z" fill="url(#loginArea)"/>
+            <path d="M0 135 C40 118 55 130 85 112 S135 76 170 92 S220 124 255 104 S310 54 350 70 S405 98 440 62 S490 34 520 44" fill="none" stroke="#e8b68f" stroke-width="2.5"/>
+            <circle cx="350" cy="70" r="5" fill="#fff8ed" stroke="#b53a1f" stroke-width="2"/>
+            <text x="350" y="52" fill="#fff8ed" font-size="11" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif">25 Nov · 674 sessions</text>
+          </svg>
+        </div>
+        <div class="login-facts">
+          <div><strong>7</strong><span>sample datasets</span></div>
+          <div><strong>9</strong><span>workspace sections</span></div>
+          <div><strong>1</strong><span>report builder</span></div>
+        </div>
+      </div>
+      <p class="login-art-foot">Prepared by the CWS Analytics Team · Local prototype workspace</p>
+    </div>
+
+    <div class="login-panel">
+      <div class="login-card">
+        <p class="eyebrow">Prototype access</p>
+        <h2>Sign in to the console</h2>
+        <p class="login-sub">Enter any work email and a password of at least six characters, or use demo access. This local prototype does not contact a server.</p>
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label for="login-email">Work email</label>
+            <input id="login-email" name="email" type="email" autocomplete="username" placeholder="analyst@cws.local" required>
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required>
+          </div>
+          <div class="login-row">
+            <label class="check-inline"><input id="remember-device" type="checkbox" checked> Remember this device</label>
+            <span class="login-demo-hint">Local demo · no real credentials needed</span>
+          </div>
+          <p id="login-error" class="form-error" role="alert" hidden></p>
+          <button class="btn btn-primary btn-block" type="submit">Sign in to workspace</button>
+          <button class="btn btn-ghost btn-block" type="button" id="demo-login">Continue with demo access</button>
+        </form>
+        <div class="login-safety">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg>
+          <p><strong>Local-only sign-in.</strong> No credentials are sent, verified or stored anywhere except this browser. Uploaded CSVs stay in this browser too.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application shell -->
+  <div id="app-shell" class="app-shell" hidden>
+    <div id="sidebar-scrim" class="sidebar-scrim" data-action="close-sidebar"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Dashboard sections">
+      <div class="brand">
+        <span class="mark"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#i-mark"></use></svg></span>
+        <div><strong>CWS Communications</strong><span>Analytics console</span></div>
+      </div>
+
+      <nav id="side-nav" class="side-nav" aria-label="Workspace">
+        <p class="nav-label">Workspace</p>
+        <button class="nav-item is-active" type="button" data-page="overview">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"></use></svg>
+          <span>Overview</span><em class="nav-badge">Home</em>
+        </button>
+        <button class="nav-item" type="button" data-page="website">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"></use></svg>
+          <span>Website &amp; Search</span>
+        </button>
+        <button class="nav-item" type="button" data-page="social">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-users"></use></svg>
+          <span>Social Media</span>
+        </button>
+        <button class="nav-item" type="button" data-page="youtube">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-video"></use></svg>
+          <span>YouTube Analytics</span>
+        </button>
+        <button class="nav-item" type="button" data-page="email">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"></use></svg>
+          <span>Email Analytics</span>
+        </button>
+        <button class="nav-item" type="button" data-page="fundraising">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-heart"></use></svg>
+          <span>Fundraising Analytics</span>
+        </button>
+        <button class="nav-item" type="button" data-page="campaigns">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-megaphone"></use></svg>
+          <span>Campaign Performance</span>
+        </button>
+        <button class="nav-item" type="button" data-page="reports">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-report"></use></svg>
+          <span>Reports</span>
+        </button>
+        <button class="nav-item" type="button" data-page="data">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-database"></use></svg>
+          <span>Data Management</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="data-banner">
+          <span class="data-banner-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-database"></use></svg></span>
+          <div><span>Data mode</span><strong id="sidebar-data-mode">Simulated sample</strong></div>
+          <button type="button" class="text-btn" data-page="data">Manage</button>
+        </div>
+        <p class="team-line">CWS Analytics Team · Local prototype</p>
+      </div>
+    </aside>
+
+    <div class="workspace">
+      <div id="transparency-banner" class="transparency-banner" role="status">SYNTHETIC DATA – NOT CONNECTED TO CWS PLATFORMS</div>
+      <header class="topbar">
+        <button class="icon-btn menu-btn" type="button" data-action="open-sidebar" aria-label="Open navigation">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+
+        <div class="search-wrap">
+          <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"></use></svg>
+          <input id="global-search" type="search" placeholder="Search anything" aria-label="Search sections and datasets" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results">
+          <kbd>/</kbd>
+          <div id="search-results" class="popover search-results" hidden></div>
+        </div>
+
+        <div class="topbar-actions">
+          <span class="period-chip" title="Reporting period shown across the console">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"></use></svg>
+            <span id="period-chip-label">November 2026</span><small id="period-chip-note">all dates</small>
+          </span>
+          <button class="icon-btn" type="button" data-action="quick-upload" aria-label="Upload a CSV file" title="Upload a CSV file">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-upload"></use></svg>
+          </button>
+          <div class="popover-anchor">
+            <button class="icon-btn" type="button" data-action="toggle-notifications" aria-label="View data notices" aria-expanded="false" title="Data notices">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bell"></use></svg>
+              <span class="notice-dot" aria-hidden="true"></span>
+            </button>
+            <div id="notifications-panel" class="popover notice-panel" hidden>
+              <div class="popover-head"><strong>Workspace notices</strong><span>Local prototype</span></div>
+              <ul class="notice-list">
+                <li><span class="notice-icon sample"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-database"></use></svg></span><div><strong>Sample data is loaded</strong><p>Every dataset carries a SIMULATED or SYNTHETIC label. Nothing here is live CWS data.</p></div></li>
+                <li><span class="notice-icon pending"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-alert"></use></svg></span><div><strong>Live source connections are pending</strong><p>GA4, Search Console, social, YouTube, Flodesk and Razorpay are not connected.</p></div></li>
+                <li><span class="notice-icon safe"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-shield"></use></svg></span><div><strong>Uploads stay in this browser</strong><p>CSV files are validated locally and saved to browser storage only.</p></div></li>
+              </ul>
+            </div>
+          </div>
+          <div class="popover-anchor">
+            <button class="user-btn" type="button" data-action="toggle-profile" aria-expanded="false" aria-label="Open account menu">
+              <span class="avatar" aria-hidden="true">CA</span>
+              <span class="user-copy"><strong id="topbar-user-name">Analytics Team</strong><small>CWS workspace</small></span>
+              <svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron"></use></svg>
+            </button>
+            <div id="profile-menu" class="popover profile-menu" hidden>
+              <div class="popover-head"><strong id="profile-email">analyst@cws.local</strong><span>Local prototype session</span></div>
+              <button type="button" data-page="reports"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-report"></use></svg>Build a report</button>
+              <button type="button" data-page="data"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-database"></use></svg>Manage data</button>
+              <hr>
+              <button type="button" data-action="sign-out" class="danger-link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logout"></use></svg>Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="filter-toolbar" id="period-toolbar" role="region" aria-label="Global reporting period filter">
+        <div class="filter-toolbar-left">
+          <label class="filter-label" for="period-preset"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-filter"></use></svg>Reporting period</label>
+          <select id="period-preset" aria-label="Reporting period preset">
+            <option value="all">All available dates</option>
+            <option value="last7">Last 7 days</option>
+            <option value="last30">Last 30 days</option>
+            <option value="last90">Last 90 days</option>
+            <option value="this_month">This month</option>
+            <option value="previous_month">Previous month</option>
+            <option value="custom">Custom date range</option>
+          </select>
+          <div class="filter-range">
+            <label class="visually-hidden" for="period-start">Custom range start</label>
+            <input id="period-start" type="date" value="2026-11-01" disabled>
+            <span aria-hidden="true">→</span>
+            <label class="visually-hidden" for="period-end">Custom range end</label>
+            <input id="period-end" type="date" value="2026-11-30" disabled>
+            <button class="btn btn-ghost btn-sm" type="button" id="period-apply">Apply range</button>
+          </div>
+          <label class="check-inline filter-compare"><input id="compare-period" type="checkbox"> Compare with previous period</label>
+        </div>
+        <div class="filter-toolbar-right">
+          <span id="period-range-label" class="filter-range-label">November 2026 · 30 days</span>
+          <span id="period-source-note" class="filter-source-note">Synthetic sample active</span>
+          <button class="text-btn" type="button" data-action="reset-period" title="Show all available dates">Reset</button>
+        </div>
+      </div>
+
+      <main id="main-content" class="main-scroll" tabindex="-1">
+        <section class="page" data-page-panel="overview" aria-label="Overview"></section>
+        <section class="page" data-page-panel="website" aria-label="Website and Search" hidden></section>
+        <section class="page" data-page-panel="social" aria-label="Social Media" hidden></section>
+        <section class="page" data-page-panel="youtube" aria-label="YouTube Analytics" hidden></section>
+        <section class="page" data-page-panel="email" aria-label="Email Analytics" hidden></section>
+        <section class="page" data-page-panel="fundraising" aria-label="Fundraising Analytics" hidden></section>
+        <section class="page" data-page-panel="campaigns" aria-label="Campaign Performance" hidden></section>
+        <section class="page" data-page-panel="reports" aria-label="Reports" hidden></section>
+        <section class="page" data-page-panel="data" aria-label="Data Management" hidden></section>
+      </main>
+    </div>
+  </div>
+
+  <input id="file-input" class="file-input-offscreen" type="file" accept=".csv,text/csv">
+  <div id="modal-root"></div>
+  <div id="confirm-root"></div>
+  <div id="chart-tooltip" class="chart-tooltip" hidden></div>
+  <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
