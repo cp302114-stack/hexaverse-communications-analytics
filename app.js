@@ -2,6 +2,7 @@
   'use strict';
 
   const LS_STATE = 'cws_console_state_v1';
+  const DATA_SCHEMA_VERSION = 2;
   const LS_SESSION = 'cws_console_session_v1';
   const SS_SESSION = 'cws_console_session_v1';
   const MAX_UPLOAD_BYTES = 102400;
@@ -512,7 +513,7 @@
     prefs: defaultPrefs(),
     page: 'overview',
     ui: { uploadKey: 'website', lastUpload: null, currentReport: null, userEmail: '' },
-    meta: { sampleLoadedAt: new Date().toISOString() }
+    meta: { sampleLoadedAt: new Date().toISOString(), schemaVersion: DATA_SCHEMA_VERSION }
   });
 
   function loadState() {
@@ -524,17 +525,20 @@
       saved = null;
     }
     if (!saved || typeof saved !== 'object') return base;
+    const savedSchema = saved.meta && typeof saved.meta.schemaVersion === 'number' ? saved.meta.schemaVersion : 0;
     if (saved.meta && typeof saved.meta === 'object' && typeof saved.meta.sampleLoadedAt === 'string') {
       base.meta.sampleLoadedAt = saved.meta.sampleLoadedAt;
     }
+    base.meta.schemaVersion = DATA_SCHEMA_VERSION;
     if (saved.datasets && typeof saved.datasets === 'object') {
       DATASET_ORDER.forEach((key) => {
         const entry = saved.datasets[key];
-        if (entry && entry.source === 'upload' && Array.isArray(entry.rows) && entry.rows.length) {
+        const canKeepSample = savedSchema >= DATA_SCHEMA_VERSION && entry && entry.source !== 'upload';
+        if (entry && (entry.source === 'upload' || canKeepSample) && Array.isArray(entry.rows) && entry.rows.length) {
           base.datasets[key] = {
             rows: entry.rows,
             filename: typeof entry.filename === 'string' ? entry.filename : DATASETS[key].file,
-            source: 'upload',
+            source: entry.source === 'upload' ? 'upload' : 'Sample pack',
             uploadedAt: typeof entry.uploadedAt === 'string' ? entry.uploadedAt : null,
             label: typeof entry.label === 'string' ? entry.label : DATASETS[key].defaultLabel
           };
@@ -1125,8 +1129,14 @@
     return state.datasets[key].rows.length > 0 && f.applied && f.included === 0;
   }
 
+  function periodResetBtn() {
+    return state.prefs.period && state.prefs.period !== 'all'
+      ? '<button type="button" class="btn btn-sm" data-action="reset-period">Show all available dates</button>'
+      : '';
+  }
+
   function noRowsBlock(key, title, body) {
-    return emptyState(title || 'No rows in this reporting period', body || `No ${DATASETS[key].name.toLowerCase()} rows fall inside the selected dates. Choose another period or reset to all available dates.`, DATASETS[key].icon);
+    return emptyState(title || 'No rows in this reporting period', body || `No ${DATASETS[key].name.toLowerCase()} rows fall inside the selected dates. Choose another period or reset to all available dates.`, DATASETS[key].icon, periodResetBtn());
   }
 
   /* ---------- Chart.js helpers ---------- */
@@ -1610,9 +1620,10 @@
         }
       }
     });
+    const showReset = state.prefs.period && state.prefs.period !== 'all' && /reporting period|selected dates|in this period/i.test(String(message || ''));
     return `<div class="chart-wrap chartjs-wrap chartjs-empty-wrap" data-chart-id="${id}">
       <canvas id="${id}" role="img" aria-label="${esc(message)}"></canvas>
-      <div class="chart-empty chart-empty-overlay">${icon(iconName, 'icon empty-icon')}<span>${esc(message)}</span></div>
+      <div class="chart-empty chart-empty-overlay">${icon(iconName, 'icon empty-icon')}<span>${esc(message)}</span>${showReset ? periodResetBtn() : ''}</div>
     </div>`;
   }
 
@@ -2369,7 +2380,8 @@
     'meet the wild seve response team': 'assets/thumbnails/wild-seve-response-team.jpg',
     'a morning on the wildlife corridor': 'assets/thumbnails/wildlife-corridor-morning.jpg',
     'why coexistence matters': 'assets/thumbnails/why-coexistence-matters.jpg',
-    'volunteer diaries: first survey': 'assets/thumbnails/volunteer-diaries-first-survey.jpg'
+    'volunteer diaries: first survey': 'assets/thumbnails/volunteer-diaries-first-survey.jpg',
+    'november field notes': 'assets/thumbnails/november-field-notes.jpg'
   };
 
   function youtubeThumbnailFor(title) {
@@ -2433,8 +2445,8 @@
       .slice(0, 8);
     const videoCards = recentVideos.map((r) => {
       const thumb = youtubeThumbnailFor(r.video_title);
-      return `<article class="video-card">
-      <div class="video-thumb${thumb ? ' has-image' : ''}"${thumb ? '' : ' aria-hidden="true"'}>
+      return `<article class="video-card" role="button" tabindex="0" data-action="open-video" data-video="${esc(r.video_title)}" aria-label="View details for ${esc(r.video_title)}">
+      <div class="video-thumb${thumb ? ' has-image' : ''}">
         ${thumb ? `<img class="video-thumb-img" src="${esc(thumb)}" alt="${esc(r.video_title)}" loading="lazy">` : ''}
         <span class="video-thumb-play" aria-hidden="true">${icon('i-video')}</span>
         <span class="video-thumb-tag">${esc(formatDuration(r.avg_view_duration_sec))}</span>
@@ -2471,8 +2483,8 @@
           </div>
           ${recentVideos.length
             ? `<div class="video-card-grid">${videoCards}</div>`
-            : emptyState('No videos in this reporting period', 'Upload a YouTube sample CSV or choose another date range to populate the video cards.', 'i-video')}
-          <p class="video-card-note">${icon('i-alert')}<span>Thumbnails shown where supplied; videos without a thumbnail image use a placeholder. The video dataset supplies title, publish date, views, watch hours, average duration and subscribers gained — likes and comments are not included.</span></p>
+            : emptyState('No videos in this reporting period', 'Upload a YouTube sample CSV or choose another date range to populate the video cards.', 'i-video', periodResetBtn())}
+          <p class="video-card-note">${icon('i-alert')}<span>Click any video card to view its detailed metrics summary. Likes and comments are not included in the current sample dataset.</span></p>
         </article>
       </div>
 
@@ -4269,6 +4281,49 @@
     if (accept) accept.focus();
   }
 
+  function openVideoModal(videoTitle) {
+    const m = computeMetrics();
+    const row = m.ytRows.find((r) => r.video_title === videoTitle)
+      || state.datasets.youtube.rows.find((r) => r.video_title === videoTitle);
+    if (!row) {
+      showToast('Video details are not available in the active dataset.', 'sample');
+      return;
+    }
+    const thumb = youtubeThumbnailFor(row.video_title);
+    const share = m.ytViews ? (row.views / m.ytViews) * 100 : 0;
+    const watchPerK = row.views ? (row.watch_hours / row.views) * 1000 : 0;
+    const subsPerK = row.views ? (row.subscribers_gained / row.views) * 1000 : 0;
+    const detail = (label, value, meta = '') => `<div class="detail-cell"><span>${esc(label)}</span><strong>${value}</strong>${meta ? `<small>${esc(meta)}</small>` : ''}</div>`;
+    const root = overlayRoot('modal-root');
+    root.innerHTML = `<div class="modal-backdrop" data-action="close-modal"></div>
+      <div class="modal-card video-modal-card" role="dialog" aria-modal="true" aria-labelledby="video-modal-title">
+        <div class="modal-head">
+          <div><p class="eyebrow">Video detail</p><h3 id="video-modal-title">${esc(row.video_title)}</h3></div>
+          <button class="btn btn-ghost btn-sm" type="button" data-action="close-modal">${icon('i-close')}Close</button>
+        </div>
+        <div class="modal-body">
+          ${thumb ? `<div class="video-modal-thumb"><img src="${esc(thumb)}" alt="${esc(row.video_title)}"><span class="video-thumb-tag">${esc(formatDuration(row.avg_view_duration_sec))}</span></div>` : ''}
+          <div class="modal-tags">
+            <span class="source-badge sample">${esc(row.data_label || state.datasets.youtube.label)}</span>
+            <span class="source-badge imported">${esc(sourceLabelFor('youtube'))}</span>
+            <span class="source-badge">${esc(formatDateLong(row.published_date))}</span>
+          </div>
+          <div class="detail-grid">
+            ${detail('Views', fmtInt(row.views), `${share.toFixed(1)}% of period views`)}
+            ${detail('Watch hours', fmt1(row.watch_hours), `${fmt1(watchPerK)} hrs / 1K views`)}
+            ${detail('Avg view duration', esc(formatDuration(row.avg_view_duration_sec)), 'Per view average')}
+            ${detail('Subscribers gained', `+${fmtInt(row.subscribers_gained)}`, `${fmt1(subsPerK)} / 1K views`)}
+          </div>
+          <div class="callout">${icon('i-alert')}<span><strong>Sample video metrics.</strong> This video card reflects the active CSV/sample dataset. Likes, comments and live YouTube URLs are not connected yet.</span></div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-primary" type="button" data-action="close-modal">Close</button>
+        </div>
+      </div>`;
+    const closeBtn = root.querySelector('[data-action="close-modal"]');
+    if (closeBtn) closeBtn.focus();
+  }
+
   function openCampaignModal(campaignName) {
     const m = computeMetrics();
     const row = m.allCampaigns.find((c) => c.campaign_name === campaignName || cleanCampaignName(c.campaign_name) === campaignName);
@@ -4820,6 +4875,7 @@
       if (action === 'clear-upload-result') { clearUploadResult(actionEl.dataset.dataset || null); return; }
       if (action === 'refresh-source') { recordRefresh(actionEl.dataset.source); return; }
       if (action === 'open-campaign') { openCampaignModal(actionEl.dataset.campaign); return; }
+      if (action === 'open-video') { openVideoModal(actionEl.dataset.video); return; }
       if (action === 'close-modal') { closeModal(); return; }
       if (action === 'compare-campaign') {
         const name = actionEl.dataset.campaign;
@@ -4933,6 +4989,13 @@
       closeConfirmDialog();
       closeSidebar();
       closeAllPopovers();
+    }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target instanceof Element) {
+      const videoCard = e.target.closest('[data-action="open-video"]');
+      if (videoCard) {
+        e.preventDefault();
+        openVideoModal(videoCard.dataset.video);
+      }
     }
   });
 
